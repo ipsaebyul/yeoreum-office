@@ -35,7 +35,10 @@ const TASK_COLUMNS = [
   { key: "doing", label: "진행 중", cls: "col-doing" },
   { key: "done", label: "완료", cls: "col-done" },
 ];
-const AVATAR_FALLBACK = { "혜민 님": { emoji: "👑", color: "#fde3e7", role: "여름이네 대표" } };
+const AVATAR_FALLBACK = {
+  "혜민 님": { emoji: "👑", color: "#fde3e7", role: "여름이네 대표" },
+  "준형 님": { emoji: "🌟", color: "#d6ebf8", role: "공동 운영" },
+};
 const CHANNELS = [
   { key: "meeting", name: "대회의실", emoji: "🏛️" },
   { key: "director", name: "지휘실", emoji: "🎯" },
@@ -456,7 +459,7 @@ function avatarOf(name) {
   return AVATAR_FALLBACK[name] || { emoji: "🙂", color: "#f4efe9" };
 }
 function peopleNames() {
-  return ["혜민 님"].concat(assistantList().map((a) => a.name));
+  return ["혜민 님", "준형 님"].concat(assistantList().map((a) => a.name));
 }
 function roleOf(name) {
   const found = assistantByName(name);
