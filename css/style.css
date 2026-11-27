@@ -1172,6 +1172,25 @@ select.status-pill::before { content: none; }
   .msg { max-width: 94%; }
 }
 
+@media (max-width: 600px) {
+  .assistant-badge {
+    padding: 2px;
+    gap: 0;
+    border-radius: 999px;
+  }
+  .assistant-badge .ab-name { display: none; }
+  .assistant-badge .ab-emoji { width: 27px; height: 27px; font-size: 15px; }
+  .assistant-badge .ab-dot {
+    position: absolute;
+    right: -1px;
+    bottom: -1px;
+    margin: 0;
+    width: 7px;
+    height: 7px;
+    border: 1px solid #fff;
+  }
+}
+
 @media (max-width: 360px) {
   .tab { font-size: 11.5px; padding: 9px 4px; }
   .tab .tab-ico { font-size: 13px; }
