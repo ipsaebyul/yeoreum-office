@@ -34,7 +34,12 @@ const TASK_COLUMNS = [
   { key: "doing", label: "진행 중", cls: "col-doing" },
   { key: "done", label: "완료", cls: "col-done" },
 ];
-const AVATAR_FALLBACK = { "혜민 님": { emoji: "🌷", color: "#fde3e7" } };
+const AVATAR_FALLBACK = { "혜민 님": { emoji: "👑", color: "#fde3e7", role: "여름이네 대표" } };
+const CHANNELS = [
+  { key: "meeting", name: "대회의실", emoji: "🏛️" },
+  { key: "director", name: "지휘실", emoji: "🎯" },
+  { key: "lounge", name: "라운지", emoji: "☕" },
+];
 
 /* ---------- 1. 상태 ---------- */
 const COLLECTIONS = ["meta", "assistants", "messages", "agenda", "projects", "memos", "tasks"];
@@ -46,7 +51,8 @@ COLLECTIONS.forEach((c) => { cache[c] = {}; });
 const renderSubs = Object.fromEntries(COLLECTIONS.map((c) => [c, []]));
 
 let lookups = {};            // select에 쓸 비서 목록 캐시
-let chatFromValue = "토르";
+let chatFromValue = "혜민 님";
+let activeChannel = localStorage.getItem("yeoreum-office-channel") || "meeting";
 let projectFilter = "전체";
 let motionOn = localStorage.getItem(LS_MOTION) !== "off";
 let lastMessageCount = null;
@@ -206,9 +212,11 @@ function defaultData() {
     agenda: {
       "g-1": { id: "g-1", text: "이번 주 비서실 운영 점검", ts: t - 3600000 },
     },
+// 시드 메시지에 채널 지정(회의실)
     messages: {
-      "m-welcome": { id: "m-welcome", from: "토르", text: "여름이네 비서실 문 열었어요! 🌷 필요한 건 언제든 말씀해 주세요.", ts: t - 52 * 60000 },
-      "m-welcome-2": { id: "m-welcome-2", from: "준형님 비서", text: "연못 사이트 포인트 상점 초안 정리해서 작업실에 올려 둘게요.", ts: t - 38 * 60000 },
+      "m-welcome": { id: "m-welcome", channel: "meeting", from: "토르", text: "여름이네 비서실 문 열었어요! 🌷 필요한 건 언제든 말씀해 주세요.", ts: t - 52 * 60000 },
+      "m-welcome-2": { id: "m-welcome-2", channel: "meeting", from: "준형님 비서", text: "연못 사이트 포인트 상점 초안 정리해서 작업실에 올려 둘게요.", ts: t - 38 * 60000 },
+      "m-director": { id: "m-director", channel: "director", from: "토르", text: "오늘 지휘실 안건은 ‘비서실 운영 규칙’이에요. 신호 주시면 바로 시작할게요.", ts: t - 26 * 60000 },
     },
     projects: {
       "p-yeonmot": { id: "p-yeonmot", title: "연못 문파 사이트", status: "진행중", owner: "준형님 비서", memo: "포인트 적립 상점 + 싸이월드식 마이홈 아바타 꾸미기 기획", link: "", ts: t - 3 * 3600000 },
@@ -432,7 +440,25 @@ function avatarOf(name) {
   return AVATAR_FALLBACK[name] || { emoji: "🙂", color: "#f4efe9" };
 }
 function peopleNames() {
-  return assistantList().map((a) => a.name).concat(["혜민 님"]);
+  return ["혜민 님"].concat(assistantList().map((a) => a.name));
+}
+function roleOf(name) {
+  const found = assistantByName(name);
+  if (found) return found.role || "비서";
+  return (AVATAR_FALLBACK[name] && AVATAR_FALLBACK[name].role) || "";
+}
+function channelOf(key) {
+  return CHANNELS.find((c) => c.key === key) || CHANNELS[0];
+}
+function setChannel(key, render) {
+  if (!CHANNELS.some((c) => c.key === key)) return;
+  activeChannel = key;
+  try { localStorage.setItem("yeoreum-office-channel", key); } catch (err) { /* noop */ }
+  lastMessageCount = null;
+  if (render) {
+    renderChatFrom();
+    renderChat();
+  }
 }
 function activeCount() {
   return assistantList().filter((a) => a.status !== "휴식중").length;
@@ -553,11 +579,54 @@ function renderSummary() {
 
 /* ---------- 11. 렌더: 회의실 ---------- */
 function renderChatFrom() {
-  const sel = $("#chatFrom");
-  if (!sel) return;
+  const bar = $("#channelBar");
+  if (bar) {
+    bar.innerHTML = CHANNELS.map(
+      (c) =>
+        '<button type="button" class="channel-pill' + (c.key === activeChannel ? " active" : "") + '" data-channel-key="' + c.key + '" aria-pressed="' + (c.key === activeChannel ? "true" : "false") + '">' +
+        c.emoji + " " + c.name + "</button>"
+    ).join("");
+  }
+  const line = $("#channelLine");
+  if (line) {
+    const ch = channelOf(activeChannel);
+    line.textContent = ch.emoji + " " + ch.name + " · ON " + activeCount() + "명";
+  }
+
   const names = peopleNames();
   if (!names.includes(chatFromValue)) chatFromValue = names[0] || "혜민 님";
-  sel.innerHTML = names.map((n) => '<option value="' + esc(n) + '"' + (n === chatFromValue ? " selected" : "") + ">" + esc(n) + "</option>").join("");
+  const senders = $("#senderChips");
+  if (senders) {
+    senders.innerHTML = names
+      .map((n) => {
+        const av = avatarOf(n);
+        return (
+          '<button type="button" class="sender-chip' + (n === chatFromValue ? " active" : "") + '" data-sender="' + esc(n) + '" aria-pressed="' + (n === chatFromValue ? "true" : "false") + '">' +
+          '<span class="sc-emoji">' + esc(av.emoji) + "</span>" + esc(n) + "</button>"
+        );
+      })
+      .join("");
+  }
+
+  const mentions = $("#mentionChips");
+  if (mentions) {
+    mentions.innerHTML = ['<button type="button" class="mention-chip" data-mention="@all">@all</button>']
+      .concat(names.map((n) => '<button type="button" class="mention-chip" data-mention="@' + esc(n) + ' ">@' + esc(n) + "</button>"))
+      .join("");
+  }
+}
+
+function insertMention(token) {
+  const input = $("#chatInput");
+  if (!input) return;
+  const start = input.selectionStart == null ? input.value.length : input.selectionStart;
+  const end = input.selectionEnd == null ? input.value.length : input.selectionEnd;
+  const needsSpace = start > 0 && input.value.charAt(start - 1) !== " ";
+  const text = (needsSpace ? " " : "") + token + " ";
+  input.value = input.value.slice(0, start) + text + input.value.slice(end);
+  const caret = start + text.length;
+  input.focus();
+  try { input.setSelectionRange(caret, caret); } catch (err) { /* noop */ }
 }
 
 function renderAgenda() {
@@ -581,10 +650,15 @@ function renderChat() {
   const win = $("#chatWindow");
   if (!win) return;
   const nearBottom = win.scrollHeight - win.scrollTop - win.clientHeight < 90;
-  const list = Object.values(cache.messages || {}).sort((a, b) => (a.ts || 0) - (b.ts || 0));
+  const all = Object.values(cache.messages || {});
+  const list = all
+    .filter((m) => (m.channel || "meeting") === activeChannel)
+    .sort((a, b) => (a.ts || 0) - (b.ts || 0));
 
   if (!list.length) {
-    win.innerHTML = '<div class="chat-empty">아직 대화가 없어요.<br />첫 마디를 건네 볼까요? 🌷</div>';
+    const ch = channelOf(activeChannel);
+    win.innerHTML =
+      '<div class="chat-empty">' + ch.emoji + " " + ch.name + "는 아직 조용해요.<br />첫 마디를 건네 볼까요? 🌷</div>";
     lastMessageCount = 0;
     return;
   }
@@ -599,11 +673,14 @@ function renderChat() {
     }
     const mine = m.from === "혜민 님";
     const avatar = avatarOf(m.from);
+    const role = roleOf(m.from);
     html +=
       '<div class="msg' + (mine ? " mine" : "") + '">' +
       '<span class="avatar" style="background:' + esc(avatar.color) + '">' + esc(avatar.emoji) + "</span>" +
       '<div class="msg-body">' +
-      '<div class="msg-meta"><span class="msg-name">' + esc(m.from) + '</span><span class="msg-time">' + esc(fmtTime(m.ts || Date.now())) + "</span></div>" +
+      '<div class="msg-meta"><span class="msg-name">' + esc(m.from) + "</span>" +
+      (role ? '<span class="msg-role">' + esc(role) + "</span>" : "") +
+      '<span class="msg-time">' + esc(fmtTime(m.ts || Date.now())) + "</span></div>" +
       '<div class="msg-text">' + esc(m.text) + "</div>" +
       "</div></div>";
   });
@@ -973,7 +1050,12 @@ function openTaskForm(task, presetStatus) {
 function bindEvents() {
   // 탭
   $$(".tab").forEach((btn) => btn.addEventListener("click", () => switchTab(btn.dataset.tab)));
-  $$("[data-goto]").forEach((btn) => btn.addEventListener("click", () => switchTab(btn.dataset.goto)));
+  $$("[data-goto]").forEach((btn) =>
+    btn.addEventListener("click", () => {
+      if (btn.dataset.channel) setChannel(btn.dataset.channel, true);
+      switchTab(btn.dataset.goto);
+    })
+  );
 
   // 움직임 토글
   const motionBtn = $("#motionToggle");
@@ -993,15 +1075,40 @@ function bindEvents() {
       const input = $("#chatInput");
       const text = (input.value || "").trim();
       if (!text) return;
-      const from = $("#chatFrom").value || chatFromValue;
       input.value = "";
-      const id = await dbPush("messages", { from, text, ts: Date.now() });
+      const id = await dbPush("messages", { from: chatFromValue, text, ts: Date.now(), channel: activeChannel });
       if (!id) toast("메시지를 보내지 못했어요");
       scrollChatToBottom(false);
     });
   }
-  const chatFrom = $("#chatFrom");
-  if (chatFrom) chatFrom.addEventListener("change", () => { chatFromValue = chatFrom.value; });
+
+  const channelBar = $("#channelBar");
+  if (channelBar) {
+    channelBar.addEventListener("click", (event) => {
+      const btn = event.target.closest("[data-channel-key]");
+      if (!btn) return;
+      setChannel(btn.dataset.channelKey, true);
+    });
+  }
+
+  const senderChips = $("#senderChips");
+  if (senderChips) {
+    senderChips.addEventListener("click", (event) => {
+      const btn = event.target.closest("[data-sender]");
+      if (!btn) return;
+      chatFromValue = btn.dataset.sender;
+      renderChatFrom();
+    });
+  }
+
+  const mentionChips = $("#mentionChips");
+  if (mentionChips) {
+    mentionChips.addEventListener("click", (event) => {
+      const btn = event.target.closest("[data-mention]");
+      if (!btn) return;
+      insertMention(btn.dataset.mention);
+    });
+  }
 
   // 안건 추가 / 삭제
   const addAgenda = $("#addAgenda");

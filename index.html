@@ -21,6 +21,7 @@
 </div>
 
 <header class="app-header">
+  <div class="app-header-inner">
   <div class="brand">
     <div class="brand-logo" aria-hidden="true">👑</div>
     <div class="brand-text">
@@ -33,6 +34,7 @@
       <span class="dot"></span><span id="connLabel">로컬 미리보기 모드</span>
     </span>
     <button id="dbBtn" class="btn ghost small" type="button">⚙️ DB 연결</button>
+  </div>
   </div>
 </header>
 
@@ -76,7 +78,7 @@
           <img src="assets/office-map.png" alt="여름이네 비서실 미니어처 오피스 — 대회의실, 작업실, 지휘실, 라운지" class="map-img" loading="eager" />
         </picture>
 
-        <button class="room-pin pin-director" data-goto="assistants" type="button"><span>🏛️ 지휘실</span></button>
+        <button class="room-pin pin-director" data-goto="meeting" data-channel="director" type="button"><span>🎯 지휘실</span></button>
         <button class="room-pin pin-meeting" data-goto="meeting" type="button"><span>🏛️ 대회의실</span></button>
         <button class="room-pin pin-work" data-goto="work" type="button"><span>📋 작업실</span></button>
         <button class="room-pin pin-lounge" data-goto="memos" type="button"><span>☕ 라운지</span></button>
@@ -106,9 +108,12 @@
       <div class="card-head">
         <div>
           <h2 class="section-title">💬 회의실</h2>
-          <p class="section-desc">안건을 핀으로 꽂아 두고, 비서들과 실시간으로 이야기해요.</p>
+          <p class="section-desc">방을 골라 이야기하고, 안건은 핀으로 꽂아 둬요.</p>
         </div>
       </div>
+
+      <div class="channel-bar" id="channelBar"></div>
+      <div class="channel-line" id="channelLine">🏛️ 대회의실 · ON 2명</div>
 
       <div class="agenda-bar">
         <span class="agenda-label">📌 안건</span>
@@ -118,11 +123,17 @@
 
       <div class="chat-window" id="chatWindow" aria-live="polite"></div>
 
-      <form class="chat-form" id="chatForm">
-        <select id="chatFrom" class="chat-from" aria-label="보내는 이"></select>
-        <input id="chatInput" class="chat-input" type="text" placeholder="메시지를 입력하고 Enter…" autocomplete="off" maxlength="500" />
-        <button class="btn primary" type="submit">보내기</button>
-      </form>
+      <div class="composer">
+        <div class="sender-row">
+          <span class="sender-label">발신</span>
+          <div class="sender-chips" id="senderChips"></div>
+        </div>
+        <div class="mention-row" id="mentionChips"></div>
+        <form class="chat-form" id="chatForm">
+          <input id="chatInput" class="chat-input" type="text" placeholder="메시지를 입력하고 Enter…  (@로 부르기)" autocomplete="off" maxlength="500" />
+          <button class="btn primary" type="submit">보내기</button>
+        </form>
+      </div>
     </div>
   </section>
 
