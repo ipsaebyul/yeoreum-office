@@ -1,0 +1,1261 @@
+/* ==========================================================
+   여름이네 비서실 — app.js
+   · 기본은 localStorage 기반 로컬 미리보기 모드
+   · ⚙️ DB 연결에서 firebaseConfig를 넣으면 Realtime Database 실시간 모드
+   ========================================================== */
+
+/* ---------- 0. 설정 ---------- */
+const NS = "yeoreum-office";               // Realtime Database 안에서 쓸 폴더 이름
+const LS_KEY = "yeoreum-office-v1";        // 로컬 데이터 키
+const LS_CFG = "yeoreum-office-firebase-config";
+const LS_MOTION = "yeoreum-office-motion";
+
+// 여기에 firebaseConfig를 직접 넣어 두어도 됩니다. (비워 두면 로컬 모드로 시작)
+const DEFAULT_FIREBASE_CONFIG = {
+  // apiKey: "",
+  // authDomain: "",
+  // databaseURL: "",
+  // projectId: "",
+};
+
+const STATUSES = ["대기중", "업무중", "회의중", "휴식중"];
+const STATUS_DOT = { "대기중": "", "업무중": "busy", "회의중": "busy", "휴식중": "rest" };
+const MEMO_COLORS = ["pink", "sky", "sage", "butter", "cream"];
+const MEMO_COLOR_HEX = { pink: "#fbd7dc", sky: "#cfe8f5", sage: "#d9ecdc", butter: "#fbe8c2", cream: "#f7ead9" };
+const PROJECT_STATUSES = ["기획중", "진행중", "검토중", "보류", "완료"];
+const TASK_COLUMNS = [
+  { key: "todo", label: "할 일", cls: "col-todo" },
+  { key: "doing", label: "진행 중", cls: "col-doing" },
+  { key: "done", label: "완료", cls: "col-done" },
+];
+const AVATAR_FALLBACK = { "혜민 님": { emoji: "🌷", color: "#fde3e7" } };
+
+/* ---------- 1. 상태 ---------- */
+const COLLECTIONS = ["meta", "assistants", "messages", "agenda", "projects", "memos", "tasks"];
+let mode = "local";
+let fb = { app: null, db: null, mod: null, appMod: null };
+let fbUnsubs = [];
+let cache = {};
+COLLECTIONS.forEach((c) => { cache[c] = {}; });
+const renderSubs = Object.fromEntries(COLLECTIONS.map((c) => [c, []]));
+
+let lookups = {};            // select에 쓸 비서 목록 캐시
+let chatFromValue = "토르";
+let projectFilter = "전체";
+let motionOn = localStorage.getItem(LS_MOTION) !== "off";
+let lastMessageCount = null;
+
+/* ---------- 2. 작은 도구들 ---------- */
+const $ = (sel, root = document) => root.querySelector(sel);
+const $$ = (sel, root = document) => Array.from(root.querySelectorAll(sel));
+const pad = (n) => String(n).padStart(2, "0");
+
+function esc(value) {
+  return String(value == null ? "" : value)
+    .replace(/&/g, "&amp;")
+    .replace(/</g, "&lt;")
+    .replace(/>/g, "&gt;")
+    .replace(/"/g, "&quot;")
+    .replace(/'/g, "&#39;");
+}
+
+function uid(prefix = "id") {
+  return prefix + "-" + Date.now().toString(36) + "-" + Math.random().toString(36).slice(2, 7);
+}
+
+function fmtTime(ts) {
+  const d = new Date(ts);
+  return pad(d.getHours()) + ":" + pad(d.getMinutes());
+}
+function fmtDay(ts) {
+  const d = new Date(ts);
+  const days = ["일", "월", "화", "수", "목", "금", "토"];
+  return d.getFullYear() + "년 " + (d.getMonth() + 1) + "월 " + d.getDate() + "일 " + days[d.getDay()] + "요일";
+}
+function dayKey(ts) {
+  const d = new Date(ts);
+  return d.getFullYear() + "-" + pad(d.getMonth() + 1) + "-" + pad(d.getDate());
+}
+function fmtDayChip(ts) {
+  const today = dayKey(Date.now());
+  const yesterday = dayKey(Date.now() - 86400000);
+  const k = dayKey(ts);
+  if (k === today) return "오늘";
+  if (k === yesterday) return "어제";
+  return fmtDay(ts);
+}
+function fmtRel(ts) {
+  if (!ts) return "기록 없음";
+  const diff = Date.now() - ts;
+  if (diff < 60000) return "방금 전";
+  if (diff < 3600000) return Math.floor(diff / 60000) + "분 전";
+  if (diff < 86400000) return Math.floor(diff / 3600000) + "시간 전";
+  if (diff < 604800000) return Math.floor(diff / 86400000) + "일 전";
+  return fmtDay(ts);
+}
+
+let toastTimer = null;
+function toast(message) {
+  const el = $("#toast");
+  el.textContent = message;
+  el.classList.add("show");
+  clearTimeout(toastTimer);
+  toastTimer = setTimeout(() => el.classList.remove("show"), 2400);
+}
+
+/* ---------- 3. 데이터 계층 ---------- */
+function readLocalAll() {
+  try {
+    return JSON.parse(localStorage.getItem(LS_KEY) || "null") || {};
+  } catch (err) {
+    console.warn("로컬 데이터를 읽지 못했어요", err);
+    return {};
+  }
+}
+function writeLocalAll(data) {
+  try {
+    localStorage.setItem(LS_KEY, JSON.stringify(data));
+  } catch (err) {
+    toast("브라우저 저장 공간을 쓰지 못했어요");
+  }
+}
+function emit(col) {
+  (renderSubs[col] || []).forEach((fn) => {
+    try { fn(cache[col]); } catch (err) { console.error(err); }
+  });
+}
+
+async function dbSet(col, id, obj) {
+  if (mode === "firebase" && fb.mod) {
+    await fb.mod.set(fb.mod.ref(fb.db, NS + "/" + col + "/" + id), obj);
+    return;
+  }
+  const data = readLocalAll();
+  if (!data[col]) data[col] = {};
+  data[col][id] = obj;
+  writeLocalAll(data);
+  cache[col] = Object.assign({}, cache[col], { [id]: obj });
+  emit(col);
+}
+
+async function dbUpdate(col, id, patch) {
+  if (mode === "firebase" && fb.mod) {
+    await fb.mod.update(fb.mod.ref(fb.db, NS + "/" + col + "/" + id), patch);
+    return;
+  }
+  const data = readLocalAll();
+  const current = (data[col] && data[col][id]) || {};
+  const next = Object.assign({}, current, patch);
+  if (!data[col]) data[col] = {};
+  data[col][id] = next;
+  writeLocalAll(data);
+  cache[col] = Object.assign({}, cache[col], { [id]: next });
+  emit(col);
+}
+
+async function dbRemove(col, id) {
+  if (mode === "firebase" && fb.mod) {
+    await fb.mod.remove(fb.mod.ref(fb.db, NS + "/" + col + "/" + id));
+    return;
+  }
+  const data = readLocalAll();
+  if (data[col]) delete data[col][id];
+  writeLocalAll(data);
+  const next = Object.assign({}, cache[col]);
+  delete next[id];
+  cache[col] = next;
+  emit(col);
+}
+
+async function dbPush(col, payload) {
+  if (mode === "firebase" && fb.mod) {
+    const ref = fb.mod.push(fb.mod.ref(fb.db, NS + "/" + col));
+    await fb.mod.set(ref, Object.assign({}, payload, { id: ref.key }));
+    return ref.key;
+  }
+  const id = uid("m");
+  await dbSet(col, id, Object.assign({}, payload, { id }));
+  return id;
+}
+
+/* ---------- 4. 기본 데이터 ---------- */
+function defaultData() {
+  const t = Date.now();
+  return {
+    meta: { seeded: true, seededAt: t, name: "여름이네 비서실" },
+    assistants: {
+      "a-tor": { id: "a-tor", name: "토르", role: "혜민 님 비서", emoji: "🧸", color: "#f6e4cf", status: "대기중", task: "비서실 웹페이지 다듬는 중", updatedAt: t - 4 * 60000, order: 1 },
+      "a-jun": { id: "a-jun", name: "준형님 비서", role: "준형 님 비서", emoji: "🐱", color: "#d6ebf8", status: "업무중", task: "연못 문파 사이트 기획 정리", updatedAt: t - 12 * 60000, order: 2 },
+    },
+    agenda: {
+      "g-1": { id: "g-1", text: "이번 주 비서실 운영 점검", ts: t - 3600000 },
+    },
+    messages: {
+      "m-welcome": { id: "m-welcome", from: "토르", text: "여름이네 비서실 문 열었어요! 🌷 필요한 건 언제든 말씀해 주세요.", ts: t - 52 * 60000 },
+      "m-welcome-2": { id: "m-welcome-2", from: "준형님 비서", text: "연못 사이트 포인트 상점 초안 정리해서 작업실에 올려 둘게요.", ts: t - 38 * 60000 },
+    },
+    projects: {
+      "p-yeonmot": { id: "p-yeonmot", title: "연못 문파 사이트", status: "진행중", owner: "준형님 비서", memo: "포인트 적립 상점 + 싸이월드식 마이홈 아바타 꾸미기 기획", link: "", ts: t - 3 * 3600000 },
+      "p-office": { id: "p-office", title: "여름이네 비서실 세팅", status: "진행중", owner: "토르", memo: "6개 탭 · 오피스 맵 · Firebase 실시간 연동", link: "", ts: t - 2 * 3600000 },
+      "p-fukuoka": { id: "p-fukuoka", title: "후쿠오카 2박 3일 준비", status: "기획중", owner: "토르", memo: "2027년 설 전 평일 · 서준이 동반 일정과 식당 후보", link: "", ts: t - 30 * 3600000 },
+    },
+    memos: {
+      "memo-1": { id: "memo-1", text: "서준이 하원 후 옥구공원 산책 코스 🌳", color: "sage", pinned: true, ts: t - 5 * 3600000 },
+      "memo-2": { id: "memo-2", text: "연못 포인트 상점 아이디어 — 튤립 쿠폰, 출석 체크", color: "pink", pinned: false, ts: t - 4 * 3600000 },
+      "memo-3": { id: "memo-3", text: "비서실에 인스팅트 · 뮤즈 합류시키기", color: "sky", pinned: false, ts: t - 3 * 3600000 },
+      "memo-4": { id: "memo-4", text: "장보기: 보습 크림, 애호박 · 단호박", color: "butter", pinned: false, ts: t - 2 * 3600000 },
+    },
+    tasks: {
+      "t-1": { id: "t-1", title: "오피스 맵 방 라벨 위치 다듬기", status: "doing", owner: "토르", ts: t - 40 * 60000 },
+      "t-2": { id: "t-2", title: "Firebase Realtime Database 만들고 DB 연결하기", status: "todo", owner: "혜민 님", ts: t - 30 * 60000 },
+      "t-3": { id: "t-3", title: "연못 사이트 포인트 상점 기획서 정리", status: "doing", owner: "준형님 비서", ts: t - 90 * 60000 },
+      "t-4": { id: "t-4", title: "비서실 6개 탭 뼈대 만들기", status: "done", owner: "토르", ts: t - 120 * 60000 },
+    },
+  };
+}
+
+/* ---------- 5. 로컬 모드 ---------- */
+function initLocal() {
+  const data = readLocalAll();
+  if (!data.meta || !data.meta.seeded) {
+    const seed = defaultData();
+    COLLECTIONS.forEach((col) => {
+      data[col] = Object.assign({}, data[col] || {}, seed[col] || {});
+    });
+    writeLocalAll(data);
+  }
+  COLLECTIONS.forEach((col) => {
+    cache[col] = data[col] || {};
+    emit(col);
+  });
+}
+
+function unsubscribeAll() {
+  fbUnsubs.forEach((fn) => { try { fn(); } catch (err) { /* noop */ } });
+  fbUnsubs = [];
+}
+
+/* ---------- 6. Firebase 모드 ---------- */
+const FB_VERSION = "10.14.1";
+
+function parseConfig(text) {
+  const raw = String(text || "").trim();
+  if (!raw) throw new Error("firebaseConfig가 비어 있어요.");
+  if (raw.charAt(0) === "{") {
+    let parsed;
+    try { parsed = JSON.parse(raw); } catch (err) { throw new Error("JSON 형식이 올바르지 않아요. 따옴표와 쉼표를 확인해 주세요."); }
+    if (parsed.firebaseConfig) parsed = parsed.firebaseConfig;
+    if (!parsed.databaseURL) throw new Error("JSON 안에 databaseURL이 없어요.");
+    return parsed;
+  }
+  if (/^https?:\/\//.test(raw)) {
+    return { databaseURL: raw.replace(/\/+$/, "") };
+  }
+  throw new Error("JSON을 붙여넣거나 databaseURL 주소를 넣어 주세요.");
+}
+
+async function connectFirebase(config, options = {}) {
+  const save = options.save !== false;
+  setConnState("connecting");
+  try {
+    const appMod = await import("https://www.gstatic.com/firebasejs/" + FB_VERSION + "/firebase-app.js");
+    const dbMod = await import("https://www.gstatic.com/firebasejs/" + FB_VERSION + "/firebase-database.js");
+
+    unsubscribeAll();
+    if (fb.app && fb.appMod) {
+      try { await fb.appMod.deleteApp(fb.app); } catch (err) { /* noop */ }
+    }
+
+    const app = appMod.initializeApp(config);
+    const db = dbMod.getDatabase(app);
+    fb = { app, db, mod: dbMod, appMod };
+    mode = "firebase";
+
+    await seedFirebaseIfEmpty();
+
+    COLLECTIONS.forEach((col) => {
+      const colRef = dbMod.ref(db, NS + "/" + col);
+      const off = dbMod.onValue(
+        colRef,
+        (snap) => {
+          cache[col] = snap.val() || {};
+          setConnState("firebase");
+          emit(col);
+        },
+        (err) => {
+          console.warn("Realtime Database 읽기 오류", err);
+          setConnState("error");
+          toast("Firebase 권한을 확인해 주세요 (규칙 설정)");
+        }
+      );
+      fbUnsubs.push(off);
+    });
+
+    const connOff = dbMod.onValue(dbMod.ref(db, ".info/connected"), (snap) => {
+      setConnState(snap.val() ? "firebase" : "connecting");
+    });
+    fbUnsubs.push(connOff);
+
+    if (save) {
+      try { localStorage.setItem(LS_CFG, JSON.stringify(config)); } catch (err) { /* noop */ }
+    }
+    updateModeUI();
+    return true;
+  } catch (err) {
+    console.error("Firebase 연결 실패", err);
+    mode = "local";
+    fb = { app: null, db: null, mod: null, appMod: null };
+    setConnState("error");
+    throw err;
+  }
+}
+
+async function seedFirebaseIfEmpty() {
+  const metaRef = fb.mod.ref(fb.db, NS + "/meta");
+  const snap = await fb.mod.get(metaRef);
+  if (snap.exists()) return;
+  const seed = defaultData();
+  const order = ["assistants", "projects", "memos", "tasks", "agenda", "messages"];
+  for (const col of order) {
+    if (seed[col]) {
+      await fb.mod.set(fb.mod.ref(fb.db, NS + "/" + col), seed[col]);
+    }
+  }
+  await fb.mod.set(metaRef, seed.meta);
+}
+
+async function goLocalMode(silent) {
+  unsubscribeAll();
+  if (fb.app && fb.appMod) {
+    try { await fb.appMod.deleteApp(fb.app); } catch (err) { /* noop */ }
+  }
+  fb = { app: null, db: null, mod: null, appMod: null };
+  mode = "local";
+  try { localStorage.removeItem(LS_CFG); } catch (err) { /* noop */ }
+  initLocal();
+  updateModeUI();
+  if (!silent) toast("로컬 미리보기 모드로 돌아왔어요");
+}
+
+function resolveBootConfig() {
+  const params = new URLSearchParams(location.search);
+  if (params.get("db") === "local") return null;
+
+  const inline = params.get("config") || params.get("fb");
+  if (inline) {
+    try {
+      const json = decodeURIComponent(escape(atob(inline.replace(/-/g, "+").replace(/_/g, "/"))));
+      return parseConfig(json);
+    } catch (err) {
+      console.warn("URL의 firebaseConfig를 읽지 못했어요", err);
+    }
+  }
+  try {
+    const saved = localStorage.getItem(LS_CFG);
+    if (saved) return parseConfig(saved);
+  } catch (err) { /* noop */ }
+  if (window.YEOREUM_FIREBASE_CONFIG && window.YEOREUM_FIREBASE_CONFIG.databaseURL) return window.YEOREUM_FIREBASE_CONFIG;
+  if (DEFAULT_FIREBASE_CONFIG && DEFAULT_FIREBASE_CONFIG.databaseURL) return DEFAULT_FIREBASE_CONFIG;
+  return null;
+}
+
+/* ---------- 7. 연결 상태 UI ---------- */
+function setConnState(state) {
+  const badge = $("#connBadge");
+  const label = $("#connLabel");
+  if (!badge || !label) return;
+  badge.classList.remove("local", "firebase", "connecting", "error");
+  if (state === "firebase") {
+    badge.classList.add("firebase");
+    label.textContent = "Firebase 실시간 연결됨";
+  } else if (state === "connecting") {
+    badge.classList.add("connecting");
+    label.textContent = "Firebase 연결 중…";
+  } else if (state === "error") {
+    badge.classList.add("error");
+    label.textContent = "연결 확인 필요";
+  } else {
+    badge.classList.add("local");
+    label.textContent = "로컬 미리보기 모드";
+  }
+  const dbCurrent = $("#dbCurrent");
+  if (dbCurrent) {
+    dbCurrent.innerHTML = mode === "firebase"
+      ? "지금은 <b>Firebase 실시간 연결</b> 상태예요. 비서들과 같은 데이터를 실시간으로 봐요."
+      : "지금은 <b>로컬 미리보기 모드</b>예요. Firebase를 연결하면 비서들과 실시간으로 같은 데이터를 봐요.";
+  }
+}
+function updateModeUI() {
+  setConnState(mode === "firebase" ? "firebase" : "local");
+  const footerMode = $("#footerMode");
+  if (footerMode) footerMode.textContent = mode === "firebase" ? "Firebase Realtime Database" : "로컬 브라우저";
+}
+
+/* ---------- 8. 보조 조회 ---------- */
+function assistantList() {
+  return Object.values(cache.assistants || {}).sort((a, b) => (a.order || 0) - (b.order || 0) || String(a.name).localeCompare(String(b.name), "ko"));
+}
+function assistantByName(name) {
+  return assistantList().find((a) => a.name === name) || null;
+}
+function avatarOf(name) {
+  const found = assistantByName(name);
+  if (found) return { emoji: found.emoji || "🧸", color: found.color || "#f6e4cf" };
+  return AVATAR_FALLBACK[name] || { emoji: "🙂", color: "#f4efe9" };
+}
+function peopleNames() {
+  return assistantList().map((a) => a.name).concat(["혜민 님"]);
+}
+function activeCount() {
+  return assistantList().filter((a) => a.status !== "휴식중").length;
+}
+function standbyCount() {
+  return assistantList().filter((a) => a.status === "대기중").length;
+}
+
+/* ---------- 9. 탭 ---------- */
+const TABS = ["map", "meeting", "work", "assistants", "memos", "tasks"];
+
+function switchTab(tab) {
+  if (!TABS.includes(tab)) tab = "map";
+  $$(".tab").forEach((btn) => {
+    const on = btn.dataset.tab === tab;
+    btn.classList.toggle("active", on);
+    btn.setAttribute("aria-selected", on ? "true" : "false");
+  });
+  $$(".panel").forEach((panel) => {
+    panel.classList.toggle("active", panel.id === "panel-" + tab);
+  });
+  if (location.hash !== "#" + tab) {
+    history.replaceState(null, "", "#" + tab);
+  }
+  if (tab === "meeting") scrollChatToBottom(true);
+  window.scrollTo({ top: 0, behavior: "smooth" });
+}
+
+/* ---------- 10. 렌더: 오피스 맵 ---------- */
+const BADGE_SLOTS = [
+  { left: 45, top: 45 },
+  { left: 67, top: 45 },
+  { left: 49, top: 25 },
+  { left: 27, top: 44 },
+  { left: 78, top: 66 },
+  { left: 48, top: 70 },
+];
+
+function renderHero() {
+  const list = assistantList();
+  const standby = standbyCount();
+  const title = $("#heroTitle");
+  const count = $("#heroCount");
+  if (count) count.textContent = String(standby > 0 ? standby : list.length);
+  if (title) {
+    if (standby > 0) {
+      title.innerHTML = "혜민 님, <br class='only-mobile' />비서 " + esc(standby) + "명이 대기 중이에요";
+    } else {
+      title.innerHTML = "혜민 님, <br class='only-mobile' />비서 " + esc(list.length) + "명이 분주하게 움직이고 있어요";
+    }
+  }
+  const onPill = $("#onPill");
+  if (onPill) onPill.textContent = "👥 ON " + activeCount() + "명";
+  const roomsPill = $("#roomsPill");
+  if (roomsPill) roomsPill.textContent = "🟢 3개 방 가동";
+
+  const toggle = $("#motionToggle");
+  const frame = $("#mapFrame");
+  if (toggle) {
+    toggle.textContent = motionOn ? "✨ 움직임 ON" : "🌙 움직임 OFF";
+    toggle.classList.toggle("on", motionOn);
+    toggle.classList.toggle("off", !motionOn);
+    toggle.setAttribute("aria-pressed", motionOn ? "true" : "false");
+  }
+  if (frame) frame.classList.toggle("motion-on", motionOn);
+}
+
+function renderMapAssistants() {
+  const wrap = $("#mapAssistants");
+  if (!wrap) return;
+  const list = assistantList();
+  wrap.innerHTML = list
+    .slice(0, 6)
+    .map((a, i) => {
+      const slot = BADGE_SLOTS[i % BADGE_SLOTS.length];
+      const dotCls = STATUS_DOT[a.status] || "";
+      return (
+        '<div class="assistant-badge" style="left:' + slot.left + "%;top:" + slot.top + '%">' +
+        '<span class="ab-emoji" style="background:' + esc(a.color || "#f6e4cf") + '">' + esc(a.emoji || "🧸") + "</span>" +
+        '<span class="ab-name">' + esc(a.name) + "</span>" +
+        '<span class="ab-dot ' + dotCls + '"></span>' +
+        "</div>"
+      );
+    })
+    .join("");
+}
+
+function renderSummary() {
+  const wrap = $("#mapSummary");
+  if (!wrap) return;
+  const msgs = Object.values(cache.messages || {});
+  const lastMsg = msgs.sort((a, b) => (b.ts || 0) - (a.ts || 0))[0];
+  const agendaCount = Object.keys(cache.agenda || {}).length;
+  const doingProjects = Object.values(cache.projects || {}).filter((p) => p.status === "진행중").length;
+  const memoCount = Object.keys(cache.memos || {}).length;
+  const openTasks = Object.values(cache.tasks || {}).filter((t) => t.status !== "done").length;
+
+  const items = [
+    { emoji: "🏛️", bg: "#fdeef0", title: "대회의실", text: "안건 " + agendaCount + "개 · 최근 대화 " + (lastMsg ? fmtRel(lastMsg.ts) : "없음"), time: lastMsg ? fmtTime(lastMsg.ts) : "" },
+    { emoji: "📋", bg: "#e7f2f9", title: "작업실", text: "진행 중 프로젝트 " + doingProjects + "개", time: "" },
+    { emoji: "☕", bg: "#eaf3e6", title: "라운지", text: "포스트잇 " + memoCount + "장", time: "" },
+    { emoji: "✅", bg: "#fff2dd", title: "할일 보드", text: "남은 할 일 " + openTasks + "개", time: "" },
+  ];
+
+  wrap.innerHTML = items
+    .map(
+      (it) =>
+        '<div class="mini">' +
+        '<span class="mini-emoji" style="background:' + it.bg + '">' + it.emoji + "</span>" +
+        '<span class="mini-text"><b>' + it.title + "</b><span>" + esc(it.text) + "</span></span>" +
+        (it.time ? '<span class="mini-time">' + esc(it.time) + "</span>" : "") +
+        "</div>"
+    )
+    .join("");
+}
+
+/* ---------- 11. 렌더: 회의실 ---------- */
+function renderChatFrom() {
+  const sel = $("#chatFrom");
+  if (!sel) return;
+  const names = peopleNames();
+  if (!names.includes(chatFromValue)) chatFromValue = names[0] || "혜민 님";
+  sel.innerHTML = names.map((n) => '<option value="' + esc(n) + '"' + (n === chatFromValue ? " selected" : "") + ">" + esc(n) + "</option>").join("");
+}
+
+function renderAgenda() {
+  const wrap = $("#agendaList");
+  if (!wrap) return;
+  const list = Object.values(cache.agenda || {}).sort((a, b) => (a.ts || 0) - (b.ts || 0));
+  if (!list.length) {
+    wrap.innerHTML = '<span class="section-desc">아직 핀 꽂은 안건이 없어요.</span>';
+    return;
+  }
+  wrap.innerHTML = list
+    .map(
+      (g) =>
+        '<span class="agenda-chip">' + esc(g.text) +
+        '<button type="button" data-agenda-remove="' + esc(g.id) + '" aria-label="안건 삭제">✕</button></span>'
+    )
+    .join("");
+}
+
+function renderChat() {
+  const win = $("#chatWindow");
+  if (!win) return;
+  const nearBottom = win.scrollHeight - win.scrollTop - win.clientHeight < 90;
+  const list = Object.values(cache.messages || {}).sort((a, b) => (a.ts || 0) - (b.ts || 0));
+
+  if (!list.length) {
+    win.innerHTML = '<div class="chat-empty">아직 대화가 없어요.<br />첫 마디를 건네 볼까요? 🌷</div>';
+    lastMessageCount = 0;
+    return;
+  }
+
+  let html = "";
+  let lastDay = "";
+  list.forEach((m) => {
+    const k = dayKey(m.ts || Date.now());
+    if (k !== lastDay) {
+      html += '<div class="date-chip">' + esc(fmtDayChip(m.ts)) + "</div>";
+      lastDay = k;
+    }
+    const mine = m.from === "혜민 님";
+    const avatar = avatarOf(m.from);
+    html +=
+      '<div class="msg' + (mine ? " mine" : "") + '">' +
+      '<span class="avatar" style="background:' + esc(avatar.color) + '">' + esc(avatar.emoji) + "</span>" +
+      '<div class="msg-body">' +
+      '<div class="msg-meta"><span class="msg-name">' + esc(m.from) + '</span><span class="msg-time">' + esc(fmtTime(m.ts || Date.now())) + "</span></div>" +
+      '<div class="msg-text">' + esc(m.text) + "</div>" +
+      "</div></div>";
+  });
+  win.innerHTML = html;
+
+  if (nearBottom || lastMessageCount === null || list.length !== lastMessageCount) {
+    scrollChatToBottom(false);
+  }
+  lastMessageCount = list.length;
+}
+
+function scrollChatToBottom(instant) {
+  const win = $("#chatWindow");
+  if (!win) return;
+  win.scrollTo({ top: win.scrollHeight, behavior: instant ? "auto" : "smooth" });
+}
+
+/* ---------- 12. 렌더: 작업실 ---------- */
+function renderProjectFilters() {
+  const wrap = $("#projectFilters");
+  if (!wrap) return;
+  const present = PROJECT_STATUSES.filter((s) => Object.values(cache.projects || {}).some((p) => p.status === s));
+  const options = ["전체"].concat(present);
+  if (!options.includes(projectFilter)) projectFilter = "전체";
+  wrap.innerHTML = options
+    .map((s) => '<button type="button" class="filter-chip' + (s === projectFilter ? " active" : "") + '" data-project-filter="' + esc(s) + '">' + esc(s) + "</button>")
+    .join("");
+}
+
+function renderProjects() {
+  renderProjectFilters();
+  const grid = $("#projectGrid");
+  if (!grid) return;
+  let list = Object.values(cache.projects || {}).sort((a, b) => (b.ts || 0) - (a.ts || 0));
+  if (projectFilter !== "전체") list = list.filter((p) => p.status === projectFilter);
+
+  if (!list.length) {
+    grid.innerHTML = '<div class="empty-hint">아직 카드가 없어요. 새 프로젝트를 추가해 보세요.</div>';
+    return;
+  }
+
+  grid.innerHTML = list
+    .map((p) => {
+      const link = p.link
+        ? '<a href="' + esc(p.link) + '" target="_blank" rel="noopener">🔗 링크 열기</a>'
+        : "";
+      return (
+        '<article class="project-card">' +
+        '<div class="project-top"><h3 class="project-title">' + esc(p.title) + '</h3>' +
+        '<span class="card-badge st-' + esc(p.status) + '">' + esc(p.status) + "</span></div>" +
+        (p.memo ? '<p class="project-memo">' + esc(p.memo) + "</p>" : "") +
+        '<div class="project-meta">' +
+        (p.owner ? '<span class="owner-chip">👤 ' + esc(p.owner) + "</span>" : "") +
+        '<span>' + esc(fmtRel(p.ts)) + " 업데이트</span>" +
+        '</div>' +
+        (link ? '<div class="project-link">' + link + "</div>" : "") +
+        '<div class="project-actions">' +
+        '<button type="button" class="btn ghost tiny" data-project-edit="' + esc(p.id) + '">✏️ 편집</button>' +
+        '<button type="button" class="btn ghost tiny danger" data-project-del="' + esc(p.id) + '">🗑 삭제</button>' +
+        "</div></article>"
+      );
+    })
+    .join("");
+}
+
+/* ---------- 13. 렌더: 비서현황 ---------- */
+function renderAssistants() {
+  const grid = $("#assistantGrid");
+  if (!grid) return;
+  const list = assistantList();
+  if (!list.length) {
+    grid.innerHTML = '<div class="empty-hint">아직 비서가 없어요. + 새 비서 추가로 첫 비서를 모셔 와요.</div>';
+    return;
+  }
+  grid.innerHTML = list
+    .map((a) => {
+      const statusOptions = STATUSES.map((s) => '<option value="' + s + '"' + (s === a.status ? " selected" : "") + ">" + s + "</option>").join("");
+      return (
+        '<article class="assistant-card">' +
+        '<div class="assistant-face" style="background:' + esc(a.color || "#f6e4cf") + '">' + esc(a.emoji || "🧸") + "</div>" +
+        '<div class="assistant-body">' +
+        '<div class="assistant-line"><h3 class="assistant-name">' + esc(a.name) + "</h3>" +
+        '<span class="assistant-role">' + esc(a.role || "비서") + "</span>" +
+        '<select class="status-pill status-' + esc(STATUSES.includes(a.status) ? a.status : "대기중") + '" data-status-id="' + esc(a.id) + '" aria-label="' + esc(a.name) + ' 상태">' + statusOptions + "</select></div>" +
+        '<p class="assistant-task"><span class="task-label">현재 작업</span><span>' + esc(a.task || "아직 배정된 작업이 없어요") + "</span></p>" +
+        '<p class="assistant-updated">🕒 마지막 업데이트 ' + esc(fmtRel(a.updatedAt)) + "</p>" +
+        '<div class="assistant-actions">' +
+        '<button type="button" class="btn ghost tiny" data-assistant-edit="' + esc(a.id) + '">✏️ 편집</button>' +
+        '<button type="button" class="btn ghost tiny danger" data-assistant-del="' + esc(a.id) + '">🗑 삭제</button>' +
+        "</div></div></article>"
+      );
+    })
+    .join("");
+}
+
+/* ---------- 14. 렌더: 메모장 ---------- */
+function renderMemos() {
+  const grid = $("#memoGrid");
+  if (!grid) return;
+  const list = Object.values(cache.memos || {}).sort((a, b) => {
+    if (!!b.pinned !== !!a.pinned) return b.pinned ? 1 : -1;
+    return (b.ts || 0) - (a.ts || 0);
+  });
+  if (!list.length) {
+    grid.innerHTML = '<div class="empty-hint">아직 메모가 없어요. + 메모 추가로 생각을 붙여 두세요.</div>';
+    return;
+  }
+  grid.innerHTML = list
+    .map((m) => {
+      const color = MEMO_COLORS.includes(m.color) ? m.color : "pink";
+      return (
+        '<article class="memo color-' + color + (m.pinned ? " pinned" : "") + '">' +
+        (m.pinned ? '<span class="pin-flag" aria-hidden="true">📌</span>' : "") +
+        '<p class="memo-text">' + esc(m.text) + "</p>" +
+        '<div class="memo-foot"><span class="memo-time">' + esc(fmtRel(m.ts)) + "</span>" +
+        '<span class="memo-tools">' +
+        '<button type="button" data-memo-pin="' + esc(m.id) + '" aria-label="고정 전환" title="고정">📌</button>' +
+        '<button type="button" data-memo-edit="' + esc(m.id) + '" aria-label="메모 편집" title="편집">✏️</button>' +
+        '<button type="button" data-memo-del="' + esc(m.id) + '" aria-label="메모 삭제" title="삭제">🗑</button>' +
+        "</span></div></article>"
+      );
+    })
+    .join("");
+}
+
+/* ---------- 15. 렌더: 할일 보드 ---------- */
+function renderTasks() {
+  const board = $("#taskBoard");
+  if (!board) return;
+  const all = Object.values(cache.tasks || {});
+  board.innerHTML = TASK_COLUMNS.map((col) => {
+    const items = all.filter((t) => (t.status || "todo") === col.key).sort((a, b) => (a.ts || 0) - (b.ts || 0));
+    const cards = items.length
+      ? items
+          .map((t) => {
+            const tools = [];
+            if (col.key === "todo") tools.push('<button type="button" data-task-move="' + esc(t.id) + '" data-to="doing" aria-label="진행 중으로" title="진행 중으로">→</button>');
+            if (col.key === "doing") {
+              tools.push('<button type="button" data-task-move="' + esc(t.id) + '" data-to="todo" aria-label="할 일로" title="할 일로">←</button>');
+              tools.push('<button type="button" data-task-move="' + esc(t.id) + '" data-to="done" aria-label="완료로" title="완료">✓</button>');
+            }
+            if (col.key === "done") tools.push('<button type="button" data-task-move="' + esc(t.id) + '" data-to="doing" aria-label="진행 중으로 되돌리기" title="되돌리기">↩</button>');
+            tools.push('<button type="button" data-task-edit="' + esc(t.id) + '" aria-label="할 일 편집" title="편집">✏️</button>');
+            tools.push('<button type="button" data-task-del="' + esc(t.id) + '" aria-label="할 일 삭제" title="삭제">🗑</button>');
+            return (
+              '<div class="task-card' + (col.key === "done" ? " task-done" : "") + '">' +
+              '<p class="task-title">' + esc(t.title) + "</p>" +
+              '<div class="task-foot">' +
+              (t.owner ? '<span class="task-owner">👤 ' + esc(t.owner) + "</span>" : "") +
+              '<span class="task-tools">' + tools.join("") + "</span>" +
+              "</div></div>"
+            );
+          })
+          .join("")
+      : '<div class="empty-hint">비어 있어요</div>';
+
+    return (
+      '<section class="board-col ' + col.cls + '">' +
+      '<div class="board-col-head"><span class="col-dot"></span><h3>' + col.label + "</h3>" +
+      '<span class="count-badge">' + items.length + "</span>" +
+      '<button type="button" class="board-add" data-task-add="' + col.key + '" aria-label="' + col.label + '에 추가">＋</button>' +
+      "</div>" + cards + "</section>"
+    );
+  }).join("");
+}
+
+/* ---------- 16. 공용 모달 ---------- */
+let modalSubmit = null;
+
+function openForm(config) {
+  const backdrop = $("#modalBackdrop");
+  $("#modalTitle").textContent = config.title || "편집";
+  const fieldsWrap = $("#modalFields");
+  fieldsWrap.innerHTML = "";
+
+  (config.fields || []).forEach((field) => {
+    const holder = document.createElement("label");
+    holder.className = "field";
+    const label = document.createElement("span");
+    label.className = "field-label";
+    label.textContent = field.label;
+    holder.appendChild(label);
+
+    let input;
+    if (field.type === "textarea") {
+      input = document.createElement("textarea");
+      input.rows = field.rows || 3;
+    } else if (field.type === "select") {
+      input = document.createElement("select");
+      (field.options || []).forEach((opt) => {
+        const value = typeof opt === "object" ? opt.value : opt;
+        const labelText = typeof opt === "object" ? opt.label : (value === "" ? "— 선택 안 함 —" : opt);
+        const o = document.createElement("option");
+        o.value = value;
+        o.textContent = labelText;
+        input.appendChild(o);
+      });
+    } else if (field.type === "color") {
+      input = document.createElement("input");
+      input.type = "hidden";
+      const row = document.createElement("div");
+      row.className = "color-row";
+      MEMO_COLORS.forEach((c) => {
+        const dot = document.createElement("button");
+        dot.type = "button";
+        dot.className = "color-dot" + ((field.value || "pink") === c ? " active" : "");
+        dot.style.background = MEMO_COLOR_HEX[c];
+        dot.dataset.color = c;
+        dot.setAttribute("aria-label", c);
+        dot.addEventListener("click", () => {
+          input.value = c;
+          Array.from(row.children).forEach((child) => child.classList.remove("active"));
+          dot.classList.add("active");
+        });
+        row.appendChild(dot);
+      });
+      input.value = field.value || "pink";
+      holder.appendChild(row);
+      fieldsWrap.appendChild(holder);
+      input.name = field.name;
+      fieldsWrap.appendChild(input);
+      return;
+    } else {
+      input = document.createElement("input");
+      input.type = "text";
+    }
+
+    input.name = field.name;
+    input.value = field.value == null ? "" : field.value;
+    if (field.placeholder) input.placeholder = field.placeholder;
+    if (field.required) input.required = true;
+    if (field.maxLength) input.maxLength = field.maxLength;
+    holder.appendChild(input);
+    fieldsWrap.appendChild(holder);
+  });
+
+  modalSubmit = (values) => {
+    if (config.onSubmit) config.onSubmit(values);
+  };
+
+  backdrop.hidden = false;
+  const first = fieldsWrap.querySelector("input, textarea, select");
+  if (first) setTimeout(() => first.focus(), 60);
+}
+
+function closeForm() {
+  $("#modalBackdrop").hidden = true;
+  modalSubmit = null;
+}
+
+function collectFormValues() {
+  const values = {};
+  $$("#modalFields [name]").forEach((el) => {
+    values[el.name] = el.value.trim();
+  });
+  return values;
+}
+
+/* ---------- 17. 편집 핸들러 ---------- */
+function openAssistantForm(assistant) {
+  const isNew = !assistant;
+  const colors = ["#f6e4cf", "#d6ebf8", "#e2f0dd", "#fbdde1", "#efe4f6", "#f9e9c9"];
+  openForm({
+    title: isNew ? "새 비서 추가" : assistant.name + " 편집",
+    fields: [
+      { name: "name", label: "이름", value: assistant ? assistant.name : "", placeholder: "예: 인스팅트", required: true, maxLength: 20 },
+      { name: "role", label: "역할", value: assistant ? assistant.role : "", placeholder: "예: 혜민 님 비서", maxLength: 30 },
+      { name: "emoji", label: "캐릭터 이모지", value: assistant ? assistant.emoji : "🐣", placeholder: "예: 🐣", maxLength: 4 },
+      { name: "color", label: "배경 색", type: "select", options: colors, value: assistant ? assistant.color : colors[0] },
+      { name: "task", label: "현재 작업 한 줄", value: assistant ? assistant.task : "", placeholder: "예: 일정 정리 중", maxLength: 80 },
+    ],
+    onSubmit: async (values) => {
+      const payload = {
+        id: assistant ? assistant.id : uid("a"),
+        name: values.name || "이름 없는 비서",
+        role: values.role || "비서",
+        emoji: values.emoji || "🐣",
+        color: values.color || colors[0],
+        status: assistant ? assistant.status : "대기중",
+        task: values.task || "",
+        order: assistant ? assistant.order : assistantList().length + 1,
+        updatedAt: Date.now(),
+      };
+      await dbSet("assistants", payload.id, payload);
+      closeForm();
+      toast(isNew ? "새 비서를 모셔 왔어요" : "비서 정보를 저장했어요");
+    },
+  });
+}
+
+function openProjectForm(project) {
+  const isNew = !project;
+  openForm({
+    title: isNew ? "새 프로젝트" : "프로젝트 편집",
+    fields: [
+      { name: "title", label: "프로젝트 이름", value: project ? project.title : "", placeholder: "예: 연못 문파 사이트", required: true, maxLength: 60 },
+      { name: "status", label: "진행 상태", type: "select", options: PROJECT_STATUSES, value: project ? project.status : "기획중" },
+      { name: "owner", label: "담당 비서", type: "select", options: [""].concat(peopleNames()), value: project ? project.owner || "" : "" },
+      { name: "memo", label: "메모", type: "textarea", value: project ? project.memo : "", placeholder: "무엇을 하는 프로젝트인지 적어 두세요", rows: 3, maxLength: 300 },
+      { name: "link", label: "링크 (선택)", value: project ? project.link : "", placeholder: "https://", maxLength: 300 },
+    ],
+    onSubmit: async (values) => {
+      const payload = {
+        id: project ? project.id : uid("p"),
+        title: values.title || "새 프로젝트",
+        status: values.status || "기획중",
+        owner: values.owner || "",
+        memo: values.memo || "",
+        link: values.link || "",
+        ts: Date.now(),
+      };
+      await dbSet("projects", payload.id, payload);
+      closeForm();
+      toast("프로젝트 카드를 저장했어요");
+    },
+  });
+}
+
+function openMemoForm(memo) {
+  const isNew = !memo;
+  openForm({
+    title: isNew ? "새 메모" : "메모 편집",
+    fields: [
+      { name: "text", label: "메모 내용", type: "textarea", value: memo ? memo.text : "", placeholder: "떠오른 생각을 적어 두세요", required: true, rows: 4, maxLength: 400 },
+      { name: "color", label: "색", type: "color", value: memo ? memo.color : "pink" },
+    ],
+    onSubmit: async (values) => {
+      const payload = {
+        id: memo ? memo.id : uid("memo"),
+        text: values.text || "",
+        color: MEMO_COLORS.includes(values.color) ? values.color : "pink",
+        pinned: memo ? !!memo.pinned : false,
+        ts: memo ? memo.ts : Date.now(),
+      };
+      await dbSet("memos", payload.id, payload);
+      closeForm();
+      toast("메모를 저장했어요");
+    },
+  });
+}
+
+function openTaskForm(task, presetStatus) {
+  const isNew = !task;
+  openForm({
+    title: isNew ? "새 할 일" : "할 일 편집",
+    fields: [
+      { name: "title", label: "할 일", value: task ? task.title : "", placeholder: "예: Firebase 대시보드 만들기", required: true, maxLength: 120 },
+      { name: "owner", label: "담당", type: "select", options: [""].concat(peopleNames()), value: task ? task.owner || "" : "" },
+      { name: "status", label: "상태", type: "select", options: TASK_COLUMNS.map((c) => ({ value: c.key, label: c.label })), value: task ? task.status || "todo" : presetStatus || "todo" },
+    ],
+    onSubmit: async (values) => {
+      const payload = {
+        id: task ? task.id : uid("t"),
+        title: values.title || "새 할 일",
+        owner: values.owner || "",
+        status: values.status || "todo",
+        ts: task ? task.ts : Date.now(),
+      };
+      await dbSet("tasks", payload.id, payload);
+      closeForm();
+      toast("할 일을 저장했어요");
+    },
+  });
+}
+
+/* ---------- 18. 이벤트 ---------- */
+function bindEvents() {
+  // 탭
+  $$(".tab").forEach((btn) => btn.addEventListener("click", () => switchTab(btn.dataset.tab)));
+  $$("[data-goto]").forEach((btn) => btn.addEventListener("click", () => switchTab(btn.dataset.goto)));
+
+  // 움직임 토글
+  const motionBtn = $("#motionToggle");
+  if (motionBtn) {
+    motionBtn.addEventListener("click", () => {
+      motionOn = !motionOn;
+      localStorage.setItem(LS_MOTION, motionOn ? "on" : "off");
+      renderHero();
+    });
+  }
+
+  // 채팅
+  const chatForm = $("#chatForm");
+  if (chatForm) {
+    chatForm.addEventListener("submit", async (event) => {
+      event.preventDefault();
+      const input = $("#chatInput");
+      const text = (input.value || "").trim();
+      if (!text) return;
+      const from = $("#chatFrom").value || chatFromValue;
+      input.value = "";
+      const id = await dbPush("messages", { from, text, ts: Date.now() });
+      if (!id) toast("메시지를 보내지 못했어요");
+      scrollChatToBottom(false);
+    });
+  }
+  const chatFrom = $("#chatFrom");
+  if (chatFrom) chatFrom.addEventListener("change", () => { chatFromValue = chatFrom.value; });
+
+  // 안건 추가 / 삭제
+  const addAgenda = $("#addAgenda");
+  if (addAgenda) {
+    addAgenda.addEventListener("click", () => {
+      openForm({
+        title: "안건 핀 꽂기",
+        fields: [{ name: "text", label: "안건", value: "", placeholder: "예: 다음 주 나들이 일정 정하기", required: true, maxLength: 80 }],
+        onSubmit: async (values) => {
+          if (!values.text) return;
+          const id = uid("g");
+          await dbSet("agenda", id, { id, text: values.text, ts: Date.now() });
+          closeForm();
+          toast("안건을 고정했어요");
+        },
+      });
+    });
+  }
+  const agendaList = $("#agendaList");
+  if (agendaList) {
+    agendaList.addEventListener("click", async (event) => {
+      const btn = event.target.closest("[data-agenda-remove]");
+      if (!btn) return;
+      await dbRemove("agenda", btn.dataset.agendaRemove);
+    });
+  }
+
+  // 비서
+  const addAssistant = $("#addAssistant");
+  if (addAssistant) addAssistant.addEventListener("click", () => openAssistantForm(null));
+
+  const assistantGrid = $("#assistantGrid");
+  if (assistantGrid) {
+    assistantGrid.addEventListener("click", async (event) => {
+      const edit = event.target.closest("[data-assistant-edit]");
+      if (edit) {
+        const found = cache.assistants[edit.dataset.assistantEdit];
+        if (found) openAssistantForm(found);
+        return;
+      }
+      const del = event.target.closest("[data-assistant-del]");
+      if (del) {
+        const found = cache.assistants[del.dataset.assistantDel];
+        if (found && confirm(found.name + " 비서를 명단에서 뺄까요?")) {
+          await dbRemove("assistants", found.id);
+          toast("비서를 명단에서 뺐어요");
+        }
+      }
+    });
+    assistantGrid.addEventListener("change", async (event) => {
+      const sel = event.target.closest("[data-status-id]");
+      if (!sel) return;
+      await dbUpdate("assistants", sel.dataset.statusId, { status: sel.value, updatedAt: Date.now() });
+      toast("상태를 ‘" + sel.value + "’(으)로 바꿨어요");
+    });
+  }
+
+  // 프로젝트
+  const addProject = $("#addProject");
+  if (addProject) addProject.addEventListener("click", () => openProjectForm(null));
+  const projectGrid = $("#projectGrid");
+  if (projectGrid) {
+    projectGrid.addEventListener("click", async (event) => {
+      const edit = event.target.closest("[data-project-edit]");
+      if (edit) {
+        const found = cache.projects[edit.dataset.projectEdit];
+        if (found) openProjectForm(found);
+        return;
+      }
+      const del = event.target.closest("[data-project-del]");
+      if (del) {
+        const found = cache.projects[del.dataset.projectDel];
+        if (found && confirm("‘" + found.title + "’ 카드를 삭제할까요?")) {
+          await dbRemove("projects", found.id);
+          toast("카드를 삭제했어요");
+        }
+      }
+    });
+  }
+  const filters = $("#projectFilters");
+  if (filters) {
+    filters.addEventListener("click", (event) => {
+      const chip = event.target.closest("[data-project-filter]");
+      if (!chip) return;
+      projectFilter = chip.dataset.projectFilter;
+      renderProjects();
+    });
+  }
+
+  // 메모
+  const addMemo = $("#addMemo");
+  if (addMemo) addMemo.addEventListener("click", () => openMemoForm(null));
+  const memoGrid = $("#memoGrid");
+  if (memoGrid) {
+    memoGrid.addEventListener("click", async (event) => {
+      const pin = event.target.closest("[data-memo-pin]");
+      if (pin) {
+        const found = cache.memos[pin.dataset.memoPin];
+        if (found) await dbUpdate("memos", found.id, { pinned: !found.pinned });
+        return;
+      }
+      const edit = event.target.closest("[data-memo-edit]");
+      if (edit) {
+        const found = cache.memos[edit.dataset.memoEdit];
+        if (found) openMemoForm(found);
+        return;
+      }
+      const del = event.target.closest("[data-memo-del]");
+      if (del) {
+        const found = cache.memos[del.dataset.memoDel];
+        if (found && confirm("이 메모를 지울까요?")) {
+          await dbRemove("memos", found.id);
+          toast("메모를 지웠어요");
+        }
+      }
+    });
+  }
+
+  // 할일
+  const addTask = $("#addTask");
+  if (addTask) addTask.addEventListener("click", () => openTaskForm(null, "todo"));
+  const board = $("#taskBoard");
+  if (board) {
+    board.addEventListener("click", async (event) => {
+      const add = event.target.closest("[data-task-add]");
+      if (add) {
+        openTaskForm(null, add.dataset.taskAdd);
+        return;
+      }
+      const move = event.target.closest("[data-task-move]");
+      if (move) {
+        await dbUpdate("tasks", move.dataset.taskMove, { status: move.dataset.to });
+        return;
+      }
+      const edit = event.target.closest("[data-task-edit]");
+      if (edit) {
+        const found = cache.tasks[edit.dataset.taskEdit];
+        if (found) openTaskForm(found);
+        return;
+      }
+      const del = event.target.closest("[data-task-del]");
+      if (del) {
+        const found = cache.tasks[del.dataset.taskDel];
+        if (found && confirm("이 할 일을 삭제할까요?")) {
+          await dbRemove("tasks", found.id);
+          toast("할 일을 삭제했어요");
+        }
+      }
+    });
+  }
+
+  // 공용 모달
+  $("#modalClose").addEventListener("click", closeForm);
+  $("#modalCancel").addEventListener("click", closeForm);
+  $("#modalBackdrop").addEventListener("click", (event) => {
+    if (event.target === $("#modalBackdrop")) closeForm();
+  });
+  $("#modalForm").addEventListener("submit", (event) => {
+    event.preventDefault();
+    const values = collectFormValues();
+    if (modalSubmit) modalSubmit(values);
+  });
+
+  // DB 모달
+  $("#dbBtn").addEventListener("click", openDbModal);
+  $("#dbClose").addEventListener("click", () => { $("#dbBackdrop").hidden = true; });
+  $("#dbBackdrop").addEventListener("click", (event) => {
+    if (event.target === $("#dbBackdrop")) $("#dbBackdrop").hidden = true;
+  });
+  $("#dbConnect").addEventListener("click", handleDbConnect);
+  $("#dbLocal").addEventListener("click", async () => {
+    $("#dbBackdrop").hidden = true;
+    await goLocalMode(false);
+  });
+
+  document.addEventListener("keydown", (event) => {
+    if (event.key === "Escape") {
+      if (!$("#modalBackdrop").hidden) closeForm();
+      if (!$("#dbBackdrop").hidden) $("#dbBackdrop").hidden = true;
+    }
+  });
+
+  // 다른 탭에서 저장하면 로컬 모드에서도 새로 고침
+  window.addEventListener("storage", (event) => {
+    if (event.key !== LS_KEY || mode !== "local") return;
+    const data = readLocalAll();
+    COLLECTIONS.forEach((col) => {
+      cache[col] = data[col] || {};
+      emit(col);
+    });
+  });
+
+  window.addEventListener("hashchange", () => switchTab((location.hash || "#map").slice(1)));
+}
+
+/* ---------- 19. DB 모달 동작 ---------- */
+function openDbModal() {
+  $("#dbError").hidden = true;
+  const saved = (function () {
+    try { return JSON.parse(localStorage.getItem(LS_CFG) || "null"); } catch (err) { return null; }
+  })();
+  if (saved) {
+    $("#dbUrl").value = saved.databaseURL || "";
+    $("#dbApiKey").value = saved.apiKey || "";
+    $("#dbProjectId").value = saved.projectId || "";
+    $("#dbAuthDomain").value = saved.authDomain || "";
+    $("#dbJson").value = JSON.stringify(saved, null, 2);
+  }
+  setConnState(mode === "firebase" ? "firebase" : "local");
+  $("#dbBackdrop").hidden = false;
+}
+
+function configFromForm() {
+  const jsonText = $("#dbJson").value.trim();
+  if (jsonText) return parseConfig(jsonText);
+  const databaseURL = $("#dbUrl").value.trim();
+  if (!databaseURL) throw new Error("databaseURL을 넣어 주세요.");
+  const cfg = { databaseURL };
+  const apiKey = $("#dbApiKey").value.trim();
+  const projectId = $("#dbProjectId").value.trim();
+  const authDomain = $("#dbAuthDomain").value.trim();
+  if (apiKey) cfg.apiKey = apiKey;
+  if (projectId) cfg.projectId = projectId;
+  if (authDomain) cfg.authDomain = authDomain;
+  return cfg;
+}
+
+async function handleDbConnect() {
+  const errBox = $("#dbError");
+  errBox.hidden = true;
+  const btn = $("#dbConnect");
+  btn.disabled = true;
+  btn.textContent = "연결하는 중…";
+  try {
+    const cfg = configFromForm();
+    if (!cfg.databaseURL) throw new Error("databaseURL이 없어요. JSON이나 주소를 확인해 주세요.");
+    await connectFirebase(cfg);
+    $("#dbBackdrop").hidden = true;
+    toast("Firebase 실시간 연결 완료 ✨");
+  } catch (err) {
+    errBox.hidden = false;
+    errBox.textContent = (err && err.message) ? err.message : "연결하지 못했어요. 설정을 다시 확인해 주세요.";
+  } finally {
+    btn.disabled = false;
+    btn.textContent = "연결하기";
+  }
+}
+
+/* ---------- 20. 시작 ---------- */
+function registerRenderers() {
+  const all = () => {
+    renderHero();
+    renderMapAssistants();
+    renderSummary();
+    renderChatFrom();
+    renderChat();
+    renderAgenda();
+    renderProjects();
+    renderAssistants();
+    renderMemos();
+    renderTasks();
+  };
+  COLLECTIONS.forEach((col) => renderSubs[col].push(all));
+}
+
+async function boot() {
+  registerRenderers();
+  bindEvents();
+  initLocal();
+  updateModeUI();
+
+  const initialTab = (location.hash || "#map").slice(1);
+  switchTab(initialTab);
+
+  const cfg = resolveBootConfig();
+  if (cfg && cfg.databaseURL) {
+    try {
+      await connectFirebase(cfg, { save: false });
+    } catch (err) {
+      console.warn("저장된 Firebase 설정으로 연결하지 못했어요", err);
+      setConnState("local");
+      toast("저장된 Firebase 설정으로 연결하지 못해 로컬 모드로 열었어요");
+    }
+  }
+}
+
+boot();

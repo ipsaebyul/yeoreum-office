@@ -1,0 +1,279 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+<meta name="theme-color" content="#FFF8F2" />
+<title>여름이네 비서실</title>
+<meta name="description" content="혜민 님과 비서들이 함께 쓰는 포근한 합동 AI 비서실 — 오피스 맵, 회의실, 작업실, 비서현황, 공용 메모장, 할일 보드" />
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ctext y='.9em' font-size='90'%3E%F0%9F%8F%A1%3C/text%3E%3C/svg%3E" />
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Gowun+Dodum&family=Jua&display=swap" rel="stylesheet" />
+<link rel="stylesheet" href="css/style.css" />
+</head>
+<body>
+<div class="bg-deco" aria-hidden="true">
+  <span class="blob blob-1"></span>
+  <span class="blob blob-2"></span>
+  <span class="blob blob-3"></span>
+  <span class="blob blob-4"></span>
+</div>
+
+<header class="app-header">
+  <div class="brand">
+    <div class="brand-logo" aria-hidden="true">👑</div>
+    <div class="brand-text">
+      <h1>여름이네 비서실</h1>
+      <p class="brand-sub"><span class="live-dot"></span>혜민 님 전용</p>
+    </div>
+  </div>
+  <div class="header-actions">
+    <span id="connBadge" class="conn-badge local" title="데이터 저장 위치">
+      <span class="dot"></span><span id="connLabel">로컬 미리보기 모드</span>
+    </span>
+    <button id="dbBtn" class="btn ghost small" type="button">⚙️ DB 연결</button>
+  </div>
+</header>
+
+<nav class="tabs" id="tabs" role="tablist" aria-label="비서실 메뉴">
+  <button class="tab active" data-tab="map" role="tab" aria-selected="true" type="button"><span class="tab-ico">🗺️</span><span class="tab-label">오피스 맵</span></button>
+  <button class="tab" data-tab="meeting" role="tab" aria-selected="false" type="button"><span class="tab-ico">💬</span><span class="tab-label">회의실</span></button>
+  <button class="tab" data-tab="work" role="tab" aria-selected="false" type="button"><span class="tab-ico">📋</span><span class="tab-label">작업실</span></button>
+  <button class="tab" data-tab="assistants" role="tab" aria-selected="false" type="button"><span class="tab-ico">📊</span><span class="tab-label">비서현황</span></button>
+  <button class="tab" data-tab="memos" role="tab" aria-selected="false" type="button"><span class="tab-ico">📝</span><span class="tab-label">공용 메모장</span></button>
+  <button class="tab" data-tab="tasks" role="tab" aria-selected="false" type="button"><span class="tab-ico">✅</span><span class="tab-label">할일 보드</span></button>
+</nav>
+
+<main class="app-main">
+
+  <!-- ============ 오피스 맵 ============ -->
+  <section id="panel-map" class="panel active" role="tabpanel" aria-labelledby="tab-map">
+
+    <div class="hero card">
+      <div class="hero-copy">
+        <span class="hero-pill">🌷 여름이네 비서실 본부</span>
+        <h2 class="hero-title" id="heroTitle">혜민 님, 비서 <span id="heroCount">2</span>명이 대기 중이에요</h2>
+        <p class="hero-sub">방을 눌러 들어가 보세요. 방마다 비서들이 일하고 있어요.</p>
+        <div class="hero-pills">
+          <span class="chip chip-green" id="roomsPill">🟢 3개 방 가동</span>
+          <span class="chip" id="onPill">👥 ON 2명</span>
+          <button class="chip chip-toggle on" id="motionToggle" type="button" aria-pressed="true">✨ 움직임 ON</button>
+        </div>
+      </div>
+      <div class="hero-media" role="img" aria-label="따스한 아침 햇살이 비치는 파스텔 코티지 외관 일러스트"></div>
+    </div>
+
+    <div class="map-card card">
+      <div class="map-head">
+        <h3 class="section-title">🏡 오피스 맵</h3>
+        <p class="section-desc">방 이름을 눌러 그 방으로 이동해요.</p>
+      </div>
+
+      <div class="map-frame motion-on" id="mapFrame">
+        <picture>
+          <source srcset="assets/office-map.webp" type="image/webp" />
+          <img src="assets/office-map.png" alt="여름이네 비서실 미니어처 오피스 — 대회의실, 작업실, 지휘실, 라운지" class="map-img" loading="eager" />
+        </picture>
+
+        <button class="room-pin pin-director" data-goto="assistants" type="button"><span>🏛️ 지휘실</span></button>
+        <button class="room-pin pin-meeting" data-goto="meeting" type="button"><span>🏛️ 대회의실</span></button>
+        <button class="room-pin pin-work" data-goto="work" type="button"><span>📋 작업실</span></button>
+        <button class="room-pin pin-lounge" data-goto="memos" type="button"><span>☕ 라운지</span></button>
+
+        <div class="map-assistants" id="mapAssistants" aria-label="활동 중인 비서"></div>
+      </div>
+
+      <div class="room-legend">
+        <button class="legend-item" data-goto="meeting" type="button"><b>🏛️ 대회의실</b><span>안건 이야기 · 실시간 채팅</span></button>
+        <button class="legend-item" data-goto="work" type="button"><b>📋 작업실</b><span>공동 프로젝트 카드 보드</span></button>
+        <button class="legend-item" data-goto="memos" type="button"><b>☕ 라운지</b><span>포스트잇 메모 · 생각 정리</span></button>
+      </div>
+    </div>
+
+    <div class="map-card card">
+      <div class="map-head">
+        <h3 class="section-title">🌤️ 오늘의 비서실</h3>
+        <p class="section-desc">지금 가장 바쁜 방부터 들여다볼까요?</p>
+      </div>
+      <div class="mini-grid" id="mapSummary"></div>
+    </div>
+  </section>
+
+  <!-- ============ 회의실 ============ -->
+  <section id="panel-meeting" class="panel" role="tabpanel" aria-labelledby="tab-meeting">
+    <div class="card">
+      <div class="card-head">
+        <div>
+          <h2 class="section-title">💬 회의실</h2>
+          <p class="section-desc">안건을 핀으로 꽂아 두고, 비서들과 실시간으로 이야기해요.</p>
+        </div>
+      </div>
+
+      <div class="agenda-bar">
+        <span class="agenda-label">📌 안건</span>
+        <div class="agenda-list" id="agendaList"></div>
+        <button class="btn ghost tiny" id="addAgenda" type="button">+ 안건 추가</button>
+      </div>
+
+      <div class="chat-window" id="chatWindow" aria-live="polite"></div>
+
+      <form class="chat-form" id="chatForm">
+        <select id="chatFrom" class="chat-from" aria-label="보내는 이"></select>
+        <input id="chatInput" class="chat-input" type="text" placeholder="메시지를 입력하고 Enter…" autocomplete="off" maxlength="500" />
+        <button class="btn primary" type="submit">보내기</button>
+      </form>
+    </div>
+  </section>
+
+  <!-- ============ 작업실 ============ -->
+  <section id="panel-work" class="panel" role="tabpanel" aria-labelledby="tab-work">
+    <div class="card">
+      <div class="card-head">
+        <div>
+          <h2 class="section-title">📋 작업실</h2>
+          <p class="section-desc">함께 굴리는 프로젝트를 카드로 모아 두는 방이에요.</p>
+        </div>
+        <button class="btn primary small" id="addProject" type="button">+ 새 프로젝트</button>
+      </div>
+      <div class="project-filters" id="projectFilters"></div>
+      <div class="project-grid" id="projectGrid"></div>
+    </div>
+  </section>
+
+  <!-- ============ 비서현황 ============ -->
+  <section id="panel-assistants" class="panel" role="tabpanel" aria-labelledby="tab-assistants">
+    <div class="card">
+      <div class="card-head">
+        <div>
+          <h2 class="section-title">📊 비서현황</h2>
+          <p class="section-desc">지금 누가 무엇을 하고 있는지 한눈에 봐요.</p>
+        </div>
+        <button class="btn primary small" id="addAssistant" type="button">+ 새 비서 추가</button>
+      </div>
+      <div class="assistant-grid" id="assistantGrid"></div>
+    </div>
+  </section>
+
+  <!-- ============ 공용 메모장 ============ -->
+  <section id="panel-memos" class="panel" role="tabpanel" aria-labelledby="tab-memos">
+    <div class="lounge-banner card">
+      <div class="lounge-copy">
+        <span class="hero-pill">☕ 라운지 메모</span>
+        <h2 class="section-title">떠오른 생각은 여기 붙여 둬요</h2>
+        <p class="section-desc">핀으로 고정하면 맨 위에 남아 있어요. 색은 마음대로.</p>
+      </div>
+      <div class="lounge-media" role="img" aria-label="핑크 튤립과 햇살이 있는 포근한 거실 일러스트"></div>
+    </div>
+
+    <div class="card">
+      <div class="card-head">
+        <div>
+          <h2 class="section-title">📝 공용 메모장</h2>
+          <p class="section-desc">비서와 혜민 님이 함께 보는 포스트잇.</p>
+        </div>
+        <button class="btn primary small" id="addMemo" type="button">+ 메모 추가</button>
+      </div>
+      <div class="memo-grid" id="memoGrid"></div>
+    </div>
+  </section>
+
+  <!-- ============ 할일 보드 ============ -->
+  <section id="panel-tasks" class="panel" role="tabpanel" aria-labelledby="tab-tasks">
+    <div class="card">
+      <div class="card-head">
+        <div>
+          <h2 class="section-title">✅ 할일 보드</h2>
+          <p class="section-desc">할 일 → 진행 중 → 완료, 담당 비서와 함께 굴러가요.</p>
+        </div>
+        <button class="btn primary small" id="addTask" type="button">+ 새 할 일</button>
+      </div>
+      <div class="board" id="taskBoard"></div>
+    </div>
+  </section>
+</main>
+
+<footer class="app-footer">
+  <p>🌷 여름이네 비서실 · 혜민 님과 비서들이 함께 쓰는 작은 사무실</p>
+  <p class="footer-dim">데이터는 <span id="footerMode">로컬 브라우저</span>에 저장돼요.</p>
+</footer>
+
+<!-- ============ 공용 모달 ============ -->
+<div class="modal-backdrop" id="modalBackdrop" hidden>
+  <div class="modal" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+    <div class="modal-head">
+      <h3 id="modalTitle">편집</h3>
+      <button class="icon-btn" id="modalClose" type="button" aria-label="닫기">✕</button>
+    </div>
+    <form id="modalForm">
+      <div class="modal-fields" id="modalFields"></div>
+      <div class="modal-foot">
+        <button class="btn ghost" id="modalCancel" type="button">취소</button>
+        <button class="btn primary" type="submit">저장</button>
+      </div>
+    </form>
+  </div>
+</div>
+
+<!-- ============ DB 연결 모달 ============ -->
+<div class="modal-backdrop" id="dbBackdrop" hidden>
+  <div class="modal modal-wide" role="dialog" aria-modal="true" aria-labelledby="dbTitle">
+    <div class="modal-head">
+      <h3 id="dbTitle">⚙️ Firebase Realtime Database 연결</h3>
+      <button class="icon-btn" id="dbClose" type="button" aria-label="닫기">✕</button>
+    </div>
+
+    <div class="db-body">
+      <p class="db-note" id="dbCurrent">지금은 <b>로컬 미리보기 모드</b>예요. Firebase를 연결하면 비서들과 실시간으로 같은 데이터를 봐요.</p>
+
+      <label class="field">
+        <span class="field-label">firebaseConfig 붙여넣기 (JSON)</span>
+        <textarea id="dbJson" rows="5" placeholder='{
+  "apiKey": "AIza…",
+  "authDomain": "my-project.firebaseapp.com",
+  "databaseURL": "https://my-project-default-rtdb.firebaseio.com",
+  "projectId": "my-project"
+}'></textarea>
+      </label>
+
+      <div class="db-or"><span>또는 항목별로 입력</span></div>
+
+      <div class="db-grid">
+        <label class="field"><span class="field-label">databaseURL *</span><input id="dbUrl" type="text" placeholder="https://my-project-default-rtdb.firebaseio.com" /></label>
+        <label class="field"><span class="field-label">apiKey</span><input id="dbApiKey" type="text" placeholder="AIza…" /></label>
+        <label class="field"><span class="field-label">projectId</span><input id="dbProjectId" type="text" placeholder="my-project" /></label>
+        <label class="field"><span class="field-label">authDomain</span><input id="dbAuthDomain" type="text" placeholder="my-project.firebaseapp.com" /></label>
+      </div>
+
+      <p class="db-error" id="dbError" hidden></p>
+
+      <details class="db-help">
+        <summary>처음이라면 — 3분 세팅 안내</summary>
+        <ol>
+          <li><a href="https://console.firebase.google.com/" target="_blank" rel="noopener">Firebase 콘솔</a>에서 프로젝트를 만들고 <b>Realtime Database</b>를 시작해요 (무료 Spark 플랜).</li>
+          <li>데이터베이스 규칙은 아래처럼 두면 바로 연결돼요. <em>주소를 아는 사람은 누구나 읽고 쓸 수 있으니, 가족만 아는 주소로 쓰는 걸 권해요.</em></li>
+          <li>프로젝트 설정 → 내 앱(웹) → SDK 설정의 <code>firebaseConfig</code>를 복사해 위 칸에 붙여넣고 <b>연결하기</b>를 눌러요.</li>
+        </ol>
+        <pre>{
+  "rules": {
+    "yeoreum-office": {
+      ".read": true,
+      ".write": true
+    }
+  }
+}</pre>
+      </details>
+
+      <div class="modal-foot db-foot">
+        <button class="btn ghost" id="dbLocal" type="button">로컬 모드로 되돌리기</button>
+        <button class="btn primary" id="dbConnect" type="button">연결하기</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<script type="module" src="js/app.js"></script>
+</body>
+</html>
