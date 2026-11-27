@@ -71,7 +71,6 @@ const PROFILE_EMAILS = {
   "혜민 님": "hyemin@yeoreum.local",
   "준형 님": "jun@yeoreum.local",
 };
-let authWhoValue = activeProfile || "혜민 님";
 let fb = { app: null, db: null, auth: null, mod: null, authMod: null, appMod: null };
 let fbUnsubs = [];
 let cache = {};
@@ -80,6 +79,7 @@ const renderSubs = Object.fromEntries(COLLECTIONS.map((c) => [c, []]));
 
 let lookups = {};            // select에 쓸 비서 목록 캐시
 let activeProfile = resolveInitialProfile();
+let authWhoValue = activeProfile || "혜민 님";
 let chatFromValue = activeProfile || "혜민 님";
 let activeChannel = localStorage.getItem("yeoreum-office-channel") || "meeting";
 let projectFilter = "전체";
