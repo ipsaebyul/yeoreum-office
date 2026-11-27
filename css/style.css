@@ -1121,6 +1121,7 @@ select.status-pill::before { content: none; }
   .memo-text { font-size: 14px; }
   .task-title { font-size: 13.6px; }
   .msg-text { font-size: 14.5px; }
+  .chat-window { height: min(46vh, 420px); }
   .assistant-task { font-size: 13px; }
   .mini-text b { font-size: 13px; }
   .mini-text span { font-size: 12px; }
@@ -1167,7 +1168,7 @@ select.status-pill::before { content: none; }
   .pin-meeting { left: 22%; top: 31%; }
   .pin-work { left: 58%; top: 58%; }
   .pin-lounge { top: 89%; }
-  .chat-window { height: 46vh; }
+  .chat-window { height: 42vh; }
   .msg { max-width: 94%; }
 }
 

@@ -28,6 +28,7 @@ const STATUSES = ["대기중", "업무중", "회의중", "휴식중"];
 const STATUS_DOT = { "대기중": "", "업무중": "busy", "회의중": "busy", "휴식중": "rest" };
 const MEMO_COLORS = ["pink", "sky", "sage", "butter", "cream"];
 const MEMO_COLOR_HEX = { pink: "#fbd7dc", sky: "#cfe8f5", sage: "#d9ecdc", butter: "#fbe8c2", cream: "#f7ead9" };
+const MEMO_COLOR_NAME = { pink: "분홍", sky: "하늘", sage: "세이지", butter: "버터", cream: "크림" };
 const PROJECT_STATUSES = ["기획중", "진행중", "검토중", "보류", "완료"];
 const TASK_COLUMNS = [
   { key: "todo", label: "할 일", cls: "col-todo" },
@@ -73,6 +74,14 @@ function esc(value) {
 
 function uid(prefix = "id") {
   return prefix + "-" + Date.now().toString(36) + "-" + Math.random().toString(36).slice(2, 7);
+}
+
+function josa(word, withBatchim, withoutBatchim) {
+  const w = String(word || "");
+  if (!w) return withoutBatchim;
+  const code = w.charCodeAt(w.length - 1);
+  if (code < 0xac00 || code > 0xd7a3) return withoutBatchim;
+  return (code - 0xac00) % 28 === 0 ? withoutBatchim : withBatchim;
 }
 
 function safeUrl(url) {
@@ -665,7 +674,7 @@ function renderChat() {
   if (!list.length) {
     const ch = channelOf(activeChannel);
     win.innerHTML =
-      '<div class="chat-empty">' + ch.emoji + " " + ch.name + "는 아직 조용해요.<br />첫 마디를 건네 볼까요? 🌷</div>";
+      '<div class="chat-empty">' + ch.emoji + " " + ch.name + josa(ch.name, "은", "는") + " 아직 조용해요.<br />첫 마디를 건네 볼까요? 🌷</div>";
     lastMessageCount = 0;
     return;
   }
@@ -896,7 +905,8 @@ function openForm(config) {
         dot.className = "color-dot" + ((field.value || "pink") === c ? " active" : "");
         dot.style.background = MEMO_COLOR_HEX[c];
         dot.dataset.color = c;
-        dot.setAttribute("aria-label", c);
+        dot.setAttribute("aria-label", MEMO_COLOR_NAME[c] || c);
+        dot.title = MEMO_COLOR_NAME[c] || c;
         dot.addEventListener("click", () => {
           input.value = c;
           Array.from(row.children).forEach((child) => child.classList.remove("active"));
@@ -1169,7 +1179,7 @@ function bindEvents() {
       const sel = event.target.closest("[data-status-id]");
       if (!sel) return;
       await dbUpdate("assistants", sel.dataset.statusId, { status: sel.value, updatedAt: Date.now() });
-      toast("상태를 ‘" + sel.value + "’(으)로 바꿨어요");
+      toast("상태를 ‘" + sel.value + "’" + josa(sel.value, "으로", "로") + " 바꿨어요");
     });
   }
 
