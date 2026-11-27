@@ -46,7 +46,7 @@ const CHANNELS = [
 ];
 
 /* ---------- 1. 상태 ---------- */
-const COLLECTIONS = ["meta", "assistants", "messages", "agenda", "projects", "memos", "tasks"];
+const COLLECTIONS = ["meta", "assistants", "messages", "agenda", "projects", "memos", "tasks", "journals"];
 let mode = "local";
 let fb = { app: null, db: null, mod: null, appMod: null };
 let fbUnsubs = [];
@@ -825,6 +825,41 @@ function renderMemos() {
     .join("");
 }
 
+/* ---------- 14-2. 렌더: 일지 ---------- */
+function renderJournals() {
+  const listEl = $("#journalList");
+  if (!listEl) return;
+  const list = Object.values(cache.journals || {}).sort((a, b) => {
+    const da = String(a.date || "");
+    const db = String(b.date || "");
+    if (db !== da) return db.localeCompare(da);
+    return (b.ts || 0) - (a.ts || 0);
+  });
+  if (!list.length) {
+    listEl.innerHTML = '<div class="empty">아직 기록된 일지가 없어요. 📓<br />매일 밤 11시 30분에 토르가 그날 대화를 요약해 올려 두고, + 일지 작성으로 직접 남기실 수도 있어요!</div>';
+    return;
+  }
+  listEl.innerHTML = list
+    .map((j) => {
+      return (
+        '<article class="journal-card">' +
+        '<div class="journal-head">' +
+        '<div class="journal-meta">' +
+        '<span class="journal-date">' + esc(j.date || dayKey(j.ts || Date.now())) + "</span>" +
+        (j.author ? '<span class="journal-author">작성: ' + esc(j.author) + "</span>" : "") +
+        "</div>" +
+        '<div class="journal-actions">' +
+        '<button class="btn ghost tiny" type="button" data-journal-edit="' + esc(j.id) + '">✏️ 편집</button>' +
+        '<button class="btn ghost tiny" type="button" data-journal-del="' + esc(j.id) + '">🗑</button>' +
+        "</div></div>" +
+        '<h3 class="journal-title">' + esc(j.title || "비서실 일일 요약") + "</h3>" +
+        '<p class="journal-summary">' + esc(j.summary || "") + "</p>" +
+        "</article>"
+      );
+    })
+    .join("");
+}
+
 /* ---------- 15. 렌더: 할일 보드 ---------- */
 function renderTasks() {
   const board = $("#taskBoard");
@@ -1050,6 +1085,32 @@ function openMemoForm(memo) {
   });
 }
 
+function openJournalForm(journal) {
+  const isNew = !journal;
+  openForm({
+    title: isNew ? "새 일지 작성" : "일지 편집",
+    fields: [
+      { name: "date", label: "날짜 (YYYY-MM-DD)", value: journal ? journal.date : dayKey(Date.now()), placeholder: "2026-11-28", required: true, maxLength: 16 },
+      { name: "title", label: "제목", value: journal ? journal.title : "", placeholder: "예: 비서실 오픈 & 역할 분담 논의", required: true, maxLength: 80 },
+      { name: "author", label: "작성자", type: "select", options: peopleNames(), value: journal ? journal.author || "혜민 님" : "혜민 님" },
+      { name: "summary", label: "대화 요약 / 기록", type: "textarea", value: journal ? journal.summary : "", placeholder: "그날 있었던 대화 요약과 결정된 내용을 적어 주세요", required: true, rows: 6, maxLength: 1500 },
+    ],
+    onSubmit: async (values) => {
+      const payload = {
+        id: journal ? journal.id : uid("j"),
+        date: values.date || dayKey(Date.now()),
+        title: values.title || "비서실 일일 요약",
+        author: values.author || "혜민 님",
+        summary: values.summary || "",
+        ts: journal ? journal.ts : Date.now(),
+      };
+      await dbSet("journals", payload.id, payload);
+      closeForm();
+      toast("일지를 저장했어요");
+    },
+  });
+}
+
 function openTaskForm(task, presetStatus) {
   const isNew = !task;
   openForm({
@@ -1229,6 +1290,26 @@ function bindEvents() {
   // 메모
   const addMemo = $("#addMemo");
   if (addMemo) addMemo.addEventListener("click", () => openMemoForm(null));
+
+  // 일지
+  const addJournal = $("#addJournal");
+  if (addJournal) addJournal.addEventListener("click", () => openJournalForm(null));
+  const journalList = $("#journalList");
+  if (journalList) {
+    journalList.addEventListener("click", async (event) => {
+      const edit = event.target.closest("[data-journal-edit]");
+      if (edit) {
+        const found = cache.journals[edit.dataset.journalEdit];
+        if (found) openJournalForm(found);
+        return;
+      }
+      const del = event.target.closest("[data-journal-del]");
+      if (del) {
+        const found = cache.journals[del.dataset.journalDel];
+        if (found && confirm((found.date || "") + " 일지를 삭제할까요?")) await dbRemove("journals", found.id);
+      }
+    });
+  }
   const memoGrid = $("#memoGrid");
   if (memoGrid) {
     memoGrid.addEventListener("click", async (event) => {
@@ -1409,6 +1490,7 @@ function registerRenderers() {
     renderAssistants();
     renderMemos();
     renderTasks();
+    renderJournals();
   };
   COLLECTIONS.forEach((col) => renderSubs[col].push(all));
 }

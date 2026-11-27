@@ -10,7 +10,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com" />
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
 <link href="https://fonts.googleapis.com/css2?family=Gowun+Dodum&family=Jua&display=swap" rel="stylesheet" />
-<link rel="stylesheet" href="css/style.css?v=20261128e" />
+<link rel="stylesheet" href="css/style.css?v=20261128f" />
 </head>
 <body>
 <div class="bg-deco" aria-hidden="true">
@@ -45,6 +45,7 @@
   <button class="tab" data-tab="assistants" role="tab" aria-selected="false" type="button"><span class="tab-ico">📊</span><span class="tab-label">비서현황</span></button>
   <button class="tab" data-tab="memos" role="tab" aria-selected="false" type="button"><span class="tab-ico">📝</span><span class="tab-label">공용 메모장</span></button>
   <button class="tab" data-tab="tasks" role="tab" aria-selected="false" type="button"><span class="tab-ico">✅</span><span class="tab-label">할일 보드</span></button>
+  <button class="tab" data-tab="journals" role="tab" aria-selected="false" type="button"><span class="tab-ico">📓</span><span class="tab-label">일지</span></button>
 </nav>
 
 <main class="app-main">
@@ -210,6 +211,20 @@
       <div class="board" id="taskBoard"></div>
     </div>
   </section>
+
+  <!-- ============ 일지 ============ -->
+  <section id="panel-journals" class="panel" role="tabpanel" aria-labelledby="tab-journals">
+    <div class="card">
+      <div class="card-head">
+        <div>
+          <h2 class="section-title">📓 일지</h2>
+          <p class="section-desc">매일 밤 비서실에서 나눈 대화 요약과 결정 사항을 날짜별로 모아 봐요.</p>
+        </div>
+        <button class="btn primary small" id="addJournal" type="button">+ 일지 작성</button>
+      </div>
+      <div class="journal-list" id="journalList"></div>
+    </div>
+  </section>
 </main>
 
 <footer class="app-footer">
@@ -293,6 +308,6 @@
 
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
 
-<script type="module" src="js/app.js?v=20261128e"></script>
+<script type="module" src="js/app.js?v=20261128f"></script>
 </body>
 </html>
