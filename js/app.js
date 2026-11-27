@@ -67,7 +67,12 @@ const CHANNELS = [
 /* ---------- 1. 상태 ---------- */
 const COLLECTIONS = ["meta", "assistants", "messages", "agenda", "projects", "memos", "tasks", "journals"];
 let mode = "local";
-let fb = { app: null, db: null, mod: null, appMod: null };
+const PROFILE_EMAILS = {
+  "혜민 님": "hyemin@yeoreum.local",
+  "준형 님": "jun@yeoreum.local",
+};
+let authWhoValue = activeProfile || "혜민 님";
+let fb = { app: null, db: null, auth: null, mod: null, authMod: null, appMod: null };
 let fbUnsubs = [];
 let cache = {};
 COLLECTIONS.forEach((c) => { cache[c] = {}; });
@@ -316,6 +321,7 @@ async function connectFirebase(config, options = {}) {
   try {
     const appMod = await import("https://www.gstatic.com/firebasejs/" + FB_VERSION + "/firebase-app.js");
     const dbMod = await import("https://www.gstatic.com/firebasejs/" + FB_VERSION + "/firebase-database.js");
+    const authMod = await import("https://www.gstatic.com/firebasejs/" + FB_VERSION + "/firebase-auth.js");
 
     unsubscribeAll();
     if (fb.app && fb.appMod) {
@@ -324,33 +330,48 @@ async function connectFirebase(config, options = {}) {
 
     const app = appMod.initializeApp(config);
     const db = dbMod.getDatabase(app);
-    fb = { app, db, mod: dbMod, appMod };
+    const auth = authMod.getAuth(app);
+    fb = { app, db, auth, mod: dbMod, authMod, appMod };
     mode = "firebase";
 
-    await seedFirebaseIfEmpty();
+    const startSync = async () => {
+      unsubscribeAll();
+      await seedFirebaseIfEmpty();
+      COLLECTIONS.forEach((col) => {
+        const colRef = dbMod.ref(db, NS + "/" + col);
+        const off = dbMod.onValue(
+          colRef,
+          (snap) => {
+            cache[col] = snap.val() || {};
+            setConnState("firebase");
+            emit(col);
+          },
+          (err) => {
+            console.warn("Realtime Database 읽기 오류", err);
+            setConnState("error");
+            toast("Firebase 권한을 확인해 주세요 (규칙 설정)");
+          }
+        );
+        fbUnsubs.push(off);
+      });
+      const connOff = dbMod.onValue(dbMod.ref(db, ".info/connected"), (snap) => {
+        setConnState(snap.val() ? "firebase" : "connecting");
+      });
+      fbUnsubs.push(connOff);
+    };
 
-    COLLECTIONS.forEach((col) => {
-      const colRef = dbMod.ref(db, NS + "/" + col);
-      const off = dbMod.onValue(
-        colRef,
-        (snap) => {
-          cache[col] = snap.val() || {};
-          setConnState("firebase");
-          emit(col);
-        },
-        (err) => {
-          console.warn("Realtime Database 읽기 오류", err);
-          setConnState("error");
-          toast("Firebase 권한을 확인해 주세요 (규칙 설정)");
-        }
-      );
-      fbUnsubs.push(off);
+    authMod.onAuthStateChanged(auth, async (user) => {
+      if (user) {
+        hideAuthGate();
+        const email = (user.email || "").toLowerCase();
+        if (email === PROFILE_EMAILS["준형 님"]) setActiveProfile("준형 님", { save: true });
+        else if (email === PROFILE_EMAILS["혜민 님"]) setActiveProfile("혜민 님", { save: true });
+        await startSync();
+      } else {
+        unsubscribeAll();
+        showAuthGate();
+      }
     });
-
-    const connOff = dbMod.onValue(dbMod.ref(db, ".info/connected"), (snap) => {
-      setConnState(snap.val() ? "firebase" : "connecting");
-    });
-    fbUnsubs.push(connOff);
 
     if (save) {
       try { localStorage.setItem(LS_CFG, JSON.stringify(config)); } catch (err) { /* noop */ }
@@ -364,7 +385,7 @@ async function connectFirebase(config, options = {}) {
       try { await fb.appMod.deleteApp(fb.app); } catch (e2) { /* noop */ }
     }
     mode = "local";
-    fb = { app: null, db: null, mod: null, appMod: null };
+    fb = { app: null, db: null, auth: null, mod: null, authMod: null, appMod: null };
     updateModeUI();
     setConnState("error");
     const msg = String((err && err.message) || err || "");
@@ -1431,6 +1452,63 @@ function bindEvents() {
     });
   });
 
+  const logoutBtn = $("#logoutBtn");
+  if (logoutBtn) {
+    logoutBtn.addEventListener("click", async () => {
+      $("#profileBackdrop").hidden = true;
+      if (fb.auth && fb.authMod) {
+        await fb.authMod.signOut(fb.auth);
+        toast("로그아웃했어요");
+      } else {
+        showAuthGate();
+      }
+    });
+  }
+
+  $$("[data-auth-who]").forEach((btn) => {
+    btn.addEventListener("click", () => {
+      authWhoValue = btn.dataset.authWho;
+      $$("[data-auth-who]").forEach((b) => b.classList.toggle("active", b.dataset.authWho === authWhoValue));
+    });
+  });
+
+  const authForm = $("#authForm");
+  if (authForm) {
+    authForm.addEventListener("submit", async (event) => {
+      event.preventDefault();
+      const pw = ($("#authPassword").value || "").trim();
+      const errEl = $("#authErr");
+      const btn = $("#authSubmit");
+      errEl.hidden = true;
+      if (!fb.auth || !fb.authMod) {
+        errEl.textContent = "Firebase 연결을 준비 중이에요. 잠시 후 다시 시도해 주세요.";
+        errEl.hidden = false;
+        return;
+      }
+      const email = PROFILE_EMAILS[authWhoValue] || PROFILE_EMAILS["혜민 님"];
+      btn.disabled = true;
+      btn.textContent = "확인 중...";
+      try {
+        await fb.authMod.signInWithEmailAndPassword(fb.auth, email, pw);
+        $("#authPassword").value = "";
+        setActiveProfile(authWhoValue, { save: true });
+      } catch (err) {
+        const code = (err && err.code) || "";
+        if (code === "auth/wrong-password" || code === "auth/invalid-credential") {
+          errEl.textContent = "비밀번호가 맞지 않아요. 다시 확인해 주세요.";
+        } else if (code === "auth/user-not-found") {
+          errEl.textContent = "아직 등록되지 않은 계정이에요.";
+        } else {
+          errEl.textContent = "로그인에 실패했어요: " + (err.message || code);
+        }
+        errEl.hidden = false;
+      } finally {
+        btn.disabled = false;
+        btn.textContent = "들어가기";
+      }
+    });
+  }
+
   document.addEventListener("keydown", (event) => {
     if (event.key === "Escape") {
       if (!$("#modalBackdrop").hidden) closeForm();
@@ -1453,6 +1531,21 @@ function bindEvents() {
 }
 
 /* ---------- 19. DB 모달 동작 ---------- */
+function showAuthGate() {
+  const gate = $("#authGate");
+  if (!gate) return;
+  if ($("#profileBackdrop")) $("#profileBackdrop").hidden = true;
+  authWhoValue = activeProfile || "혜민 님";
+  $$("[data-auth-who]").forEach((b) => b.classList.toggle("active", b.dataset.authWho === authWhoValue));
+  if ($("#authErr")) $("#authErr").hidden = true;
+  gate.hidden = false;
+}
+
+function hideAuthGate() {
+  const gate = $("#authGate");
+  if (gate) gate.hidden = true;
+}
+
 function setActiveProfile(name, { save = true } = {}) {
   const valid = name === "준형 님" ? "준형 님" : "혜민 님";
   activeProfile = valid;
@@ -1567,8 +1660,6 @@ async function boot() {
   updateModeUI();
   if (activeProfile) {
     setActiveProfile(activeProfile, { save: false });
-  } else {
-    openProfileModal();
   }
 
   const initialTab = (location.hash || "#map").slice(1);

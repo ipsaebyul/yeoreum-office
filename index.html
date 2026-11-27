@@ -15,7 +15,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com" />
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
 <link href="https://fonts.googleapis.com/css2?family=Gowun+Dodum&family=Jua&display=swap" rel="stylesheet" />
-<link rel="stylesheet" href="css/style.css?v=20261128g" />
+<link rel="stylesheet" href="css/style.css?v=20261128h" />
 </head>
 <body>
 <div class="bg-deco" aria-hidden="true">
@@ -332,12 +332,34 @@
           <span class="pp-sub">오둥이와 함께</span>
         </button>
       </div>
+      <div class="profile-logout-row">
+        <button class="btn ghost small" id="logoutBtn" type="button">🔓 로그아웃 / 다시 로그인</button>
+      </div>
     </div>
+  </div>
+</div>
+
+<!-- ============ 로그인 잠금 화면 ============ -->
+<div class="auth-gate" id="authGate" hidden>
+  <div class="auth-card">
+    <div class="auth-badge">🌷 여름이네 비서실</div>
+    <h2 class="auth-title">비밀번호를 입력해 주세요</h2>
+    <p class="auth-sub">접속할 사람을 고르고 비밀번호를 치면 바로 들어가요.</p>
+    <form id="authForm" class="auth-form">
+      <div class="auth-who" role="radiogroup" aria-label="접속할 사람">
+        <button type="button" class="auth-who-btn active" data-auth-who="혜민 님">👑 혜민 님</button>
+        <button type="button" class="auth-who-btn" data-auth-who="준형 님">🌟 준형 님</button>
+      </div>
+      <label class="auth-pw-label" for="authPassword">비밀번호</label>
+      <input id="authPassword" class="auth-pw-input" type="password" autocomplete="current-password" placeholder="비밀번호 입력" required />
+      <p class="auth-err" id="authErr" hidden></p>
+      <button type="submit" class="btn primary auth-submit" id="authSubmit">들어가기</button>
+    </form>
   </div>
 </div>
 
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
 
-<script type="module" src="js/app.js?v=20261128g"></script>
+<script type="module" src="js/app.js?v=20261128h"></script>
 </body>
 </html>
