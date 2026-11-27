@@ -528,7 +528,7 @@ function standbyCount() {
 }
 
 /* ---------- 9. 탭 ---------- */
-const TABS = ["map", "meeting", "work", "assistants", "memos", "tasks"];
+const TABS = ["map", "meeting", "work", "assistants", "memos", "tasks", "journals"];
 
 function switchTab(tab) {
   if (!TABS.includes(tab)) tab = "map";
