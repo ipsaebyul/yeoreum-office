@@ -261,7 +261,7 @@ function parseConfig(text) {
     let parsed;
     try { parsed = JSON.parse(raw); } catch (err) { throw new Error("JSON 형식이 올바르지 않아요. 따옴표와 쉼표를 확인해 주세요."); }
     if (parsed.firebaseConfig) parsed = parsed.firebaseConfig;
-    if (!parsed.databaseURL) throw new Error("JSON 안에 databaseURL이 없어요.");
+    delete parsed.storageBucket;
     return parsed;
   }
   if (/^https?:\/\//.test(raw)) {
@@ -1203,29 +1203,40 @@ function openDbModal() {
   const saved = (function () {
     try { return JSON.parse(localStorage.getItem(LS_CFG) || "null"); } catch (err) { return null; }
   })();
-  if (saved) {
-    $("#dbUrl").value = saved.databaseURL || "";
-    $("#dbApiKey").value = saved.apiKey || "";
-    $("#dbProjectId").value = saved.projectId || "";
-    $("#dbAuthDomain").value = saved.authDomain || "";
-    $("#dbJson").value = JSON.stringify(saved, null, 2);
+  const base = saved || (DEFAULT_FIREBASE_CONFIG.projectId ? DEFAULT_FIREBASE_CONFIG : null);
+  if (base) {
+    $("#dbUrl").value = base.databaseURL || "";
+    $("#dbApiKey").value = base.apiKey || "";
+    $("#dbProjectId").value = base.projectId || "";
+    $("#dbAuthDomain").value = base.authDomain || "";
+    $("#dbJson").value = JSON.stringify({
+      apiKey: base.apiKey || "",
+      authDomain: base.authDomain || "",
+      databaseURL: base.databaseURL || "",
+      projectId: base.projectId || "",
+      messagingSenderId: base.messagingSenderId || "",
+      appId: base.appId || "",
+    }, null, 2);
   }
   setConnState(mode === "firebase" ? "firebase" : "local");
   $("#dbBackdrop").hidden = false;
 }
 
 function configFromForm() {
+  let cfg = {};
   const jsonText = $("#dbJson").value.trim();
-  if (jsonText) return parseConfig(jsonText);
-  const databaseURL = $("#dbUrl").value.trim();
-  if (!databaseURL) throw new Error("databaseURL을 넣어 주세요.");
-  const cfg = { databaseURL };
+  if (jsonText) cfg = Object.assign({}, parseConfig(jsonText));
+
+  const fieldUrl = $("#dbUrl").value.trim();
+  if (fieldUrl) cfg.databaseURL = fieldUrl.replace(/\/+$/, "").trim();
   const apiKey = $("#dbApiKey").value.trim();
   const projectId = $("#dbProjectId").value.trim();
   const authDomain = $("#dbAuthDomain").value.trim();
   if (apiKey) cfg.apiKey = apiKey;
   if (projectId) cfg.projectId = projectId;
   if (authDomain) cfg.authDomain = authDomain;
+
+  if (!cfg.databaseURL) throw new Error("databaseURL이 비어 있어요. Firebase 콘솔 → Realtime Database의 주소를 넣어 주세요.");
   return cfg;
 }
 
