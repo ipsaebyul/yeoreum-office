@@ -399,21 +399,28 @@ function resolveBootConfig() {
 function setConnState(state) {
   const badge = $("#connBadge");
   const label = $("#connLabel");
+  const mini = $("#connMin");
   if (!badge || !label) return;
   badge.classList.remove("local", "firebase", "connecting", "error");
+  let full = "로컬 미리보기 모드";
+  let short = "로컬";
   if (state === "firebase") {
     badge.classList.add("firebase");
-    label.textContent = "Firebase 실시간 연결됨";
+    full = "Firebase 실시간 연결됨";
+    short = "실시간 연결";
   } else if (state === "connecting") {
     badge.classList.add("connecting");
-    label.textContent = "Firebase 연결 중…";
+    full = "Firebase 연결 중…";
+    short = "연결 중";
   } else if (state === "error") {
     badge.classList.add("error");
-    label.textContent = "연결 확인 필요";
+    full = "연결 확인 필요";
+    short = "확인 필요";
   } else {
     badge.classList.add("local");
-    label.textContent = "로컬 미리보기 모드";
   }
+  label.textContent = full;
+  if (mini) mini.textContent = short;
   const dbCurrent = $("#dbCurrent");
   if (dbCurrent) {
     dbCurrent.innerHTML = mode === "firebase"
