@@ -10,12 +10,18 @@ const LS_KEY = "yeoreum-office-v1";        // 로컬 데이터 키
 const LS_CFG = "yeoreum-office-firebase-config";
 const LS_MOTION = "yeoreum-office-motion";
 
-// 여기에 firebaseConfig를 직접 넣어 두어도 됩니다. (비워 두면 로컬 모드로 시작)
+// 여기에 firebaseConfig를 직접 넣어 두어도 됩니다. (databaseURL이 있어야 연결됩니다)
 const DEFAULT_FIREBASE_CONFIG = {
-  // apiKey: "",
-  // authDomain: "",
-  // databaseURL: "",
-  // projectId: "",
+  apiKey: "AIzaSyBvf_m_qtDcaMuUshu3b0TqNbLDL38joLM",
+  authDomain: "yeoreum-office.firebaseapp.com",
+  projectId: "yeoreum-office",
+  storageBucket: "yeoreum-office.firebasestorage.app",
+  messagingSenderId: "74439066190",
+  appId: "1:74439066190:web:6cae0a8841376d875a791f",
+  // databaseURL은 Realtime Database를 만든 뒤 채워 주세요.
+  // 예: "https://yeoreum-office-default-rtdb.firebaseio.com"
+  //     "https://yeoreum-office-default-rtdb.asia-southeast1.firebasedatabase.app"
+  databaseURL: "",
 };
 
 const STATUSES = ["대기중", "업무중", "회의중", "휴식중"];
@@ -61,6 +67,16 @@ function esc(value) {
 
 function uid(prefix = "id") {
   return prefix + "-" + Date.now().toString(36) + "-" + Math.random().toString(36).slice(2, 7);
+}
+
+function safeUrl(url) {
+  const raw = String(url || "").trim();
+  if (!raw) return "";
+  try {
+    const parsed = new URL(raw);
+    if (parsed.protocol === "http:" || parsed.protocol === "https:") return parsed.href;
+  } catch (err) { /* noop */ }
+  return "";
 }
 
 function fmtTime(ts) {
@@ -303,9 +319,21 @@ async function connectFirebase(config, options = {}) {
     return true;
   } catch (err) {
     console.error("Firebase 연결 실패", err);
+    unsubscribeAll();
+    if (fb.app && fb.appMod) {
+      try { await fb.appMod.deleteApp(fb.app); } catch (e2) { /* noop */ }
+    }
     mode = "local";
     fb = { app: null, db: null, mod: null, appMod: null };
+    updateModeUI();
     setConnState("error");
+    const msg = String((err && err.message) || err || "");
+    if (/permission|PERMISSION_DENIED/i.test(msg)) {
+      throw new Error("권한이 거부됐어요. Realtime Database 규칙에서 yeoreum-office 읽기·쓰기를 허용해 주세요.");
+    }
+    if (/databaseURL|url/i.test(msg)) {
+      throw new Error("databaseURL이 올바르지 않은 것 같아요. Firebase 콘솔의 Realtime Database 주소를 확인해 주세요.");
+    }
     throw err;
   }
 }
@@ -450,7 +478,9 @@ function renderHero() {
   const count = $("#heroCount");
   if (count) count.textContent = String(standby > 0 ? standby : list.length);
   if (title) {
-    if (standby > 0) {
+    if (!list.length) {
+      title.innerHTML = "혜민 님, <br class='only-mobile' />첫 비서를 모셔 볼까요?";
+    } else if (standby > 0) {
       title.innerHTML = "혜민 님, <br class='only-mobile' />비서 " + esc(standby) + "명이 대기 중이에요";
     } else {
       title.innerHTML = "혜민 님, <br class='only-mobile' />비서 " + esc(list.length) + "명이 분주하게 움직이고 있어요";
@@ -618,7 +648,7 @@ function renderProjects() {
   grid.innerHTML = list
     .map((p) => {
       const link = p.link
-        ? '<a href="' + esc(p.link) + '" target="_blank" rel="noopener">🔗 링크 열기</a>'
+        ? '<a href="' + esc(safeUrl(p.link)) + '" target="_blank" rel="noopener">🔗 링크 열기</a>'
         : "";
       return (
         '<article class="project-card">' +
