@@ -9,6 +9,25 @@ const NS = "yeoreum-office";               // Realtime Database 안에서 쓸 �
 const LS_KEY = "yeoreum-office-v1";        // 로컬 데이터 키
 const LS_CFG = "yeoreum-office-firebase-config";
 const LS_MOTION = "yeoreum-office-motion";
+const LS_PROFILE = "yeoreum-office-profile";
+
+function resolveInitialProfile() {
+  try {
+    const params = new URLSearchParams(location.search);
+    const raw = (params.get("as") || params.get("user") || "").trim().toLowerCase();
+    if (["jun", "jh", "junhyeong", "준형", "준형 님", "준형님"].includes(raw)) {
+      localStorage.setItem(LS_PROFILE, "준형 님");
+      return "준형 님";
+    }
+    if (["hyemin", "hm", "혜민", "혜민 님", "혜민님"].includes(raw)) {
+      localStorage.setItem(LS_PROFILE, "혜민 님");
+      return "혜민 님";
+    }
+    const saved = localStorage.getItem(LS_PROFILE);
+    if (saved === "혜민 님" || saved === "준형 님") return saved;
+  } catch (err) { /* noop */ }
+  return "";
+}
 
 // 여기에 firebaseConfig를 직접 넣어 두어도 됩니다. (databaseURL이 있어야 연결됩니다)
 const DEFAULT_FIREBASE_CONFIG = {
@@ -55,7 +74,8 @@ COLLECTIONS.forEach((c) => { cache[c] = {}; });
 const renderSubs = Object.fromEntries(COLLECTIONS.map((c) => [c, []]));
 
 let lookups = {};            // select에 쓸 비서 목록 캐시
-let chatFromValue = "혜민 님";
+let activeProfile = resolveInitialProfile();
+let chatFromValue = activeProfile || "혜민 님";
 let activeChannel = localStorage.getItem("yeoreum-office-channel") || "meeting";
 let projectFilter = "전체";
 let motionOn = localStorage.getItem(LS_MOTION) !== "off";
@@ -1393,10 +1413,29 @@ function bindEvents() {
     await goLocalMode(false);
   });
 
+  const profileBtn = $("#profileBtn");
+  if (profileBtn) profileBtn.addEventListener("click", openProfileModal);
+  const profileClose = $("#profileClose");
+  if (profileClose) profileClose.addEventListener("click", () => { $("#profileBackdrop").hidden = true; });
+  const profileBackdrop = $("#profileBackdrop");
+  if (profileBackdrop) {
+    profileBackdrop.addEventListener("click", (event) => {
+      if (event.target === profileBackdrop) profileBackdrop.hidden = true;
+    });
+  }
+  $$("[data-pick-profile]").forEach((btn) => {
+    btn.addEventListener("click", () => {
+      setActiveProfile(btn.dataset.pickProfile, { save: true });
+      $("#profileBackdrop").hidden = true;
+      toast(activeProfile + "으로 고정했어요");
+    });
+  });
+
   document.addEventListener("keydown", (event) => {
     if (event.key === "Escape") {
       if (!$("#modalBackdrop").hidden) closeForm();
       if (!$("#dbBackdrop").hidden) $("#dbBackdrop").hidden = true;
+      if ($("#profileBackdrop") && !$("#profileBackdrop").hidden) $("#profileBackdrop").hidden = true;
     }
   });
 
@@ -1414,6 +1453,32 @@ function bindEvents() {
 }
 
 /* ---------- 19. DB 모달 동작 ---------- */
+function setActiveProfile(name, { save = true } = {}) {
+  const valid = name === "준형 님" ? "준형 님" : "혜민 님";
+  activeProfile = valid;
+  chatFromValue = valid;
+  if (save) {
+    try { localStorage.setItem(LS_PROFILE, valid); } catch (err) { /* noop */ }
+  }
+  const btn = $("#profileBtn");
+  if (btn) btn.textContent = (valid === "준형 님" ? "🌟 " : "👑 ") + valid;
+  const sub = $("#brandSub");
+  if (sub) sub.innerHTML = '<span class="live-dot"></span>' + esc(valid) + " 접속중";
+  $$("[data-pick-profile]").forEach((el) => {
+    el.classList.toggle("active", el.dataset.pickProfile === valid);
+  });
+  renderChatFrom();
+}
+
+function openProfileModal() {
+  const bd = $("#profileBackdrop");
+  if (!bd) return;
+  $$("[data-pick-profile]").forEach((el) => {
+    el.classList.toggle("active", el.dataset.pickProfile === activeProfile);
+  });
+  bd.hidden = false;
+}
+
 function openDbModal() {
   $("#dbError").hidden = true;
   const saved = (function () {
@@ -1500,6 +1565,11 @@ async function boot() {
   bindEvents();
   initLocal();
   updateModeUI();
+  if (activeProfile) {
+    setActiveProfile(activeProfile, { save: false });
+  } else {
+    openProfileModal();
+  }
 
   const initialTab = (location.hash || "#map").slice(1);
   switchTab(initialTab);

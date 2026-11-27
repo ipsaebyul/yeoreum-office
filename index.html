@@ -15,7 +15,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com" />
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
 <link href="https://fonts.googleapis.com/css2?family=Gowun+Dodum&family=Jua&display=swap" rel="stylesheet" />
-<link rel="stylesheet" href="css/style.css?v=20261128f" />
+<link rel="stylesheet" href="css/style.css?v=20261128g" />
 </head>
 <body>
 <div class="bg-deco" aria-hidden="true">
@@ -31,13 +31,14 @@
     <div class="brand-logo" aria-hidden="true">👑</div>
     <div class="brand-text">
       <h1>여름이네 비서실</h1>
-      <p class="brand-sub"><span class="live-dot"></span>혜민 님 전용</p>
+      <p class="brand-sub" id="brandSub"><span class="live-dot"></span>혜민 님 전용</p>
     </div>
   </div>
   <div class="header-actions">
     <span id="connBadge" class="conn-badge local" title="데이터 저장 위치">
       <span class="dot"></span><span id="connLabel" class="conn-full">로컬 미리보기 모드</span><span id="connMin" class="conn-min">로컬</span>
     </span>
+    <button id="profileBtn" class="btn ghost small" type="button" title="접속 프로필 전환">👑 혜민 님</button>
     <button id="dbBtn" class="btn ghost small" type="button">⚙️ DB 연결</button>
   </div>
   </div>
@@ -311,8 +312,32 @@
   </div>
 </div>
 
+<div class="modal-backdrop" id="profileBackdrop" hidden>
+  <div class="modal" role="dialog" aria-modal="true" aria-labelledby="profileModalTitle">
+    <div class="modal-head">
+      <h3 id="profileModalTitle">🌷 누구로 입장할까요?</h3>
+      <button class="icon-btn" id="profileClose" type="button" aria-label="닫기">✕</button>
+    </div>
+    <div class="modal-body">
+      <p class="profile-pick-desc">한 번 선택하면 이 기기에서는 계속 이 이름으로 회의실 발신이 고정돼요.</p>
+      <div class="profile-pick-grid">
+        <button class="profile-pick-btn" type="button" data-pick-profile="혜민 님">
+          <span class="pp-ico">👑</span>
+          <span class="pp-name">혜민 님</span>
+          <span class="pp-sub">토르·인스팅트와 함께</span>
+        </button>
+        <button class="profile-pick-btn" type="button" data-pick-profile="준형 님">
+          <span class="pp-ico">🌟</span>
+          <span class="pp-name">준형 님</span>
+          <span class="pp-sub">오둥이와 함께</span>
+        </button>
+      </div>
+    </div>
+  </div>
+</div>
+
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
 
-<script type="module" src="js/app.js?v=20261128f"></script>
+<script type="module" src="js/app.js?v=20261128g"></script>
 </body>
 </html>

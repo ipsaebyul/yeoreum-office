@@ -487,6 +487,21 @@ body {
 }
 .journal-actions { display: flex; gap: 6px; }
 
+/* ---------------- profile picker ---------------- */
+.profile-pick-desc { font-size: 13px; color: var(--muted); margin: 0 0 14px; line-height: 1.5; }
+.profile-pick-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+.profile-pick-btn {
+  display: flex; flex-direction: column; align-items: center; gap: 6px;
+  padding: 18px 12px; border-radius: 18px;
+  border: 2px solid #f0dfd2; background: #fffaf5;
+  cursor: pointer; font: inherit; transition: transform .12s ease, border-color .12s ease, background .12s ease;
+}
+.profile-pick-btn:hover { transform: translateY(-2px); border-color: var(--coral); background: #fff2ea; }
+.profile-pick-btn.active { border-color: var(--coral-deep); background: #ffe8dc; }
+.pp-ico { font-size: 30px; line-height: 1; }
+.pp-name { font-size: 15px; font-weight: 700; color: var(--ink); }
+.pp-sub { font-size: 11.5px; color: var(--muted); }
+
 .mini-grid {
   display: grid;
   grid-template-columns: 1fr;
