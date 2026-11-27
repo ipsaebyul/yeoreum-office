@@ -959,14 +959,22 @@ function collectFormValues() {
 /* ---------- 17. 편집 핸들러 ---------- */
 function openAssistantForm(assistant) {
   const isNew = !assistant;
-  const colors = ["#f6e4cf", "#d6ebf8", "#e2f0dd", "#fbdde1", "#efe4f6", "#f9e9c9"];
+  const colorOptions = [
+    { value: "#f6e4cf", label: "베이지" },
+    { value: "#d6ebf8", label: "하늘" },
+    { value: "#e2f0dd", label: "세이지" },
+    { value: "#fbdde1", label: "분홍" },
+    { value: "#efe4f6", label: "라벤더" },
+    { value: "#f9e9c9", label: "버터" },
+  ];
+  const colors = colorOptions.map((c) => c.value);
   openForm({
     title: isNew ? "새 비서 추가" : assistant.name + " 편집",
     fields: [
       { name: "name", label: "이름", value: assistant ? assistant.name : "", placeholder: "예: 인스팅트", required: true, maxLength: 20 },
       { name: "role", label: "역할", value: assistant ? assistant.role : "", placeholder: "예: 혜민 님 비서", maxLength: 30 },
       { name: "emoji", label: "캐릭터 이모지", value: assistant ? assistant.emoji : "🐣", placeholder: "예: 🐣", maxLength: 4 },
-      { name: "color", label: "배경 색", type: "select", options: colors, value: assistant ? assistant.color : colors[0] },
+      { name: "color", label: "배경 색", type: "select", options: colorOptions, value: assistant ? assistant.color : colorOptions[0].value },
       { name: "task", label: "현재 작업 한 줄", value: assistant ? assistant.task : "", placeholder: "예: 일정 정리 중", maxLength: 80 },
     ],
     onSubmit: async (values) => {
@@ -1169,7 +1177,7 @@ function bindEvents() {
       const del = event.target.closest("[data-assistant-del]");
       if (del) {
         const found = cache.assistants[del.dataset.assistantDel];
-        if (found && confirm(found.name + " 비서를 명단에서 뺄까요?")) {
+        if (found && confirm("‘" + found.name + "’ 님을 명단에서 뺄까요?")) {
           await dbRemove("assistants", found.id);
           toast("비서를 명단에서 뺐어요");
         }
