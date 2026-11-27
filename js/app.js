@@ -21,7 +21,7 @@ const DEFAULT_FIREBASE_CONFIG = {
   // databaseURL은 Realtime Database를 만든 뒤 채워 주세요.
   // 예: "https://yeoreum-office-default-rtdb.firebaseio.com"
   //     "https://yeoreum-office-default-rtdb.asia-southeast1.firebasedatabase.app"
-  databaseURL: "",
+  databaseURL: "https://yeoreum-office-default-rtdb.firebaseio.com",
 };
 
 const STATUSES = ["대기중", "업무중", "회의중", "휴식중"];
