@@ -1,0 +1,12 @@
+{
+  "name": "여름이네 비서실",
+  "short_name": "여름이네 비서실",
+  "start_url": "./",
+  "display": "standalone",
+  "background_color": "#FFF8F2",
+  "theme_color": "#FFF8F2",
+  "icons": [
+    { "src": "assets/apple-touch-icon.png", "sizes": "180x180", "type": "image/png" },
+    { "src": "assets/icon-512.png", "sizes": "512x512", "type": "image/png" }
+  ]
+}
