@@ -437,6 +437,31 @@ body {
 .legend-item b { font-size: 12.5px; color: #6b4f45; }
 .legend-item span { font-size: 11px; color: var(--muted); }
 
+.map-external-bar { margin-top: 10px; }
+.external-link-btn {
+  display: flex; align-items: center; gap: 12px;
+  padding: 12px 14px; border-radius: 16px;
+  background: linear-gradient(135deg, #eef7f3 0%, #f5f0fb 100%);
+  border: 1px solid #d7e9e0;
+  text-decoration: none; color: var(--ink);
+  transition: transform 0.16s ease, box-shadow 0.16s ease;
+}
+.external-link-btn:hover { transform: translateY(-1px); box-shadow: 0 6px 16px rgba(96, 136, 120, 0.14); }
+.ext-icon {
+  width: 36px; height: 36px; border-radius: 12px;
+  display: inline-flex; align-items: center; justify-content: center;
+  background: #fff; font-size: 20px; box-shadow: 0 2px 6px rgba(0,0,0,0.06);
+  flex-shrink: 0;
+}
+.ext-text { display: flex; flex-direction: column; gap: 2px; min-width: 0; flex: 1; }
+.ext-text b { font-size: 13.5px; color: #3d5a50; }
+.ext-text small { font-size: 11.5px; color: var(--muted); }
+.ext-arrow {
+  font-size: 12px; font-weight: 700; color: #3d6b5e;
+  background: rgba(255,255,255,0.85); padding: 6px 11px; border-radius: 999px;
+  border: 1px solid #cfe3da; flex-shrink: 0;
+}
+
 .mini-grid {
   display: grid;
   grid-template-columns: 1fr;
