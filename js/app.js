@@ -1125,11 +1125,9 @@ function debateDetailHtml(d) {
   if (p < 2) {
     html += '<p class="phase-locked">🔒 2단을 지나면 결과를 정리할 수 있어요.</p>';
   } else if (p === 2) {
-    html += resultCardHtml(d);
     html +=
       '<div class="result-bar"><div class="result-bar-copy"><b>2단까지 마쳤나요?</b><span>결과 정리 단계로 넘기면 최종 요약을 한곳에 모아 볼 수 있어요.</span></div>' +
       '<button class="btn primary small" type="button" data-debate-to-result="' + esc(d.id) + '">2단 마치고 결과 정리로</button></div>';
-    html += resultFormHtml(d);
   } else {
     html += resultCardHtml(d);
     html += resultFormHtml(d);
