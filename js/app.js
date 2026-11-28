@@ -1479,6 +1479,8 @@ function renderDm() {
   if (!bar) return;
   scheduleEnsureDmRooms();
   if (!dmMode) return;
+  // 프로필을 아직 고르지 않은 기기에서는 혜민 님으로 보고 그려요.
+  const viewer = activeProfile || "혜민 님";
 
   const rooms = dmRoomsList();
   if (!rooms.some((r) => r.id === activeDmRoomId)) {
@@ -1505,6 +1507,8 @@ function renderDm() {
   const win = $("#dmWindow");
   const composer = $("#dmComposer");
   const room = currentDmRoom();
+  const line = $("#channelLine");
+  if (line) line.textContent = "💌 1:1 대화 · " + (room ? dmRoomTitle(room) : "방을 골라 주세요");
   if (composer) composer.hidden = !room;
   if (!room) {
     if (head) head.innerHTML = '<p class="dm-hint">💌 1:1 대화 · 아래 <b>+ 새 1:1 방</b>으로 두 사람을 골라 방을 만들면 단둘이 이야기할 수 있어요.</p>';
@@ -1547,12 +1551,12 @@ function renderDm() {
           lastDay = k;
         }
         // 내가 쓴 말은 항상 내 쪽(오른쪽), 내가 없는 비서끼리 방은 두 번째 사람이 오른쪽이에요.
-        const rightSide = m.from === activeProfile
+        const rightSide = m.from === viewer
           ? true
-          : room.members.includes(activeProfile)
+          : room.members.includes(viewer)
             ? false
             : m.from === room.members[1];
-        const mine = rightSide && m.from === activeProfile;
+        const mine = rightSide && m.from === viewer;
         const av = avatarOf(m.from);
         const role = roleOf(m.from);
         html +=
@@ -1574,7 +1578,7 @@ function renderDm() {
   }
 
   const names = ["혜민 님", "준형 님"].concat(room.members).filter((n, i, arr) => n && arr.indexOf(n) === i);
-  if (!names.includes(chatFromValue)) chatFromValue = activeProfile && names.includes(activeProfile) ? activeProfile : names[0];
+  if (!names.includes(chatFromValue)) chatFromValue = names.includes(viewer) ? viewer : names[0];
   const chips = $("#dmSenderChips");
   if (chips) {
     chips.innerHTML = names
