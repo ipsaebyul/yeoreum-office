@@ -1546,7 +1546,7 @@ function renderDm() {
     const list = dmMessages(room.id);
     if (!list.length) {
       win.innerHTML =
-        '<div class="chat-empty">💌 ' + esc(dmRoomTitle(room)) + josa(dmRoomTitle(room), "은", "는") + " 아직 조용해요.<br />먼저 말을 걸어 볼까요?" + "</div>";
+        '<div class="chat-empty">💌 ' + esc(dmRoomTitle(room)) + josa(dmRoomTitle(room), "은", "는") + " 아직 조용해요.<br />먼저 말을 걸어 볼까요? 🌷</div>";
       dmLastCount = 0;
     } else {
       const nearBottom = win.scrollHeight - win.scrollTop - win.clientHeight < 90;
