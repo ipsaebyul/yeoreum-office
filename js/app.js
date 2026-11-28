@@ -1421,14 +1421,26 @@ function dmChipLabel(room) {
 }
 
 // 기본 ‘나 ↔ 비서’ 방을 자동으로 만들어 둬요. id가 정해져 있어 여러 기기에서 중복되지 않아요.
+// 비서 이름을 바꾸면 그 비서의 자동 방 이름·멤버도 따라가도록 맞춰 줘요.
 async function ensureDefaultDmRooms() {
   const mine = activeProfile || "혜민 님";
   const rooms = dmRoomsAll();
   const pending = [];
+  const renames = [];
   for (const a of assistantList()) {
     if (!a.id || !a.name) continue;
     const id = "dm-" + dmProfileCode(mine) + "-" + a.id;
-    if ((cache.dmRooms || {})[id] || dmEnsuredRooms.has(id)) continue;
+    const wantTitle = mine + " ↔ " + a.name;
+    const existing = (cache.dmRooms || {})[id];
+    if (existing) {
+      const stale = existing.auto && Array.isArray(existing.members) && existing.members[1] !== a.name;
+      if (stale && !rooms.some((r) => r.id !== id && r.members.slice().sort().join("|") === [mine, a.name].sort().join("|"))) {
+        renames.push({ id, title: wantTitle, members: [mine, a.name] });
+      }
+      dmEnsuredRooms.add(id);
+      continue;
+    }
+    if (dmEnsuredRooms.has(id)) continue;
     // 같은 두 사람의 방이 이미 있으면(손으로 만든 방 포함) 또 만들지 않아요.
     const pair = [mine, a.name].sort().join("|");
     if (rooms.some((r) => r.members.slice().sort().join("|") === pair)) {
@@ -1436,12 +1448,15 @@ async function ensureDefaultDmRooms() {
       continue;
     }
     dmEnsuredRooms.add(id);
-    pending.push({ id, name: a.name });
+    pending.push({ id, title: wantTitle, name: a.name });
+  }
+  for (const room of renames) {
+    await dbUpdate("dmRooms", room.id, { title: room.title, members: room.members });
   }
   for (const room of pending) {
     await dbSet("dmRooms", room.id, {
       id: room.id,
-      title: mine + " ↔ " + room.name,
+      title: room.title,
       members: [mine, room.name],
       auto: true,
       createdBy: mine,
