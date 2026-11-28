@@ -1627,7 +1627,7 @@ select.status-pill::before { content: none; }
   .agenda-label { font-size: 11px; }
   .channel-pill { font-size: 12px; padding: 7px 13px; }
   .dm-room-chip { font-size: 12px; padding: 7px 12px; }
-  .dm-window { height: 40vh; }
+  .dm-window { height: 34vh; min-height: 210px; }
   .dm-head { padding: 7px 9px; }
   .dm-head-tools .btn { font-size: 10.5px; padding: 4px 7px; }
   .dm-member { font-size: 12px; }

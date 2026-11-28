@@ -783,6 +783,12 @@ function renderChatFrom() {
     ).join("") +
       '<button type="button" class="channel-pill debate-pill' + (debateMode ? " active" : "") + '" data-channel-key="' + DEBATE_KEY + '" aria-pressed="' + (debateMode ? "true" : "false") + '">🗣️ 토론</button>' +
       '<button type="button" class="channel-pill dm-pill' + (dmMode ? " active" : "") + '" data-channel-key="' + DM_VIEW + '" aria-pressed="' + (dmMode ? "true" : "false") + '">💌 1:1 대화</button>';
+    // 가로 스크롤되는 채널 바에서 선택된 채널이 가려지지 않게 보여 줘요.
+    const activePill = bar.querySelector(".channel-pill.active");
+    if (activePill) {
+      const target = activePill.offsetLeft - (bar.clientWidth - activePill.clientWidth) / 2;
+      bar.scrollLeft = Math.max(0, target);
+    }
   }
   const line = $("#channelLine");
   if (line) {
