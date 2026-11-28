@@ -1254,11 +1254,14 @@ select.status-pill::before { content: none; }
   .composer { padding: 10px; border-radius: 16px; }
   .sender-chip { font-size: 11.5px; padding: 5px 10px 5px 7px; }
   .mention-chip { font-size: 11px; padding: 4px 9px; }
-  .app-header-inner { gap: 6px; padding: 8px 12px; flex-wrap: nowrap; }
-  .brand { gap: 8px; }
+  .app-header-inner { gap: 6px; row-gap: 6px; padding: 8px 12px; flex-wrap: wrap; }
+  .brand { gap: 8px; flex: 1 1 auto; min-width: 150px; }
   .brand-logo { width: 34px; height: 34px; font-size: 17px; }
   .brand-text h1 { font-size: 16px; }
-  .brand-sub { font-size: 10.5px; }
+  .brand-sub { font-size: 10.5px; white-space: nowrap; }
+  .tabs { gap: 6px; padding: 10px 10px 4px; }
+  .tab { font-size: 11.5px; padding: 7px 10px; gap: 4px; }
+  .tab .tab-ico { font-size: 13px; }
   .conn-full { display: none; }
   .conn-min { display: inline; }
   .conn-badge { font-size: 10.5px; padding: 5px 9px; gap: 4px; }
