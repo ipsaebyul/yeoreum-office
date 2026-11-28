@@ -191,6 +191,7 @@ function writeLocalAll(data) {
   }
 }
 function emit(col) {
+  checkAutoReveal();
   (renderSubs[col] || []).forEach((fn) => {
     try { fn(cache[col]); } catch (err) { console.error(err); }
   });
@@ -1158,7 +1159,6 @@ function renderDebateDetail() {
     if (listWrap) listWrap.hidden = false;
     return;
   }
-  maybeAutoReveal(found);
   wrap.hidden = false;
   if (listWrap) listWrap.hidden = true;
   wrap.innerHTML = debateDetailHtml(found);
@@ -1174,20 +1174,22 @@ function renderDebate(force) {
   if (listWrap) listWrap.hidden = !!activeDebateId && !!((cache.debates || {})[activeDebateId]);
 }
 
-function maybeAutoReveal(d) {
-  if (!d || d.revealed || debatePhaseNum(d) > 1) return;
-  if (autoRevealTried.has(d.id)) return;
+// 1단을 모두 제출한 토론은 자동으로 공개해요. 렌더 도중에 데이터를 바꾸면
+// 방금 그린 화면을 옛 데이터 렌더가 덮어쓰므로, 마이크로태스크로 미뤄서 반영해요.
+function checkAutoReveal() {
   const parts = debateParticipants();
   if (!parts.length) return;
-  const done = debateSubmittedNames(d);
-  if (!parts.every((n) => done.has(n))) return;
-  autoRevealTried.add(d.id);
-  // 지금 그리는 화면이 끝난 뒤에 데이터를 바꿔요. 바로 바꾸면 렌더 중에 다시 그려진 결과를
-  // 바깥의 옛 데이터 렌더가 덮어써서 화면이 가려진 채로 남아요.
-  setTimeout(() => {
-    dbUpdate("debates", d.id, { revealed: true, phase: 2 });
-    toast("모두 제출해서 1단을 공개하고 2단을 열었어요 🗣️");
-  }, 0);
+  debateList().forEach((d) => {
+    if (!d || d.revealed || Number(d.phase) >= 2) return;
+    if (autoRevealTried.has(d.id)) return;
+    const done = debateSubmittedNames(d);
+    if (!parts.every((n) => done.has(n))) return;
+    autoRevealTried.add(d.id);
+    Promise.resolve().then(() => {
+      dbUpdate("debates", d.id, { revealed: true, phase: 2 });
+      if (d.id === activeDebateId) toast("모두 제출해서 1단을 공개하고 2단을 열었어요 🗣️");
+    });
+  });
 }
 
 function openDebate(id) {
@@ -1765,6 +1767,14 @@ function bindEvents() {
       if (!card || event.target.closest("button, input, select, textarea")) return;
       event.preventDefault();
       openDebate(card.dataset.debateOpen);
+    });
+
+    debateView.addEventListener("focusout", (event) => {
+      // 입력칸에서 손을 떼면 그동안 들어온 새 데이터를 다시 그려요. 폼 안에서 칸만 옮기면 그대로 둬요.
+      const next = event.relatedTarget;
+      const detail = $("#debateDetail");
+      if (next && detail && detail.contains(next)) return;
+      setTimeout(() => { if (!debateEditing()) renderDebate(true); }, 0);
     });
 
     debateView.addEventListener("submit", async (event) => {
