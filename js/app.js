@@ -1483,7 +1483,9 @@ function renderDm() {
   const viewer = activeProfile || "혜민 님";
 
   const rooms = dmRoomsList();
-  if (!rooms.some((r) => r.id === activeDmRoomId)) {
+  const roomDataLoaded = Object.keys(cache.dmRooms || {}).length > 0;
+  // 방 데이터가 아직 도착하지 않은 첫 렌더에서는 기억해 둔 방을 지우지 않아요.
+  if (roomDataLoaded && !rooms.some((r) => r.id === activeDmRoomId)) {
     activeDmRoomId = rooms.length ? rooms[0].id : "";
     rememberDmRoom(activeDmRoomId);
   }
