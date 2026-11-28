@@ -93,6 +93,7 @@ let chatFromValue = activeProfile || "혜민 님";
 let activeChannel = localStorage.getItem("yeoreum-office-channel") || "meeting";
 let debateMode = localStorage.getItem(LS_VIEW) === DEBATE_KEY;
 let activeDebateId = localStorage.getItem(LS_DEBATE) || "";
+let debateOpenAt = 0;
 const autoRevealTried = new Set();
 let projectFilter = "전체";
 let motionOn = localStorage.getItem(LS_MOTION) !== "off";
@@ -1150,6 +1151,13 @@ function renderDebateDetail() {
   if (!wrap) return;
   const found = activeDebateId ? (cache.debates || {})[activeDebateId] : null;
   if (!found) {
+    // 방금 연 토론이 실시간 DB에서 아직 도착하지 않았을 수 있어요.
+    if (activeDebateId && Date.now() - debateOpenAt < 4000) {
+      wrap.hidden = false;
+      if (listWrap) listWrap.hidden = true;
+      wrap.innerHTML = '<p class="phase-empty">토론을 불러오는 중…</p>';
+      return;
+    }
     activeDebateId = "";
     try { localStorage.removeItem(LS_DEBATE); } catch (err) { /* noop */ }
     wrap.hidden = true;
@@ -1192,6 +1200,7 @@ function checkAutoReveal() {
 
 function openDebate(id) {
   activeDebateId = id || "";
+  debateOpenAt = Date.now();
   try {
     if (activeDebateId) localStorage.setItem(LS_DEBATE, activeDebateId);
     else localStorage.removeItem(LS_DEBATE);
@@ -1220,6 +1229,7 @@ function openDebateForm() {
       };
       await dbSet("debates", id, payload);
       activeDebateId = id;
+      debateOpenAt = Date.now();
       try { localStorage.setItem(LS_DEBATE, id); } catch (err) { /* noop */ }
       closeForm();
       renderDebate(true);
