@@ -15,7 +15,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com" />
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
 <link href="https://fonts.googleapis.com/css2?family=Gowun+Dodum&family=Jua&display=swap" rel="stylesheet" />
-<link rel="stylesheet" href="css/style.css?v=20261128r" />
+<link rel="stylesheet" href="css/style.css?v=20261128s" />
 </head>
 <body>
 <div class="bg-deco" aria-hidden="true">
@@ -163,6 +163,26 @@
         </div>
         <div class="debate-list" id="debateList"></div>
         <div class="debate-detail" id="debateDetail" hidden></div>
+      </div>
+
+      <!-- ===== 💌 1:1 대화 ===== -->
+      <div class="dm-view" id="dmView" hidden>
+        <div class="dm-toolbar">
+          <div class="dm-rooms-bar" id="dmRoomsBar" role="tablist" aria-label="1:1 대화방"></div>
+          <button class="btn ghost small dm-new-btn" id="dmNewRoom" type="button">+ 새 1:1 방</button>
+        </div>
+        <div class="dm-head" id="dmHead"></div>
+        <div class="chat-window dm-window" id="dmWindow" aria-live="polite"></div>
+        <div class="composer dm-composer" id="dmComposer">
+          <div class="sender-row">
+            <span class="sender-label">발신</span>
+            <div class="sender-chips" id="dmSenderChips"></div>
+          </div>
+          <form class="chat-form" id="dmForm">
+            <input id="dmInput" class="chat-input" type="text" placeholder="메시지를 입력하고 Enter…" autocomplete="off" maxlength="500" />
+            <button class="btn primary" type="submit">보내기</button>
+          </form>
+        </div>
       </div>
     </div>
   </section>
@@ -375,6 +395,6 @@
 
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
 
-<script type="module" src="js/app.js?v=20261128r"></script>
+<script type="module" src="js/app.js?v=20261128s"></script>
 </body>
 </html>

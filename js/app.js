@@ -12,6 +12,7 @@ const LS_MOTION = "yeoreum-office-motion";
 const LS_PROFILE = "yeoreum-office-profile";
 const LS_VIEW = "yeoreum-office-meeting-view";
 const LS_DEBATE = "yeoreum-office-debate-open";
+const LS_DM = "yeoreum-office-dm-room";
 
 function resolveInitialProfile() {
   try {
@@ -66,6 +67,7 @@ const CHANNELS = [
   { key: "lounge", name: "라운지", emoji: "☕" },
 ];
 const DEBATE_KEY = "debate";
+const DM_VIEW = "dm";
 const DEBATE_STEPS = [
   { key: 1, label: "1단 · 각자 따로" },
   { key: 2, label: "2단 · 서로 질문과 반론" },
@@ -74,7 +76,7 @@ const DEBATE_STEPS = [
 const DEBATE_ALL = "@모두";
 
 /* ---------- 1. 상태 ---------- */
-const COLLECTIONS = ["meta", "assistants", "messages", "agenda", "projects", "memos", "tasks", "journals", "debates"];
+const COLLECTIONS = ["meta", "assistants", "messages", "agenda", "projects", "memos", "tasks", "journals", "debates", "dmRooms", "dm"];
 let mode = "local";
 const PROFILE_EMAILS = {
   "혜민 님": "hyemin@yeoreum.local",
@@ -92,6 +94,11 @@ let authWhoValue = activeProfile || "혜민 님";
 let chatFromValue = activeProfile || "혜민 님";
 let activeChannel = localStorage.getItem("yeoreum-office-channel") || "meeting";
 let debateMode = localStorage.getItem(LS_VIEW) === DEBATE_KEY;
+let dmMode = localStorage.getItem(LS_VIEW) === DM_VIEW;
+let activeDmRoomId = localStorage.getItem(LS_DM) || "";
+let dmEnsureTimer = null;
+const dmEnsuredRooms = new Set();
+let dmLastCount = null;
 let activeDebateId = localStorage.getItem(LS_DEBATE) || "";
 let debateOpenAt = 0;
 const autoRevealTried = new Set();
@@ -283,6 +290,61 @@ async function dbPushChild(col, id, childPath, payload) {
   const key = uid("p");
   await dbSetChild(col, id, childPath + "/" + key, Object.assign({}, payload, { id: key }));
   return key;
+}
+
+// NS 아래 임의의 컬렉션 경로(예: dm/{roomId})에 push ID로 한 줄을 덧붙여요.
+// 1:1 대화는 방(roomId) 단위 노드에 메시지를 쌓기 때문에 컬렉션/문서 2단 구조로는 부족해요.
+function setLocalPath(root, path, value) {
+  const parts = String(path).split("/").filter(Boolean);
+  if (!parts.length) return;
+  let node = root;
+  parts.slice(0, -1).forEach((p) => {
+    if (!node[p] || typeof node[p] !== "object") node[p] = {};
+    node = node[p];
+  });
+  node[parts[parts.length - 1]] = value;
+}
+
+function removeLocalPath(root, path) {
+  const parts = String(path).split("/").filter(Boolean);
+  if (!parts.length) return;
+  let node = root;
+  for (let i = 0; i < parts.length - 1; i += 1) {
+    node = node[parts[i]];
+    if (!node || typeof node !== "object") return;
+  }
+  delete node[parts[parts.length - 1]];
+}
+
+function refreshLocalCollection(col) {
+  const data = readLocalAll();
+  cache[col] = data[col] || {};
+  emit(col);
+}
+
+async function dbPushAt(nodePath, payload) {
+  if (mode === "firebase" && fb.mod) {
+    const ref = fb.mod.push(fb.mod.ref(fb.db, NS + "/" + nodePath));
+    await fb.mod.set(ref, Object.assign({}, payload, { id: ref.key }));
+    return ref.key;
+  }
+  const data = readLocalAll();
+  const key = uid("dm");
+  setLocalPath(data, nodePath + "/" + key, Object.assign({}, payload, { id: key }));
+  writeLocalAll(data);
+  refreshLocalCollection(String(nodePath).split("/")[0]);
+  return key;
+}
+
+async function dbRemoveAt(nodePath) {
+  if (mode === "firebase" && fb.mod) {
+    await fb.mod.remove(fb.mod.ref(fb.db, NS + "/" + nodePath));
+    return;
+  }
+  const data = readLocalAll();
+  removeLocalPath(data, nodePath);
+  writeLocalAll(data);
+  refreshLocalCollection(String(nodePath).split("/")[0]);
 }
 
 /* ---------- 4. 기본 데이터 ---------- */
@@ -559,15 +621,25 @@ function channelOf(key) {
   return CHANNELS.find((c) => c.key === key) || CHANNELS[0];
 }
 function setChannel(key, render) {
-  if (key === DEBATE_KEY) {
+  if (key === DM_VIEW) {
+    dmMode = true;
+    debateMode = false;
+    lastMessageCount = null;
+    // 1:1 대화는 사람이 말을 거는 방이라 발신을 접속 프로필로 맞춰 둬요.
+    chatFromValue = activeProfile || "혜민 님";
+  } else if (key === DEBATE_KEY) {
     debateMode = true;
+    dmMode = false;
   } else {
     if (!CHANNELS.some((c) => c.key === key)) return;
     activeChannel = key;
     debateMode = false;
+    dmMode = false;
     lastMessageCount = null;
   }
-  if (debateMode) {
+  if (dmMode) {
+    try { localStorage.setItem(LS_VIEW, DM_VIEW); } catch (err) { /* noop */ }
+  } else if (debateMode) {
     try { localStorage.setItem(LS_VIEW, DEBATE_KEY); } catch (err) { /* noop */ }
   } else {
     try {
@@ -577,6 +649,7 @@ function setChannel(key, render) {
   }
   if (render) {
     renderChatFrom();
+    renderDm();
     renderChat();
     renderDebate(true);
   }
@@ -701,17 +774,22 @@ function renderSummary() {
 /* ---------- 11. 렌더: 회의실 ---------- */
 function renderChatFrom() {
   const bar = $("#channelBar");
+  const chatOn = !debateMode && !dmMode;
   if (bar) {
     bar.innerHTML = CHANNELS.map(
       (c) =>
-        '<button type="button" class="channel-pill' + (!debateMode && c.key === activeChannel ? " active" : "") + '" data-channel-key="' + c.key + '" aria-pressed="' + (!debateMode && c.key === activeChannel ? "true" : "false") + '">' +
+        '<button type="button" class="channel-pill' + (chatOn && c.key === activeChannel ? " active" : "") + '" data-channel-key="' + c.key + '" aria-pressed="' + (chatOn && c.key === activeChannel ? "true" : "false") + '">' +
         c.emoji + " " + c.name + "</button>"
     ).join("") +
-      '<button type="button" class="channel-pill debate-pill' + (debateMode ? " active" : "") + '" data-channel-key="' + DEBATE_KEY + '" aria-pressed="' + (debateMode ? "true" : "false") + '">🗣️ 토론</button>';
+      '<button type="button" class="channel-pill debate-pill' + (debateMode ? " active" : "") + '" data-channel-key="' + DEBATE_KEY + '" aria-pressed="' + (debateMode ? "true" : "false") + '">🗣️ 토론</button>' +
+      '<button type="button" class="channel-pill dm-pill' + (dmMode ? " active" : "") + '" data-channel-key="' + DM_VIEW + '" aria-pressed="' + (dmMode ? "true" : "false") + '">💌 1:1 대화</button>';
   }
   const line = $("#channelLine");
   if (line) {
-    if (debateMode) {
+    if (dmMode) {
+      const room = currentDmRoom();
+      line.textContent = "💌 1:1 대화 · " + (room ? dmRoomTitle(room) : "방을 골라 주세요");
+    } else if (debateMode) {
       line.textContent = "🗣️ 토론 · 비서 " + debateParticipants().length + "명 · 1단 → 2단 → 3단";
     } else {
       const ch = channelOf(activeChannel);
@@ -720,8 +798,10 @@ function renderChatFrom() {
   }
   const chatView = $("#chatView");
   const debateView = $("#debateView");
-  if (chatView) chatView.hidden = debateMode;
+  const dmView = $("#dmView");
+  if (chatView) chatView.hidden = debateMode || dmMode;
   if (debateView) debateView.hidden = !debateMode;
+  if (dmView) dmView.hidden = !dmMode;
 
   const names = peopleNames();
   if (!names.includes(chatFromValue)) chatFromValue = names[0] || "혜민 님";
@@ -1269,6 +1349,327 @@ async function submitResult(debate, values) {
   toast("결과를 정리했어요 🍯");
 }
 
+/* ---------- 11-3. 렌더: 💌 1:1 대화 ---------- */
+function dmProfileCode(name) {
+  return name === "준형 님" ? "jh" : "hm";
+}
+
+function dmRoomsAll() {
+  return Object.values(cache.dmRooms || {}).filter(
+    (r) => r && r.id && Array.isArray(r.members) && r.members.filter(Boolean).length >= 2
+  );
+}
+
+function dmRoomTitle(room) {
+  if (!room) return "";
+  const title = String(room.title || "").trim();
+  if (title) return title;
+  return room.members.join(" ↔ ");
+}
+
+function dmMessages(roomId) {
+  const node = (cache.dm || {})[roomId] || {};
+  return Object.entries(node)
+    .filter(([, v]) => v && typeof v === "object" && String(v.text || "").trim())
+    .map(([key, v]) => ({
+      key: v.id || key,
+      from: String(v.from || ""),
+      text: String(v.text || ""),
+      ts: Number(v.ts) || 0,
+    }))
+    .sort((a, b) => a.ts - b.ts);
+}
+
+function dmLastMessage(roomId) {
+  const list = dmMessages(roomId);
+  return list.length ? list[list.length - 1] : null;
+}
+
+function currentDmRoom() {
+  return dmRoomsAll().find((r) => r.id === activeDmRoomId) || null;
+}
+
+function rememberDmRoom(id) {
+  try {
+    if (id) localStorage.setItem(LS_DM, id);
+    else localStorage.removeItem(LS_DM);
+  } catch (err) { /* noop */ }
+}
+
+// 내 방(현재 프로필 ↔ 각 비서)을 먼저, 그다음 최근 대화 순으로 보여 줘요.
+function dmRoomsList() {
+  const mine = activeProfile || "혜민 님";
+  return dmRoomsAll().sort((a, b) => {
+    const am = a.members.includes(mine) ? 0 : 1;
+    const bm = b.members.includes(mine) ? 0 : 1;
+    if (am !== bm) return am - bm;
+    const at = (dmLastMessage(a.id) || {}).ts || a.ts || 0;
+    const bt = (dmLastMessage(b.id) || {}).ts || b.ts || 0;
+    if (at !== bt) return bt - at;
+    return String(dmRoomTitle(a)).localeCompare(String(dmRoomTitle(b)), "ko");
+  });
+}
+
+function dmChipLabel(room) {
+  const mine = activeProfile || "혜민 님";
+  const others = room.members.filter((m) => m !== mine);
+  if (room.members.includes(mine) && others.length === 1) {
+    const av = avatarOf(others[0]);
+    return av.emoji + " " + others[0];
+  }
+  return room.members.map((m) => avatarOf(m).emoji).join("↔") + " " + room.members.join(" ↔ ");
+}
+
+// 기본 ‘나 ↔ 비서’ 방을 자동으로 만들어 둬요. id가 정해져 있어 여러 기기에서 중복되지 않아요.
+async function ensureDefaultDmRooms() {
+  const mine = activeProfile || "혜민 님";
+  const rooms = dmRoomsAll();
+  const pending = [];
+  for (const a of assistantList()) {
+    if (!a.id || !a.name) continue;
+    const id = "dm-" + dmProfileCode(mine) + "-" + a.id;
+    if ((cache.dmRooms || {})[id] || dmEnsuredRooms.has(id)) continue;
+    // 같은 두 사람의 방이 이미 있으면(손으로 만든 방 포함) 또 만들지 않아요.
+    const pair = [mine, a.name].sort().join("|");
+    if (rooms.some((r) => r.members.slice().sort().join("|") === pair)) {
+      dmEnsuredRooms.add(id);
+      continue;
+    }
+    dmEnsuredRooms.add(id);
+    pending.push({ id, name: a.name });
+  }
+  for (const room of pending) {
+    await dbSet("dmRooms", room.id, {
+      id: room.id,
+      title: mine + " ↔ " + room.name,
+      members: [mine, room.name],
+      auto: true,
+      createdBy: mine,
+      ts: Date.now(),
+    });
+  }
+}
+
+function scheduleEnsureDmRooms() {
+  if (dmEnsureTimer) return;
+  if (!assistantList().length) return;
+  dmEnsureTimer = setTimeout(() => {
+    dmEnsureTimer = null;
+    ensureDefaultDmRooms().catch((err) => console.warn("1:1 방 준비 실패", err));
+  }, 500);
+}
+
+function renderDm() {
+  const bar = $("#dmRoomsBar");
+  if (!bar) return;
+  scheduleEnsureDmRooms();
+  if (!dmMode) return;
+
+  const rooms = dmRoomsList();
+  if (!rooms.some((r) => r.id === activeDmRoomId)) {
+    activeDmRoomId = rooms.length ? rooms[0].id : "";
+    rememberDmRoom(activeDmRoomId);
+  }
+
+  bar.innerHTML = rooms.length
+    ? rooms
+        .map((r) => {
+          const on = r.id === activeDmRoomId;
+          const last = dmLastMessage(r.id);
+          return (
+            '<button type="button" class="dm-room-chip' + (on ? " active" : "") + '" role="tab" aria-selected="' + (on ? "true" : "false") + '" data-dm-room="' + esc(r.id) + '" title="' + esc(dmRoomTitle(r)) + '">' +
+            '<span class="drc-label">' + esc(dmChipLabel(r)) + "</span>" +
+            (last ? '<span class="drc-time">' + esc(fmtRel(last.ts)) + "</span>" : "") +
+            "</button>"
+          );
+        })
+        .join("")
+    : '<span class="dm-hint">아직 1:1 방이 없어요. + 새 1:1 방으로 대화 상대를 골라 보세요.</span>';
+
+  const head = $("#dmHead");
+  const win = $("#dmWindow");
+  const composer = $("#dmComposer");
+  const room = currentDmRoom();
+  if (composer) composer.hidden = !room;
+  if (!room) {
+    if (head) head.innerHTML = '<p class="dm-hint">💌 1:1 대화 · 아래 <b>+ 새 1:1 방</b>으로 두 사람을 골라 방을 만들면 단둘이 이야기할 수 있어요.</p>';
+    if (win) {
+      win.innerHTML = '<div class="chat-empty">💌 아직 1:1 방이 없어요.<br />나 ↔ 비서, 또는 비서 ↔ 비서로 방을 만들 수 있어요.</div>';
+      dmLastCount = 0;
+    }
+    return;
+  }
+
+  if (head) {
+    const members = room.members
+      .map((m) => {
+        const av = avatarOf(m);
+        return '<span class="dm-member"><span class="dm-member-emoji" style="background:' + esc(av.color) + '">' + esc(av.emoji) + "</span>" + esc(m) + "</span>";
+      })
+      .join('<span class="dm-vs" aria-hidden="true">↔</span>');
+    head.innerHTML =
+      '<div class="dm-head-main">' + members + "</div>" +
+      '<div class="dm-head-tools">' +
+      '<button class="btn ghost tiny" type="button" data-dm-clear="' + esc(room.id) + '">🧹 대화 비우기</button>' +
+      (room.auto ? "" : '<button class="btn ghost tiny danger" type="button" data-dm-room-del="' + esc(room.id) + '">🗑 방 삭제</button>') +
+      "</div>";
+  }
+
+  if (win) {
+    const list = dmMessages(room.id);
+    if (!list.length) {
+      win.innerHTML =
+        '<div class="chat-empty">💌 ' + esc(dmRoomTitle(room)) + josa(dmRoomTitle(room), "은", "는") + " 아직 조용해요.<br />먼저 말을 걸어 볼까요?" + "</div>";
+      dmLastCount = 0;
+    } else {
+      const nearBottom = win.scrollHeight - win.scrollTop - win.clientHeight < 90;
+      let html = "";
+      let lastDay = "";
+      list.forEach((m) => {
+        const k = dayKey(m.ts || Date.now());
+        if (k !== lastDay) {
+          html += '<div class="date-chip">' + esc(fmtDayChip(m.ts)) + "</div>";
+          lastDay = k;
+        }
+        // 방에 현재 프로필이 있으면 내 쪽이 오른쪽, 비서끼리 방은 두 번째 사람이 오른쪽이에요.
+        const rightSide = room.members.includes(activeProfile) ? m.from === activeProfile : m.from === room.members[1];
+        const mine = rightSide && m.from === activeProfile;
+        const av = avatarOf(m.from);
+        const role = roleOf(m.from);
+        html +=
+          '<div class="msg dm-msg' + (rightSide ? " dm-right" : "") + (mine ? " mine" : "") + '">' +
+          '<span class="avatar" style="background:' + esc(av.color) + '">' + esc(av.emoji) + "</span>" +
+          '<div class="msg-body">' +
+          '<div class="msg-meta"><span class="msg-name">' + esc(m.from || "?") + "</span>" +
+          (role ? '<span class="msg-role">' + esc(role) + "</span>" : "") +
+          '<span class="msg-time">' + esc(fmtTime(m.ts || Date.now())) + "</span>" +
+          '<button class="dm-del" type="button" data-dm-del="' + esc(m.key) + '" aria-label="메시지 삭제" title="메시지 삭제">🗑</button>' +
+          "</div>" +
+          '<div class="msg-text">' + esc(m.text) + "</div>" +
+          "</div></div>";
+        });
+      win.innerHTML = html;
+      if (nearBottom || dmLastCount === null || list.length !== dmLastCount) scrollDmToBottom(false);
+      dmLastCount = list.length;
+    }
+  }
+
+  const names = ["혜민 님", "준형 님"].concat(room.members).filter((n, i, arr) => n && arr.indexOf(n) === i);
+  if (!names.includes(chatFromValue)) chatFromValue = activeProfile && names.includes(activeProfile) ? activeProfile : names[0];
+  const chips = $("#dmSenderChips");
+  if (chips) {
+    chips.innerHTML = names
+      .map((n) => {
+        const av = avatarOf(n);
+        const on = n === chatFromValue;
+        return (
+          '<button type="button" class="sender-chip' + (on ? " active" : "") + '" data-dm-sender="' + esc(n) + '" aria-pressed="' + (on ? "true" : "false") + '">' +
+          '<span class="sc-emoji">' + esc(av.emoji) + "</span>" + esc(n) + "</button>"
+        );
+      })
+      .join("");
+  }
+}
+
+function scrollDmToBottom(instant) {
+  const win = $("#dmWindow");
+  if (!win) return;
+  win.scrollTo({ top: win.scrollHeight, behavior: instant ? "auto" : "smooth" });
+}
+
+function openDmRoom(id) {
+  activeDmRoomId = id || "";
+  rememberDmRoom(activeDmRoomId);
+  dmLastCount = null;
+  renderDm();
+  scrollDmToBottom(true);
+}
+
+async function sendDm(text) {
+  const room = currentDmRoom();
+  const value = String(text || "").trim();
+  if (!room) {
+    toast("먼저 1:1 방을 골라 주세요");
+    return;
+  }
+  if (!value) return;
+  const allowed = ["혜민 님", "준형 님"].concat(room.members);
+  const from = allowed.includes(chatFromValue) ? chatFromValue : activeProfile || "혜민 님";
+  await dbPushAt("dm/" + room.id, { from, text: value, ts: Date.now() });
+  scrollDmToBottom(false);
+}
+
+async function clearDmRoom(roomId) {
+  const room = dmRoomsAll().find((r) => r.id === roomId);
+  if (!room) return;
+  if (!confirm("‘" + dmRoomTitle(room) + "’ 대화를 모두 지울까요?")) return;
+  await dbRemoveAt("dm/" + room.id);
+  toast("대화를 비웠어요");
+}
+
+async function deleteDmRoom(roomId) {
+  const room = dmRoomsAll().find((r) => r.id === roomId);
+  if (!room) return;
+  if (room.auto) {
+    toast("기본으로 만든 방이에요. 대화 비우기로 내용만 지울 수 있어요");
+    return;
+  }
+  if (!confirm("‘" + dmRoomTitle(room) + "’ 방을 지울까요? 대화 기록도 함께 사라져요.")) return;
+  await dbRemove("dmRooms", room.id);
+  await dbRemoveAt("dm/" + room.id);
+  if (activeDmRoomId === room.id) {
+    activeDmRoomId = "";
+    rememberDmRoom("");
+  }
+  toast("1:1 방을 지웠어요");
+}
+
+function openDmRoomForm() {
+  const mine = activeProfile || "혜민 님";
+  const people = ["혜민 님", "준형 님"]
+    .concat(assistantList().map((a) => a.name))
+    .filter((n, i, arr) => n && arr.indexOf(n) === i);
+  if (people.length < 2) {
+    toast("대화 상대를 고르려면 등록된 비서가 필요해요");
+    return;
+  }
+  const other = people.find((n) => n !== mine) || people[0];
+  openForm({
+    title: "💌 새 1:1 방",
+    fields: [
+      { name: "a", label: "대화 상대 A", type: "select", options: people, value: mine },
+      { name: "b", label: "대화 상대 B", type: "select", options: people, value: other },
+    ],
+    onSubmit: async (values) => {
+      const a = values.a;
+      const b = values.b;
+      if (!a || !b || a === b) {
+        toast("서로 다른 두 사람을 골라 주세요");
+        return;
+      }
+      const found = dmRoomsAll().find((r) => r.members.length === 2 && r.members.includes(a) && r.members.includes(b));
+      closeForm();
+      if (found) {
+        openDmRoom(found.id);
+        setChannel(DM_VIEW, true);
+        toast("이미 있는 ‘" + dmRoomTitle(found) + "’ 방으로 들어왔어요");
+        return;
+      }
+      const id = uid("dmr");
+      await dbSet("dmRooms", id, {
+        id,
+        title: a + " ↔ " + b,
+        members: [a, b],
+        createdBy: activeProfile || "혜민 님",
+        ts: Date.now(),
+      });
+      openDmRoom(id);
+      setChannel(DM_VIEW, true);
+      toast("‘" + a + " ↔ " + b + "’ 1:1 방을 열었어요 💌");
+    },
+  });
+}
+
 /* ---------- 12. 렌더: 작업실 ---------- */
 function renderProjectFilters() {
   const wrap = $("#projectFilters");
@@ -1810,6 +2211,62 @@ function bindEvents() {
     });
   }
 
+  // 💌 1:1 대화
+  const dmForm = $("#dmForm");
+  if (dmForm) {
+    dmForm.addEventListener("submit", async (event) => {
+      event.preventDefault();
+      const input = $("#dmInput");
+      const text = (input.value || "").trim();
+      if (!text) return;
+      input.value = "";
+      await sendDm(text);
+    });
+  }
+
+  const dmRoomsBar = $("#dmRoomsBar");
+  if (dmRoomsBar) {
+    dmRoomsBar.addEventListener("click", (event) => {
+      const btn = event.target.closest("[data-dm-room]");
+      if (!btn) return;
+      openDmRoom(btn.dataset.dmRoom);
+    });
+  }
+
+  const dmNewRoom = $("#dmNewRoom");
+  if (dmNewRoom) dmNewRoom.addEventListener("click", openDmRoomForm);
+
+  const dmSenderChips = $("#dmSenderChips");
+  if (dmSenderChips) {
+    dmSenderChips.addEventListener("click", (event) => {
+      const btn = event.target.closest("[data-dm-sender]");
+      if (!btn) return;
+      chatFromValue = btn.dataset.dmSender;
+      renderChatFrom();
+      renderDm();
+    });
+  }
+
+  const dmView = $("#dmView");
+  if (dmView) {
+    dmView.addEventListener("click", async (event) => {
+      const del = event.target.closest("[data-dm-del]");
+      if (del) {
+        const room = currentDmRoom();
+        if (!room) return;
+        if (confirm("이 메시지를 지울까요?")) await dbRemoveAt("dm/" + room.id + "/" + del.dataset.dmDel);
+        return;
+      }
+      const clear = event.target.closest("[data-dm-clear]");
+      if (clear) {
+        await clearDmRoom(clear.dataset.dmClear);
+        return;
+      }
+      const remove = event.target.closest("[data-dm-room-del]");
+      if (remove) await deleteDmRoom(remove.dataset.dmRoomDel);
+    });
+  }
+
   const mentionChips = $("#mentionChips");
   if (mentionChips) {
     mentionChips.addEventListener("click", (event) => {
@@ -2140,6 +2597,7 @@ function setActiveProfile(name, { save = true } = {}) {
     el.classList.toggle("active", el.dataset.pickProfile === valid);
   });
   renderChatFrom();
+  renderDm();
 }
 
 function openProfileModal() {
@@ -2229,6 +2687,7 @@ function registerRenderers() {
     renderTasks();
     renderJournals();
     renderDebate();
+    renderDm();
   };
   COLLECTIONS.forEach((col) => renderSubs[col].push(all));
 }

@@ -1179,6 +1179,106 @@ select.status-pill::before { content: none; }
 }
 .toast.show { opacity: 1; transform: translateX(-50%) translateY(0); }
 
+/* ---------------- 💌 1:1 대화 ---------------- */
+#chatView[hidden], .debate-view[hidden], #debateDetail[hidden], #debateList[hidden], #dmView[hidden], #dmComposer[hidden] { display: none; }
+
+.channel-pill.dm-pill { border-style: dashed; border-color: #f6d5e0; color: #b06f86; }
+.channel-pill.dm-pill:hover { background: #fff5f8; }
+.channel-pill.dm-pill.active {
+  background: linear-gradient(135deg, #f3aab0, #d97f95);
+  border-style: solid;
+  border-color: transparent;
+  color: #fff;
+  font-weight: 700;
+  box-shadow: 0 8px 18px rgba(214, 128, 150, 0.3);
+}
+
+.dm-view { display: flex; flex-direction: column; gap: 10px; }
+.dm-toolbar { display: flex; align-items: center; gap: 8px; min-width: 0; }
+.dm-rooms-bar {
+  display: flex;
+  gap: 7px;
+  flex: 1 1 auto;
+  min-width: 0;
+  overflow-x: auto;
+  padding: 2px 1px 6px;
+  scrollbar-width: none;
+}
+.dm-rooms-bar::-webkit-scrollbar { display: none; }
+.dm-new-btn { flex: none; }
+.dm-room-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-family: inherit;
+  font-size: 12.5px;
+  white-space: nowrap;
+  border-radius: 999px;
+  border: 1px solid #f2e4d6;
+  background: #fffaf5;
+  color: #8b7264;
+  padding: 8px 14px;
+  cursor: pointer;
+  transition: all 0.18s ease;
+}
+.dm-room-chip:hover { background: #fff; }
+.dm-room-chip.active {
+  background: linear-gradient(135deg, #f4b7c9, #dd93ad);
+  border-color: transparent;
+  color: #fff;
+  font-weight: 700;
+  box-shadow: 0 8px 18px rgba(214, 140, 165, 0.3);
+}
+.dm-room-chip .drc-time { font-size: 10px; opacity: 0.78; }
+
+.dm-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  flex-wrap: wrap;
+  padding: 8px 11px;
+  border-radius: 14px;
+  background: #fff6f8;
+  border: 1px solid #f7dfe7;
+}
+.dm-head-main { display: flex; align-items: center; gap: 6px; flex-wrap: wrap; }
+.dm-member { display: inline-flex; align-items: center; gap: 5px; font-size: 12.5px; font-weight: 700; color: #7a5a62; }
+.dm-member-emoji { width: 22px; height: 22px; border-radius: 50%; display: grid; place-items: center; font-size: 12px; }
+.dm-vs { font-size: 12px; color: #c79aa8; }
+.dm-head-tools { display: flex; gap: 6px; flex-wrap: wrap; }
+.dm-hint { margin: 0; font-size: 12.5px; color: var(--muted); line-height: 1.5; }
+.dm-window { height: min(50vh, 440px); }
+
+.dm-del {
+  border: none;
+  background: none;
+  color: #cbb3bd;
+  font-size: 10px;
+  padding: 0 2px;
+  line-height: 1;
+  cursor: pointer;
+  opacity: 0;
+  transition: opacity 0.15s ease;
+}
+.dm-msg:hover .dm-del,
+.dm-del:focus-visible { opacity: 1; }
+@media (hover: none) { .dm-del { opacity: 0.6; } }
+.dm-del:hover { color: var(--coral-deep); }
+
+.dm-msg.dm-right { margin-left: auto; flex-direction: row-reverse; }
+.dm-msg.dm-right .msg-meta { justify-content: flex-end; }
+.dm-msg.dm-right .msg-text {
+  background: #fff7fb;
+  border-color: #f3dcea;
+  border-radius: 16px 4px 16px 16px;
+}
+.dm-msg.mine .msg-text {
+  background: linear-gradient(135deg, #fde6e6, #fbdcdd);
+  border-color: #f7cdd2;
+  border-radius: 16px 4px 16px 16px;
+}
+
 /* ---------------- 🗣️ 토론 모드 ---------------- */
 #chatView[hidden], .debate-view[hidden], #debateDetail[hidden], #debateList[hidden] { display: none; }
 
@@ -1526,6 +1626,11 @@ select.status-pill::before { content: none; }
   .agenda-bar { padding: 9px 10px; }
   .agenda-label { font-size: 11px; }
   .channel-pill { font-size: 12px; padding: 7px 13px; }
+  .dm-room-chip { font-size: 12px; padding: 7px 12px; }
+  .dm-window { height: 40vh; }
+  .dm-head { padding: 7px 9px; }
+  .dm-head-tools .btn { font-size: 10.5px; padding: 4px 7px; }
+  .dm-member { font-size: 12px; }
   .composer { padding: 10px; border-radius: 16px; }
   .sender-chip { font-size: 11.5px; padding: 5px 10px 5px 7px; }
   .mention-chip { font-size: 11px; padding: 4px 9px; }
