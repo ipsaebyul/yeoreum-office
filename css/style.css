@@ -1628,7 +1628,7 @@ select.status-pill::before { content: none; }
   .channel-pill { font-size: 12px; padding: 7px 13px; }
   .channel-bar { flex-wrap: wrap; overflow-x: visible; row-gap: 6px; }
   .dm-room-chip { font-size: 12px; padding: 7px 12px; }
-  .chat-window.dm-window { height: 34vh; min-height: 210px; }
+  .chat-window.dm-window { height: 30vh; min-height: 200px; }
   .dm-head { padding: 7px 9px; }
   .dm-head-tools .btn { font-size: 10.5px; padding: 4px 7px; }
   .dm-member { font-size: 12px; }
