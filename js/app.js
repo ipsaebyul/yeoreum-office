@@ -1546,8 +1546,12 @@ function renderDm() {
           html += '<div class="date-chip">' + esc(fmtDayChip(m.ts)) + "</div>";
           lastDay = k;
         }
-        // 방에 현재 프로필이 있으면 내 쪽이 오른쪽, 비서끼리 방은 두 번째 사람이 오른쪽이에요.
-        const rightSide = room.members.includes(activeProfile) ? m.from === activeProfile : m.from === room.members[1];
+        // 내가 쓴 말은 항상 내 쪽(오른쪽), 내가 없는 비서끼리 방은 두 번째 사람이 오른쪽이에요.
+        const rightSide = m.from === activeProfile
+          ? true
+          : room.members.includes(activeProfile)
+            ? false
+            : m.from === room.members[1];
         const mine = rightSide && m.from === activeProfile;
         const av = avatarOf(m.from);
         const role = roleOf(m.from);
