@@ -1407,6 +1407,7 @@ select.status-pill::before { content: none; }
   display: flex;
   flex-direction: column;
   gap: 6px;
+  box-shadow: inset 6px 0 0 rgba(160, 120, 95, 0.07);
 }
 .p2-head { display: flex; align-items: center; gap: 6px; flex-wrap: wrap; }
 .p2-route { display: inline-flex; align-items: center; gap: 5px; font-size: 12px; color: #7d6558; }
@@ -1443,9 +1444,14 @@ select.status-pill::before { content: none; }
 @media (max-width: 759px) {
   .debate-detail { padding: 12px; }
   .debate-title { font-size: 17px; }
-  .debate-step { flex: 1 1 96px; font-size: 10.5px; padding: 6px 5px; }
+  .debate-step { flex: 1 1 0; min-width: 0; font-size: 10px; padding: 6px 4px; }
   .phase-note { display: none; }
   .debate-hint { font-size: 11.5px; }
+  .p2-target-row { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; align-items: end; }
+  .p2-arrow-big { display: none; }
+  .debate-form-send { flex-wrap: nowrap; }
+  .debate-form-send input { flex: 1 1 auto; min-width: 0; }
+  .p2-card { padding: 9px 10px; }
 }
 
 .only-mobile { display: none; }
