@@ -10,6 +10,8 @@ const LS_KEY = "yeoreum-office-v1";        // 로컬 데이터 키
 const LS_CFG = "yeoreum-office-firebase-config";
 const LS_MOTION = "yeoreum-office-motion";
 const LS_PROFILE = "yeoreum-office-profile";
+const LS_VIEW = "yeoreum-office-meeting-view";
+const LS_DEBATE = "yeoreum-office-debate-open";
 
 function resolveInitialProfile() {
   try {
@@ -63,9 +65,16 @@ const CHANNELS = [
   { key: "director", name: "지휘실", emoji: "🎯" },
   { key: "lounge", name: "라운지", emoji: "☕" },
 ];
+const DEBATE_KEY = "debate";
+const DEBATE_STEPS = [
+  { key: 1, label: "1단 · 각자 따로" },
+  { key: 2, label: "2단 · 서로 질문과 반론" },
+  { key: 3, label: "3단 · 결과" },
+];
+const DEBATE_ALL = "@모두";
 
 /* ---------- 1. 상태 ---------- */
-const COLLECTIONS = ["meta", "assistants", "messages", "agenda", "projects", "memos", "tasks", "journals"];
+const COLLECTIONS = ["meta", "assistants", "messages", "agenda", "projects", "memos", "tasks", "journals", "debates"];
 let mode = "local";
 const PROFILE_EMAILS = {
   "혜민 님": "hyemin@yeoreum.local",
@@ -82,6 +91,9 @@ let activeProfile = resolveInitialProfile();
 let authWhoValue = activeProfile || "혜민 님";
 let chatFromValue = activeProfile || "혜민 님";
 let activeChannel = localStorage.getItem("yeoreum-office-channel") || "meeting";
+let debateMode = localStorage.getItem(LS_VIEW) === DEBATE_KEY;
+let activeDebateId = localStorage.getItem(LS_DEBATE) || "";
+const autoRevealTried = new Set();
 let projectFilter = "전체";
 let motionOn = localStorage.getItem(LS_MOTION) !== "off";
 let lastMessageCount = null;
@@ -235,6 +247,40 @@ async function dbPush(col, payload) {
   const id = uid("m");
   await dbSet(col, id, Object.assign({}, payload, { id }));
   return id;
+}
+
+// 문서 안의 하위 경로(예: debates/{id}/phase1/{key})에 값 하나를 써 넣어요.
+async function dbSetChild(col, id, childPath, value) {
+  if (mode === "firebase" && fb.mod) {
+    await fb.mod.set(fb.mod.ref(fb.db, NS + "/" + col + "/" + id + "/" + childPath), value);
+    return;
+  }
+  const data = readLocalAll();
+  const cur = (data[col] && data[col][id]) || {};
+  const parts = String(childPath).split("/");
+  let node = cur;
+  parts.slice(0, -1).forEach((p) => {
+    if (!node[p] || typeof node[p] !== "object") node[p] = {};
+    node = node[p];
+  });
+  node[parts[parts.length - 1]] = value;
+  if (!data[col]) data[col] = {};
+  data[col][id] = cur;
+  writeLocalAll(data);
+  cache[col] = Object.assign({}, cache[col], { [id]: cur });
+  emit(col);
+}
+
+// 문서 안의 하위 경로에 push ID로 한 줄을 덧붙여요.
+async function dbPushChild(col, id, childPath, payload) {
+  if (mode === "firebase" && fb.mod) {
+    const ref = fb.mod.push(fb.mod.ref(fb.db, NS + "/" + col + "/" + id + "/" + childPath));
+    await fb.mod.set(ref, Object.assign({}, payload, { id: ref.key }));
+    return ref.key;
+  }
+  const key = uid("p");
+  await dbSetChild(col, id, childPath + "/" + key, Object.assign({}, payload, { id: key }));
+  return key;
 }
 
 /* ---------- 4. 기본 데이터 ---------- */
@@ -511,13 +557,26 @@ function channelOf(key) {
   return CHANNELS.find((c) => c.key === key) || CHANNELS[0];
 }
 function setChannel(key, render) {
-  if (!CHANNELS.some((c) => c.key === key)) return;
-  activeChannel = key;
-  try { localStorage.setItem("yeoreum-office-channel", key); } catch (err) { /* noop */ }
-  lastMessageCount = null;
+  if (key === DEBATE_KEY) {
+    debateMode = true;
+  } else {
+    if (!CHANNELS.some((c) => c.key === key)) return;
+    activeChannel = key;
+    debateMode = false;
+    lastMessageCount = null;
+  }
+  if (debateMode) {
+    try { localStorage.setItem(LS_VIEW, DEBATE_KEY); } catch (err) { /* noop */ }
+  } else {
+    try {
+      localStorage.setItem("yeoreum-office-channel", activeChannel);
+      localStorage.setItem(LS_VIEW, "chat");
+    } catch (err) { /* noop */ }
+  }
   if (render) {
     renderChatFrom();
     renderChat();
+    renderDebate(true);
   }
 }
 function activeCount() {
@@ -643,15 +702,24 @@ function renderChatFrom() {
   if (bar) {
     bar.innerHTML = CHANNELS.map(
       (c) =>
-        '<button type="button" class="channel-pill' + (c.key === activeChannel ? " active" : "") + '" data-channel-key="' + c.key + '" aria-pressed="' + (c.key === activeChannel ? "true" : "false") + '">' +
+        '<button type="button" class="channel-pill' + (!debateMode && c.key === activeChannel ? " active" : "") + '" data-channel-key="' + c.key + '" aria-pressed="' + (!debateMode && c.key === activeChannel ? "true" : "false") + '">' +
         c.emoji + " " + c.name + "</button>"
-    ).join("");
+    ).join("") +
+      '<button type="button" class="channel-pill debate-pill' + (debateMode ? " active" : "") + '" data-channel-key="' + DEBATE_KEY + '" aria-pressed="' + (debateMode ? "true" : "false") + '">🗣️ 토론</button>';
   }
   const line = $("#channelLine");
   if (line) {
-    const ch = channelOf(activeChannel);
-    line.textContent = ch.emoji + " " + ch.name + " · ON " + activeCount() + "명";
+    if (debateMode) {
+      line.textContent = "🗣️ 토론 · 비서 " + debateParticipants().length + "명 · 1단 → 2단 → 3단";
+    } else {
+      const ch = channelOf(activeChannel);
+      line.textContent = ch.emoji + " " + ch.name + " · ON " + activeCount() + "명";
+    }
   }
+  const chatView = $("#chatView");
+  const debateView = $("#debateView");
+  if (chatView) chatView.hidden = debateMode;
+  if (debateView) debateView.hidden = !debateMode;
 
   const names = peopleNames();
   if (!names.includes(chatFromValue)) chatFromValue = names[0] || "혜민 님";
@@ -756,6 +824,435 @@ function scrollChatToBottom(instant) {
   const win = $("#chatWindow");
   if (!win) return;
   win.scrollTo({ top: win.scrollHeight, behavior: instant ? "auto" : "smooth" });
+}
+
+/* ---------- 11-2. 렌더: 🗣️ 토론 ---------- */
+function debateList() {
+  return Object.values(cache.debates || {}).sort((a, b) => (b.ts || 0) - (a.ts || 0));
+}
+
+// 활성 비서(휴식중이 아닌 비서) — 1단 제출 대상이에요.
+function debateParticipants() {
+  const all = assistantList();
+  const active = all.filter((a) => a.status !== "휴식중");
+  return (active.length ? active : all).map((a) => a.name);
+}
+
+function phase1KeyFor(name) {
+  const found = assistantByName(name);
+  return found ? found.id : String(name);
+}
+
+function phase1Entries(debate) {
+  return Object.entries((debate && debate.phase1) || {})
+    .filter(([, v]) => v && String(v.text || "").trim())
+    .map(([key, v]) => ({ key, from: v.from || key, text: String(v.text || ""), ts: v.ts || 0 }))
+    .sort((a, b) => a.ts - b.ts);
+}
+
+function phase2Entries(debate) {
+  return Object.entries((debate && debate.phase2) || {})
+    .filter(([, v]) => v && String(v.text || "").trim())
+    .map(([key, v]) => ({ key, from: v.from || "?", to: v.to || DEBATE_ALL, text: String(v.text || ""), ts: v.ts || 0 }))
+    .sort((a, b) => a.ts - b.ts);
+}
+
+function debatePhaseNum(debate) {
+  if (!debate) return 1;
+  if (debate.result && String(debate.result.text || "").trim()) return 3;
+  const n = Number(debate.phase);
+  if (n === 3) return 3;
+  if (n === 2 || debate.revealed) return 2;
+  return 1;
+}
+
+function debateSubmittedNames(debate) {
+  return new Set(phase1Entries(debate).map((e) => e.from));
+}
+
+function debateCardHtml(d) {
+  const p = debatePhaseNum(d);
+  const entries = phase1Entries(d);
+  const total = Math.max(debateParticipants().length, entries.length);
+  const chipLabel = p === 3 ? "3단 · 결과" : p === 2 ? "2단 · 질문·반론" : "1단 · 각자 따로";
+  const chipCls = p === 3 ? "p3" : p === 2 ? "p2" : "p1";
+  const av = avatarOf(d.createdBy || "혜민 님");
+  return (
+    '<article class="debate-card" data-debate-open="' + esc(d.id) + '" role="button" tabindex="0">' +
+    '<div class="debate-card-top">' +
+    '<h3 class="debate-card-title">' + esc(d.title || "제목 없는 토론") + "</h3>" +
+    '<span class="phase-chip ' + chipCls + '">' + chipLabel + "</span>" +
+    "</div>" +
+    (d.topic ? '<p class="debate-card-topic">' + esc(d.topic) + "</p>" : "") +
+    '<div class="debate-card-meta">' +
+    '<span class="owner-chip">' + esc(av.emoji) + " " + esc(d.createdBy || "혜민 님") + "</span>" +
+    '<span>👥 ' + entries.length + "/" + total + "명 1단 제출</span>" +
+    '<span>🕒 ' + esc(fmtRel(d.ts)) + "</span>" +
+    '<button type="button" class="debate-del" data-debate-del="' + esc(d.id) + '" aria-label="토론 삭제" title="토론 삭제">🗑</button>' +
+    "</div></article>"
+  );
+}
+
+function renderDebateList() {
+  const wrap = $("#debateList");
+  if (!wrap) return;
+  const list = debateList();
+  if (!list.length) {
+    wrap.innerHTML =
+      '<div class="debate-empty">🗣️ 아직 열린 토론이 없어요.<br />+ 새 토론 열기로 주제를 던지면 비서들이 <b>1단 각자 따로</b>부터 차근차근 의견을 모아요.</div>';
+    return;
+  }
+  wrap.innerHTML = list.map(debateCardHtml).join("");
+}
+
+function debateStepsHtml(d) {
+  const p = debatePhaseNum(d);
+  return (
+    '<div class="debate-steps">' +
+    DEBATE_STEPS.map((s) => {
+      const cls = p === s.key ? " active" : p > s.key ? " done" : "";
+      return '<span class="debate-step' + cls + '">' + (p > s.key ? "✓ " : "") + s.label + "</span>";
+    }).join("") +
+    "</div>"
+  );
+}
+
+function phase1CardsHtml(d) {
+  const entries = phase1Entries(d);
+  const parts = debateParticipants();
+  const done = debateSubmittedNames(d);
+  const pending = parts.filter((n) => !done.has(n));
+
+  if (!entries.length && !pending.length) {
+    return '<p class="phase-empty">아직 비서 명단이 비어 있어요.</p>';
+  }
+
+  const blind = entries
+    .map((e) => {
+      const av = avatarOf(e.from);
+      return (
+        '<div class="p1-card blind">' +
+        '<div class="p1-head"><span class="avatar" style="background:' + esc(av.color) + '">' + esc(av.emoji) + "</span>" +
+        '<b class="p1-name">' + esc(e.from) + '</b><span class="p1-state">제출 완료</span></div>' +
+        '<div class="p1-blind-lines" aria-hidden="true"><span></span><span></span><span class="short"></span></div>' +
+        '<p class="p1-blind-note">🔒 1단 공개 전까지 내용은 가려져 있어요</p>' +
+        "</div>"
+      );
+    })
+    .join("");
+
+  const waiting = pending
+    .map((n) => {
+      const av = avatarOf(n);
+      return (
+        '<div class="p1-card waiting">' +
+        '<div class="p1-head"><span class="avatar" style="background:' + esc(av.color) + '">' + esc(av.emoji) + "</span>" +
+        '<b class="p1-name">' + esc(n) + '</b><span class="p1-state">작성 중…</span></div>' +
+        '<p class="p1-wait">아직 의견을 남기지 않았어요</p>' +
+        "</div>"
+      );
+    })
+    .join("");
+
+  return '<div class="p1-grid">' + blind + waiting + "</div>";
+}
+
+function phase1RevealedHtml(d) {
+  const entries = phase1Entries(d);
+  if (!entries.length) return '<p class="phase-empty">아직 남겨진 1단 의견이 없어요.</p>';
+  return (
+    '<div class="p1-grid">' +
+    entries
+      .map((e) => {
+        const av = avatarOf(e.from);
+        return (
+          '<article class="p1-card shown">' +
+          '<div class="p1-head"><span class="avatar" style="background:' + esc(av.color) + '">' + esc(av.emoji) + "</span>" +
+          '<b class="p1-name">' + esc(e.from) + "</b>" +
+          '<span class="p1-role">' + esc(roleOf(e.from)) + "</span>" +
+          '<time class="p1-time">' + esc(fmtTime(e.ts)) + "</time></div>" +
+          '<p class="p1-text">' + esc(e.text) + "</p></article>"
+        );
+      })
+      .join("") +
+    "</div>"
+  );
+}
+
+function peopleOptionsHtml(names, selected) {
+  return names
+    .map((n) => '<option value="' + esc(n) + '"' + (n === selected ? " selected" : "") + ">" + esc(n === DEBATE_ALL ? "모두에게" : n) + "</option>")
+    .join("");
+}
+
+function phase1FormHtml(d) {
+  const parts = debateParticipants();
+  if (!parts.length) return "";
+  const mine = parts.includes(chatFromValue) ? chatFromValue : parts[0];
+  return (
+    '<form class="debate-form p1-form" data-debate-p1-form="' + esc(d.id) + '">' +
+    '<div class="debate-form-head"><b>✍️ 1단 의견 쓰기</b><span>공개 전에는 다른 비서의 의견이 보이지 않아요.</span></div>' +
+    '<textarea name="text" rows="3" maxlength="2000" placeholder="이 주제에 대한 내 생각을 독립적으로 적어 주세요"></textarea>' +
+    '<div class="debate-form-row">' +
+    '<label class="mini-field"><span>발신</span><select name="from">' + peopleOptionsHtml(parts, mine) + "</select></label>" +
+    '<button class="btn primary small" type="submit">1단 제출</button>' +
+    "</div></form>"
+  );
+}
+
+function phase2CardsHtml(d) {
+  const entries = phase2Entries(d);
+  if (!entries.length) return '<p class="phase-empty">아직 질문이나 반론이 없어요. 아래에서 누구에게 물어볼지 골라 보세요.</p>';
+  return (
+    '<div class="p2-list">' +
+    entries
+      .map((e) => {
+        const av = avatarOf(e.from);
+        const toName = e.to === DEBATE_ALL ? "모두" : e.to;
+        return (
+          '<article class="p2-card" style="--p2-color:' + esc(av.color) + '">' +
+          '<div class="p2-head">' +
+          '<span class="avatar" style="background:' + esc(av.color) + '">' + esc(av.emoji) + "</span>" +
+          '<span class="p2-route"><b>' + esc(e.from) + '</b><span class="p2-arrow">→</span><b>' + esc(toName) + "</b></span>" +
+          '<time class="p2-time">' + esc(fmtTime(e.ts)) + "</time></div>" +
+          '<p class="p2-text">' + esc(e.text) + "</p></article>"
+        );
+      })
+      .join("") +
+    "</div>"
+  );
+}
+
+function phase2FormHtml(d) {
+  const names = peopleNames();
+  const fromName = names.includes(chatFromValue) ? chatFromValue : names[0] || "혜민 님";
+  const toName = names.find((n) => n !== fromName) || DEBATE_ALL;
+  return (
+    '<form class="debate-form p2-form" data-debate-p2-form="' + esc(d.id) + '">' +
+    '<div class="debate-form-row p2-target-row">' +
+    '<label class="mini-field"><span>발신</span><select name="from">' + peopleOptionsHtml(names, fromName) + "</select></label>" +
+    '<span class="p2-arrow-big" aria-hidden="true">→</span>' +
+    '<label class="mini-field"><span>대상</span><select name="to">' + peopleOptionsHtml(names.concat([DEBATE_ALL]), toName) + "</select></label>" +
+    "</div>" +
+    '<div class="debate-form-send">' +
+    '<input name="text" type="text" maxlength="500" autocomplete="off" placeholder="질문이나 반론을 적어 주세요 (예: 그 근거가 충분한가요?)" />' +
+    '<button class="btn primary small" type="submit">올리기</button>' +
+    "</div></form>"
+  );
+}
+
+function resultCardHtml(d) {
+  const r = d.result && String(d.result.text || "").trim() ? d.result : null;
+  if (!r) return '<p class="phase-empty">아직 정리된 결과가 없어요. 2단까지의 이야기를 한 장으로 모아 주세요.</p>';
+  const av = avatarOf(r.from || "혜민 님");
+  return (
+    '<article class="result-card">' +
+    '<div class="result-head"><span class="result-badge">🍯 최종 결과</span>' +
+    '<span class="result-from">' + esc(av.emoji) + " " + esc(r.from || "혜민 님") + " · " + esc(fmtTime(r.ts)) + "</span></div>" +
+    '<p class="result-text">' + esc(r.text) + "</p></article>"
+  );
+}
+
+function resultFormHtml(d) {
+  const names = peopleNames();
+  const fromName = names.includes(chatFromValue) ? chatFromValue : names[0] || "혜민 님";
+  const cur = d.result && d.result.text ? String(d.result.text) : "";
+  return (
+    '<form class="debate-form result-form" data-debate-result-form="' + esc(d.id) + '">' +
+    '<div class="debate-form-head"><b>🍯 결과 정리</b><span>1·2단에서 오간 의견을 반영해 한 장으로 정리해요.</span></div>' +
+    '<textarea name="text" rows="4" maxlength="3000" placeholder="결론 · 채택한 의견 · 남은 확인 사항을 적어 주세요">' + esc(cur) + "</textarea>" +
+    '<div class="debate-form-row">' +
+    '<label class="mini-field"><span>정리한 사람</span><select name="from">' + peopleOptionsHtml(names, fromName) + "</select></label>" +
+    '<button class="btn primary small" type="submit">결과 저장</button>' +
+    "</div></form>"
+  );
+}
+
+function debateDetailHtml(d) {
+  const p = debatePhaseNum(d);
+  const entries = phase1Entries(d);
+  const total = Math.max(debateParticipants().length, entries.length);
+  const av = avatarOf(d.createdBy || "혜민 님");
+  let html = "";
+
+  html +=
+    '<div class="debate-detail-head">' +
+    '<button class="btn ghost tiny" id="debateBackBtn" type="button">← 토론 목록</button>' +
+    '<span class="debate-detail-time">🕒 ' + esc(fmtDayChip(d.ts)) + " " + esc(fmtTime(d.ts)) + "</span>" +
+    "</div>";
+  html += '<h3 class="debate-title">' + esc(d.title || "제목 없는 토론") + "</h3>";
+  if (d.topic) html += '<p class="debate-topic">' + esc(d.topic) + "</p>";
+  html +=
+    '<div class="debate-meta">' +
+    '<span class="owner-chip">' + esc(av.emoji) + " " + esc(d.createdBy || "혜민 님") + "</span>" +
+    '<span>👥 참여 비서 ' + debateParticipants().length + "명</span>" +
+    '<span class="debate-state-chip' + (p > 1 ? " open" : "") + '">' + (p > 1 ? "🔓 1단 공개됨" : "🔒 1단 비공개") + "</span>" +
+    "</div>";
+  html += debateStepsHtml(d);
+
+  // ---- 1단 ----
+  html += '<section class="debate-phase p1-phase">';
+  html += '<div class="phase-head"><span class="phase-num">1단</span><h4>각자 따로</h4><span class="phase-note">서로의 의견을 보기 전에 독립적으로 적어요.</span></div>';
+  if (p === 1 && !d.revealed) {
+    html += '<div class="p1-summary"><b>' + entries.length + "/" + total + "명 제출 완료</b><span>" + (entries.length >= total && total > 0 ? "모두 제출했어요! 이제 공개할 수 있어요." : "모든 비서가 제출하면 자동으로 2단이 열려요.") + "</span></div>";
+    html += phase1CardsHtml(d);
+    html +=
+      '<div class="reveal-bar">' +
+      '<button class="btn primary small" type="button" data-debate-reveal="' + esc(d.id) + '">모두 제출 대기 중 · 지금 공개하고 2단으로</button>' +
+      '<span class="reveal-note">기다리지 않고 바로 공개해도 괜찮아요.</span>' +
+      "</div>";
+    html += phase1FormHtml(d);
+  } else {
+    html += phase1RevealedHtml(d);
+  }
+  html += "</section>";
+
+  // ---- 2단 ----
+  html += '<section class="debate-phase p2-phase">';
+  html += '<div class="phase-head"><span class="phase-num">2단</span><h4>서로 질문과 반론</h4><span class="phase-note">누구의 말이든 지목해서 묻고 반론해요.</span></div>';
+  if (p < 2) {
+    html += '<p class="phase-locked">🔒 1단을 공개하면 2단이 열려요.</p>';
+  } else {
+    html += phase2CardsHtml(d);
+    html += phase2FormHtml(d);
+  }
+  html += "</section>";
+
+  // ---- 3단 ----
+  html += '<section class="debate-phase result-phase">';
+  html += '<div class="phase-head"><span class="phase-num">3단</span><h4>결과</h4><span class="phase-note">오간 이야기를 한 장으로 모아요.</span></div>';
+  if (p < 2) {
+    html += '<p class="phase-locked">🔒 2단을 지나면 결과를 정리할 수 있어요.</p>';
+  } else if (p === 2) {
+    html += resultCardHtml(d);
+    html +=
+      '<div class="result-bar"><div class="result-bar-copy"><b>2단까지 마쳤나요?</b><span>결과 정리 단계로 넘기면 최종 요약을 한곳에 모아 볼 수 있어요.</span></div>' +
+      '<button class="btn primary small" type="button" data-debate-to-result="' + esc(d.id) + '">2단 마치고 결과 정리로</button></div>';
+    html += resultFormHtml(d);
+  } else {
+    html += resultCardHtml(d);
+    html += resultFormHtml(d);
+  }
+  html += "</section>";
+
+  return html;
+}
+
+function debateEditing() {
+  const detail = $("#debateDetail");
+  const el = document.activeElement;
+  if (!detail || !el || !detail.contains(el)) return false;
+  return /^(INPUT|TEXTAREA|SELECT)$/.test(el.tagName);
+}
+
+function renderDebateDetail() {
+  const wrap = $("#debateDetail");
+  const listWrap = $("#debateList");
+  if (!wrap) return;
+  const found = activeDebateId ? (cache.debates || {})[activeDebateId] : null;
+  if (!found) {
+    activeDebateId = "";
+    try { localStorage.removeItem(LS_DEBATE); } catch (err) { /* noop */ }
+    wrap.hidden = true;
+    wrap.innerHTML = "";
+    if (listWrap) listWrap.hidden = false;
+    return;
+  }
+  maybeAutoReveal(found);
+  wrap.hidden = false;
+  if (listWrap) listWrap.hidden = true;
+  wrap.innerHTML = debateDetailHtml(found);
+}
+
+function renderDebate(force) {
+  const view = $("#debateView");
+  if (!view) return;
+  if (!force && debateEditing()) return;
+  renderDebateDetail();
+  renderDebateList();
+  const listWrap = $("#debateList");
+  if (listWrap) listWrap.hidden = !!activeDebateId && !!((cache.debates || {})[activeDebateId]);
+}
+
+function maybeAutoReveal(d) {
+  if (!d || d.revealed || debatePhaseNum(d) > 1) return;
+  const parts = debateParticipants();
+  if (!parts.length) return;
+  const done = debateSubmittedNames(d);
+  if (!parts.every((n) => done.has(n))) return;
+  if (autoRevealTried.has(d.id)) return;
+  autoRevealTried.add(d.id);
+  dbUpdate("debates", d.id, { revealed: true, phase: 2 });
+  toast("모두 제출해서 1단을 공개하고 2단을 열었어요 🗣️");
+}
+
+function openDebate(id) {
+  activeDebateId = id || "";
+  try {
+    if (activeDebateId) localStorage.setItem(LS_DEBATE, activeDebateId);
+    else localStorage.removeItem(LS_DEBATE);
+  } catch (err) { /* noop */ }
+  renderDebate(true);
+}
+
+function openDebateForm() {
+  openForm({
+    title: "🗣️ 새 토론 열기",
+    fields: [
+      { name: "title", label: "토론 제목", value: "", placeholder: "예: 서준이 겨울 외투 예산과 브랜드", required: true, maxLength: 80 },
+      { name: "topic", label: "주제 · 질문 (맥락)", type: "textarea", value: "", placeholder: "비서들과 함께 생각하고 싶은 질문과 상황을 적어 주세요", rows: 4, maxLength: 1200 },
+      { name: "createdBy", label: "연 사람", type: "select", options: ["혜민 님", "준형 님"], value: activeProfile || "혜민 님" },
+    ],
+    onSubmit: async (values) => {
+      const id = uid("deb");
+      const payload = {
+        id,
+        title: values.title || "제목 없는 토론",
+        topic: values.topic || "",
+        createdBy: values.createdBy || activeProfile || "혜민 님",
+        ts: Date.now(),
+        phase: 1,
+        revealed: false,
+      };
+      await dbSet("debates", id, payload);
+      activeDebateId = id;
+      try { localStorage.setItem(LS_DEBATE, id); } catch (err) { /* noop */ }
+      closeForm();
+      renderDebate(true);
+      toast("토론을 열었어요 — 비서들의 1단 의견을 기다려요 🗣️");
+    },
+  });
+}
+
+async function revealDebate(id) {
+  await dbUpdate("debates", id, { revealed: true, phase: 2 });
+  toast("1단 의견을 공개하고 2단을 열었어요");
+}
+
+async function submitPhase1(debate, values) {
+  const text = String(values.text || "").trim();
+  if (!text) { toast("의견을 적어 주세요"); return; }
+  const from = values.from || debateParticipants()[0];
+  await dbSetChild("debates", debate.id, "phase1/" + phase1KeyFor(from), { from, text, ts: Date.now() });
+  toast("1단 의견을 남겼어요");
+}
+
+async function submitPhase2(debate, values) {
+  const text = String(values.text || "").trim();
+  if (!text) { toast("질문이나 반론을 적어 주세요"); return; }
+  const from = values.from || chatFromValue;
+  const to = values.to || DEBATE_ALL;
+  await dbPushChild("debates", debate.id, "phase2", { from, to, text, ts: Date.now() });
+  toast(from + " → " + (to === DEBATE_ALL ? "모두" : to) + " 에게 남겼어요");
+}
+
+async function submitResult(debate, values) {
+  const text = String(values.text || "").trim();
+  if (!text) { toast("결과 요약을 적어 주세요"); return; }
+  const from = values.from || chatFromValue;
+  await dbSetChild("debates", debate.id, "result", { from, text, ts: Date.now() });
+  if (debate.phase !== 3) await dbUpdate("debates", debate.id, { phase: 3 });
+  toast("결과를 정리했어요 🍯");
 }
 
 /* ---------- 12. 렌더: 작업실 ---------- */
@@ -1221,6 +1718,66 @@ function bindEvents() {
     });
   }
 
+  // 🗣️ 토론
+  const newDebateBtn = $("#newDebate");
+  if (newDebateBtn) newDebateBtn.addEventListener("click", openDebateForm);
+
+  const debateView = $("#debateView");
+  if (debateView) {
+    debateView.addEventListener("click", async (event) => {
+      const del = event.target.closest("[data-debate-del]");
+      if (del) {
+        event.stopPropagation();
+        const found = (cache.debates || {})[del.dataset.debateDel];
+        if (found && confirm("‘" + found.title + "’ 토론을 지울까요? 1·2단 기록도 함께 사라져요.")) {
+          if (activeDebateId === found.id) openDebate("");
+          await dbRemove("debates", found.id);
+          toast("토론을 지웠어요");
+        }
+        return;
+      }
+      const reveal = event.target.closest("[data-debate-reveal]");
+      if (reveal) {
+        await revealDebate(reveal.dataset.debateReveal);
+        return;
+      }
+      const toResult = event.target.closest("[data-debate-to-result]");
+      if (toResult) {
+        await dbUpdate("debates", toResult.dataset.debateToResult, { phase: 3 });
+        toast("결과 정리 단계로 넘겼어요");
+        return;
+      }
+      if (event.target.closest("#debateBackBtn")) {
+        openDebate("");
+        return;
+      }
+      const open = event.target.closest("[data-debate-open]");
+      if (open) openDebate(open.dataset.debateOpen);
+    });
+
+    debateView.addEventListener("keydown", (event) => {
+      if (event.key !== "Enter" && event.key !== " ") return;
+      const card = event.target.closest("[data-debate-open]");
+      if (!card || event.target.closest("button, input, select, textarea")) return;
+      event.preventDefault();
+      openDebate(card.dataset.debateOpen);
+    });
+
+    debateView.addEventListener("submit", async (event) => {
+      const form = event.target.closest("form");
+      if (!form) return;
+      const id = form.dataset.debateP1Form || form.dataset.debateP2Form || form.dataset.debateResultForm;
+      const debate = id ? (cache.debates || {})[id] : null;
+      if (!debate) return;
+      event.preventDefault();
+      const values = {};
+      new FormData(form).forEach((value, key) => { values[key] = String(value || "").trim(); });
+      if (form.dataset.debateP1Form) await submitPhase1(debate, values);
+      else if (form.dataset.debateP2Form) await submitPhase2(debate, values);
+      else await submitResult(debate, values);
+    });
+  }
+
   const senderChips = $("#senderChips");
   if (senderChips) {
     senderChips.addEventListener("click", (event) => {
@@ -1649,6 +2206,7 @@ function registerRenderers() {
     renderMemos();
     renderTasks();
     renderJournals();
+    renderDebate();
   };
   COLLECTIONS.forEach((col) => renderSubs[col].push(all));
 }

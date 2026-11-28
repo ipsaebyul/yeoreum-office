@@ -15,7 +15,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com" />
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
 <link href="https://fonts.googleapis.com/css2?family=Gowun+Dodum&family=Jua&display=swap" rel="stylesheet" />
-<link rel="stylesheet" href="css/style.css?v=20261128k" />
+<link rel="stylesheet" href="css/style.css?v=20261128l" />
 </head>
 <body>
 <div class="bg-deco" aria-hidden="true">
@@ -130,24 +130,39 @@
       <div class="channel-bar" id="channelBar"></div>
       <div class="channel-line" id="channelLine">🏛️ 대회의실 · ON 2명</div>
 
-      <div class="agenda-bar">
-        <span class="agenda-label">📌 안건</span>
-        <div class="agenda-list" id="agendaList"></div>
-        <button class="btn ghost tiny" id="addAgenda" type="button">+ 안건 추가</button>
+      <div id="chatView">
+        <div class="agenda-bar">
+          <span class="agenda-label">📌 안건</span>
+          <div class="agenda-list" id="agendaList"></div>
+          <button class="btn ghost tiny" id="addAgenda" type="button">+ 안건 추가</button>
+        </div>
+
+        <div class="chat-window" id="chatWindow" aria-live="polite"></div>
+
+        <div class="composer">
+          <div class="sender-row">
+            <span class="sender-label">발신</span>
+            <div class="sender-chips" id="senderChips"></div>
+          </div>
+          <div class="mention-row" id="mentionChips"></div>
+          <form class="chat-form" id="chatForm">
+            <input id="chatInput" class="chat-input" type="text" placeholder="메시지를 입력하고 Enter…  (@로 부르기)" autocomplete="off" maxlength="500" />
+            <button class="btn primary" type="submit">보내기</button>
+          </form>
+        </div>
       </div>
 
-      <div class="chat-window" id="chatWindow" aria-live="polite"></div>
-
-      <div class="composer">
-        <div class="sender-row">
-          <span class="sender-label">발신</span>
-          <div class="sender-chips" id="senderChips"></div>
+      <!-- ===== 🗣️ 토론 모드 ===== -->
+      <div class="debate-view" id="debateView" hidden>
+        <div class="debate-toolbar">
+          <div class="debate-intro">
+            <span class="debate-badge">🗣️ 토론</span>
+            <p class="debate-hint">1단 각자 따로 → 2단 서로 질문·반론 → 3단 결과 순서로, 비서들이 서로의 빈틈을 짚어 가며 함께 생각해요.</p>
+          </div>
+          <button class="btn primary small" id="newDebate" type="button">+ 새 토론 열기</button>
         </div>
-        <div class="mention-row" id="mentionChips"></div>
-        <form class="chat-form" id="chatForm">
-          <input id="chatInput" class="chat-input" type="text" placeholder="메시지를 입력하고 Enter…  (@로 부르기)" autocomplete="off" maxlength="500" />
-          <button class="btn primary" type="submit">보내기</button>
-        </form>
+        <div class="debate-list" id="debateList"></div>
+        <div class="debate-detail" id="debateDetail" hidden></div>
       </div>
     </div>
   </section>
@@ -360,6 +375,6 @@
 
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
 
-<script type="module" src="js/app.js?v=20261128j"></script>
+<script type="module" src="js/app.js?v=20261128l"></script>
 </body>
 </html>
