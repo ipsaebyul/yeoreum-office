@@ -1176,14 +1176,18 @@ function renderDebate(force) {
 
 function maybeAutoReveal(d) {
   if (!d || d.revealed || debatePhaseNum(d) > 1) return;
+  if (autoRevealTried.has(d.id)) return;
   const parts = debateParticipants();
   if (!parts.length) return;
   const done = debateSubmittedNames(d);
   if (!parts.every((n) => done.has(n))) return;
-  if (autoRevealTried.has(d.id)) return;
   autoRevealTried.add(d.id);
-  dbUpdate("debates", d.id, { revealed: true, phase: 2 });
-  toast("모두 제출해서 1단을 공개하고 2단을 열었어요 🗣️");
+  // 지금 그리는 화면이 끝난 뒤에 데이터를 바꿔요. 바로 바꾸면 렌더 중에 다시 그려진 결과를
+  // 바깥의 옛 데이터 렌더가 덮어써서 화면이 가려진 채로 남아요.
+  setTimeout(() => {
+    dbUpdate("debates", d.id, { revealed: true, phase: 2 });
+    toast("모두 제출해서 1단을 공개하고 2단을 열었어요 🗣️");
+  }, 0);
 }
 
 function openDebate(id) {
