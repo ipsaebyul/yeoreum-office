@@ -1,0 +1,205 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+<meta name="theme-color" content="#FFF8F2" />
+<title>여름이네 비서실 · 봇 전용 로그인</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ctext y='.9em' font-size='90'%3E%F0%9F%A4%96%3C/text%3E%3C/svg%3E" />
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Gowun+Dodum&family=Jua&display=swap" rel="stylesheet" />
+<style>
+  :root {
+    --bg: #fff8f2;
+    --card: #ffffff;
+    --ink: #3c2f2f;
+    --muted: #7d6d68;
+    --border: #f0dfd5;
+    --accent: #f28c8c;
+    --accent-dark: #df7272;
+    --soft: #fdf2ec;
+    --err: #c94a4a;
+    --ok: #2e7d5b;
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0;
+    min-height: 100vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 20px;
+    background: radial-gradient(circle at top left, #ffeef0, #fff8f2 55%, #eef7f3);
+    color: var(--ink);
+    font-family: "Gowun Dodum", -apple-system, BlinkMacSystemFont, sans-serif;
+  }
+  .card {
+    width: 100%;
+    max-width: 400px;
+    background: var(--card);
+    border: 1.5px solid var(--border);
+    border-radius: 24px;
+    padding: 28px 24px;
+    box-shadow: 0 14px 36px rgba(130, 90, 75, 0.08);
+  }
+  .badge {
+    display: inline-block;
+    padding: 5px 11px;
+    border-radius: 999px;
+    background: var(--soft);
+    color: var(--muted);
+    font-size: 12px;
+    margin-bottom: 10px;
+  }
+  h1 {
+    margin: 0 0 6px;
+    font-family: "Jua", sans-serif;
+    font-size: 24px;
+    font-weight: 400;
+  }
+  .sub {
+    margin: 0 0 22px;
+    color: var(--muted);
+    font-size: 14px;
+    line-height: 1.5;
+  }
+  label {
+    display: block;
+    font-size: 13px;
+    color: var(--muted);
+    margin: 0 0 6px;
+  }
+  input {
+    width: 100%;
+    padding: 12px 14px;
+    border: 1.5px solid var(--border);
+    border-radius: 14px;
+    font-size: 15px;
+    font-family: inherit;
+    color: var(--ink);
+    background: #fffdfb;
+    margin-bottom: 14px;
+    outline: none;
+  }
+  input:focus {
+    border-color: var(--accent);
+    background: #ffffff;
+  }
+  button {
+    width: 100%;
+    padding: 13px 16px;
+    border: 0;
+    border-radius: 14px;
+    background: var(--accent);
+    color: #ffffff;
+    font-family: "Jua", sans-serif;
+    font-size: 16px;
+    cursor: pointer;
+    margin-top: 4px;
+  }
+  button:hover { background: var(--accent-dark); }
+  button:disabled { opacity: 0.6; cursor: default; }
+  .msg {
+    margin: 12px 0 0;
+    font-size: 13px;
+    line-height: 1.45;
+  }
+  .msg.err { color: var(--err); }
+  .msg.ok { color: var(--ok); }
+  .back {
+    display: block;
+    text-align: center;
+    margin-top: 16px;
+    font-size: 13px;
+    color: var(--muted);
+    text-decoration: none;
+  }
+  .back:hover { text-decoration: underline; }
+</style>
+</head>
+<body>
+  <main class="card">
+    <span class="badge">🤖 비서 전용 접속</span>
+    <h1>여름이네 비서실 로그인</h1>
+    <p class="sub">봇 계정 이메일과 비밀번호로 로그인하면 비서실로 바로 이동합니다.</p>
+
+    <form id="botAuthForm">
+      <label for="botEmail">이메일</label>
+      <input id="botEmail" name="email" type="email" autocomplete="username" placeholder="bot@yeoreum.local" required />
+
+      <label for="botPassword">비밀번호</label>
+      <input id="botPassword" name="password" type="password" autocomplete="current-password" placeholder="비밀번호 입력" required />
+
+      <button id="botSubmit" type="submit">로그인</button>
+    </form>
+
+    <p id="statusMsg" class="msg" hidden></p>
+    <a class="back" href="./">일반 로그인 화면으로 돌아가기</a>
+  </main>
+
+  <script type="module">
+    import { initializeApp } from "https://www.gstatic.com/firebasejs/10.14.1/firebase-app.js";
+    import { getAuth, signInWithEmailAndPassword, onAuthStateChanged } from "https://www.gstatic.com/firebasejs/10.14.1/firebase-auth.js";
+
+    const firebaseConfig = {
+      apiKey: "AIzaSyBvf_m_qtDcaMuUshu3b0TqNbLDL38joLM",
+      authDomain: "yeoreum-office.firebaseapp.com",
+      projectId: "yeoreum-office",
+      storageBucket: "yeoreum-office.firebasestorage.app",
+      messagingSenderId: "74439066190",
+      appId: "1:74439066190:web:6cae0a8841376d875a791f",
+      databaseURL: "https://yeoreum-office-default-rtdb.firebaseio.com"
+    };
+
+    const app = initializeApp(firebaseConfig);
+    const auth = getAuth(app);
+
+    const form = document.getElementById("botAuthForm");
+    const emailEl = document.getElementById("botEmail");
+    const pwEl = document.getElementById("botPassword");
+    const submitBtn = document.getElementById("botSubmit");
+    const statusEl = document.getElementById("statusMsg");
+
+    function showMsg(text, kind) {
+      statusEl.textContent = text;
+      statusEl.className = "msg " + kind;
+      statusEl.hidden = false;
+    }
+
+    onAuthStateChanged(auth, (user) => {
+      if (user && (user.email || "").toLowerCase() === "bot@yeoreum.local") {
+        showMsg("이미 로그인되어 있어요. 비서실로 이동합니다...", "ok");
+        setTimeout(() => { window.location.replace("./"); }, 400);
+      }
+    });
+
+    form.addEventListener("submit", async (e) => {
+      e.preventDefault();
+      const email = (emailEl.value || "").trim();
+      const pw = (pwEl.value || "").trim();
+      statusEl.hidden = true;
+      submitBtn.disabled = true;
+      submitBtn.textContent = "로그인 중...";
+      try {
+        await signInWithEmailAndPassword(auth, email, pw);
+        pwEl.value = "";
+        showMsg("로그인 성공! 비서실로 이동합니다...", "ok");
+        window.location.replace("./");
+      } catch (err) {
+        const code = (err && err.code) || "";
+        if (code === "auth/wrong-password" || code === "auth/invalid-credential") {
+          showMsg("이메일 또는 비밀번호가 맞지 않아요.", "err");
+        } else if (code === "auth/user-not-found") {
+          showMsg("등록되지 않은 계정이에요.", "err");
+        } else {
+          showMsg("로그인에 실패했어요: " + (err.message || code), "err");
+        }
+      } finally {
+        submitBtn.disabled = false;
+        submitBtn.textContent = "로그인";
+      }
+    });
+  </script>
+</body>
+</html>
