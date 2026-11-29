@@ -888,14 +888,15 @@ function renderChat() {
       lastDay = k;
     }
     const viewer = activeProfile || "혜민 님";
-    const mine = m.from === viewer;
-    const avatar = avatarOf(m.from);
-    const role = roleOf(m.from);
+    const sender = m.from || m.senderName || "익명";
+    const mine = sender === viewer;
+    const avatar = avatarOf(sender);
+    const role = roleOf(sender);
     html +=
       '<div class="msg' + (mine ? " mine" : "") + '">' +
       '<span class="avatar" style="background:' + esc(avatar.color) + '">' + esc(avatar.emoji) + "</span>" +
       '<div class="msg-body">' +
-      '<div class="msg-meta"><span class="msg-name">' + esc(m.from) + "</span>" +
+      '<div class="msg-meta"><span class="msg-name">' + esc(sender) + "</span>" +
       (role ? '<span class="msg-role">' + esc(role) + "</span>" : "") +
       '<span class="msg-time">' + esc(fmtTime(m.ts || Date.now())) + "</span></div>" +
       '<div class="msg-text">' + esc(m.text) + "</div>" +
