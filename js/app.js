@@ -887,7 +887,8 @@ function renderChat() {
       html += '<div class="date-chip">' + esc(fmtDayChip(m.ts)) + "</div>";
       lastDay = k;
     }
-    const mine = m.from === "혜민 님";
+    const viewer = activeProfile || "혜민 님";
+    const mine = m.from === viewer;
     const avatar = avatarOf(m.from);
     const role = roleOf(m.from);
     html +=
@@ -2628,6 +2629,7 @@ function setActiveProfile(name, { save = true } = {}) {
     el.classList.toggle("active", el.dataset.pickProfile === valid);
   });
   renderChatFrom();
+  renderChat();
   renderDm();
 }
 
