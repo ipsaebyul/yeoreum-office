@@ -581,6 +581,8 @@ async function connectFirebase(config, options = {}) {
         msgMoreLoading = false;
         msgMorePending = false;
         endMsgBoot(false);
+        renderChat();
+        renderHero();
         showAuthGate();
       }
     });
@@ -2894,6 +2896,10 @@ async function boot() {
     beginMsgBoot();
     updateModeUI();
     setConnState("connecting");
+    // 첫 스냅샷 전에도 정적 HTML의 예시 숫자가 남지 않게 빈 상태를 한 번 그려 줘요.
+    renderHero();
+    renderSummary();
+    renderChat();
   } else {
     initLocal();
     updateModeUI();
