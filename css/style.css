@@ -615,6 +615,41 @@ body {
 }
 .chat-empty { margin: auto; text-align: center; color: var(--muted); font-size: 13px; line-height: 1.7; }
 
+/* 첫 대화를 불러오는 동안의 안내 */
+.chat-loading {
+  margin: auto;
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  color: var(--muted);
+  font-size: 13px;
+  letter-spacing: -0.01em;
+}
+.chat-spinner {
+  width: 15px;
+  height: 15px;
+  border-radius: 50%;
+  border: 2px solid #f2ded2;
+  border-top-color: var(--coral);
+  animation: chatSpin 0.9s linear infinite;
+  flex: none;
+}
+@keyframes chatSpin { to { transform: rotate(360deg); } }
+
+/* 최근 창만 불러왔을 때의 '이전 대화 더 보기' */
+.chat-more {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 4px;
+  flex: none;
+  padding: 2px 0 4px;
+}
+.chat-more-note { font-size: 11px; color: var(--muted); }
+@media (prefers-reduced-motion: reduce) {
+  .chat-spinner { animation: none; }
+}
+
 .date-chip {
   align-self: center;
   font-size: 11px;

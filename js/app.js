@@ -106,6 +106,20 @@ let projectFilter = "전체";
 let motionOn = localStorage.getItem(LS_MOTION) !== "off";
 let lastMessageCount = null;
 
+// messages는 전체를 다 받지 않고 최근 창(window)만 구독해요.
+// (전체 1,100건 이상 · 약 1.8MB를 LTE에서 통째로 받으면 첫 화면이 몇 초씩 멈춰요)
+const MSG_PAGE = 100;          // '이전 대화 더 보기' 한 번에 늘리는 개수
+let msgLimit = MSG_PAGE;       // 지금 구독 중인 최근 메시지 개수
+let msgUnsub = null;           // messages 구독 해제 함수
+let msgBootPending = false;    // Firebase 첫 스냅샷 전 로딩 안내
+let msgBootTimer = null;       // 로딩이 영영 안 끝나는 일을 막는 안전장치
+let msgLoadError = false;      // 첫 대화를 불러오지 못함
+let msgMoreLoading = false;    // 이전 대화를 더 불러오는 중
+let msgMoreDone = false;       // 더 불러올 이전 대화가 없음
+let msgMorePending = false;    // 이전 대화를 붙이는 동안 자동 스크롤 잠금
+let msgKeepFromBottom = null;  // 이전 대화를 붙일 때 스크롤 위치 유지용
+let msgGen = 0;                // 구독 세대 — 끊은 구독의 늦은 응답을 버리는 데 씨요
+
 /* ---------- 2. 작은 도구들 ---------- */
 const $ = (sel, root = document) => root.querySelector(sel);
 const $$ = (sel, root = document) => Array.from(root.querySelectorAll(sel));
@@ -404,6 +418,82 @@ function initLocal() {
 function unsubscribeAll() {
   fbUnsubs.forEach((fn) => { try { fn(); } catch (err) { /* noop */ } });
   fbUnsubs = [];
+  msgGen += 1;
+  if (msgUnsub) { try { msgUnsub(); } catch (err) { /* noop */ } msgUnsub = null; }
+}
+
+/* ---------- 5-1. messages 최근 창 구독 ---------- */
+function beginMsgBoot() {
+  msgBootPending = true;
+  msgLoadError = false;
+  clearTimeout(msgBootTimer);
+  // 첫 스냅샷이 끝내 오지 않아도 로딩 화면에 갇히지 않게 해요.
+  msgBootTimer = setTimeout(() => {
+    msgBootTimer = null;
+    if (!msgBootPending) return;
+    msgBootPending = false;
+    msgLoadError = true;
+    renderChat();
+  }, 20000);
+}
+
+function endMsgBoot(ok) {
+  clearTimeout(msgBootTimer);
+  msgBootTimer = null;
+  msgBootPending = false;
+  if (!ok) msgLoadError = true;
+}
+
+// 전체 messages 대신 최근 msgLimit건만 받아요. 정렬 기준은 키가 아니라 ts예요.
+// (RTDB 푸시 키는 '-P…'로 시작해 키 순서가 시간 순서와 달라요. orderByKey를 쓰면
+//  'm-welcome' 같은 초기 글이 맨 뒤로 밀려요.)
+function subscribeMessages() {
+  if (mode !== "firebase" || !fb.mod || !fb.db) return;
+  msgGen += 1;
+  const gen = msgGen;
+  if (msgUnsub) { try { msgUnsub(); } catch (err) { /* noop */ } msgUnsub = null; }
+  msgMoreLoading = true;
+  const colRef = fb.mod.ref(fb.db, NS + "/messages");
+  const q = fb.mod.query(colRef, fb.mod.orderByChild("ts"), fb.mod.limitToLast(msgLimit));
+  msgUnsub = fb.mod.onValue(
+    q,
+    (snap) => {
+      // 더 넓은 창으로 다시 구독한 뒤 예전 구독의 응답이 늦게 오면 버려요.
+      if (gen !== msgGen) return;
+      const val = snap.val() || {};
+      const count = Object.keys(val).length;
+      cache.messages = val;
+      msgMoreLoading = false;
+      msgMorePending = false;
+      msgMoreDone = count < msgLimit;
+      msgLoadError = false;
+      endMsgBoot(true);
+      setConnState("firebase");
+      emit("messages");
+      renderHero();
+    },
+    (err) => {
+      if (gen !== msgGen) return;
+      console.warn("messages 읽기 오류", err);
+      msgMoreLoading = false;
+      msgMorePending = false;
+      endMsgBoot(false);
+      setConnState("error");
+      renderChat();
+      toast("대화를 불러오지 못했어요 — Firebase 권한(규칙)을 확인해 주세요");
+    }
+  );
+}
+
+function loadMoreMessages() {
+  if (mode !== "firebase" || msgMoreLoading || msgMoreDone) return;
+  const win = $("#chatWindow");
+  if (win) msgKeepFromBottom = win.scrollHeight - win.scrollTop;
+  msgMorePending = true;
+  msgMoreLoading = true;
+  msgLimit += MSG_PAGE;
+  renderChat();
+  subscribeMessages();
 }
 
 /* ---------- 6. Firebase 모드 ---------- */
@@ -428,6 +518,8 @@ function parseConfig(text) {
 async function connectFirebase(config, options = {}) {
   const save = options.save !== false;
   setConnState("connecting");
+  msgLimit = MSG_PAGE;
+  msgMoreDone = false;
   try {
     const appMod = await import("https://www.gstatic.com/firebasejs/" + FB_VERSION + "/firebase-app.js");
     const dbMod = await import("https://www.gstatic.com/firebasejs/" + FB_VERSION + "/firebase-database.js");
@@ -446,14 +538,17 @@ async function connectFirebase(config, options = {}) {
 
     const startSync = async () => {
       unsubscribeAll();
-      await seedFirebaseIfEmpty();
+      // 초기 시드 확인은 구독을 막지 않고 뒤에서 진행해요.
+      // (기다리면 LTE에서 왕복 한 번이 그대로 첫 화면 지연이 됩니다.)
+      seedFirebaseIfEmpty().catch((err) => console.warn("초기 데이터 확인 실패", err));
       COLLECTIONS.forEach((col) => {
+        if (col === "messages") return; // messages는 최근 창만 따로 구독해요
         const colRef = dbMod.ref(db, NS + "/" + col);
         const off = dbMod.onValue(
           colRef,
           (snap) => {
             cache[col] = snap.val() || {};
-            setConnState("firebase");
+            setConnState(msgBootPending ? "connecting" : "firebase");
             emit(col);
           },
           (err) => {
@@ -464,8 +559,11 @@ async function connectFirebase(config, options = {}) {
         );
         fbUnsubs.push(off);
       });
+      subscribeMessages();
       const connOff = dbMod.onValue(dbMod.ref(db, ".info/connected"), (snap) => {
-        setConnState(snap.val() ? "firebase" : "connecting");
+        if (!snap.val()) { setConnState("connecting"); return; }
+        // 첫 대화 스냅샷이 오기 전에는 '실시간 연결'보다 '연결 중'이 사실에 가까워요.
+        setConnState(msgBootPending ? "connecting" : "firebase");
       });
       fbUnsubs.push(connOff);
     };
@@ -479,6 +577,9 @@ async function connectFirebase(config, options = {}) {
         await startSync();
       } else {
         unsubscribeAll();
+        msgMoreLoading = false;
+        msgMorePending = false;
+        endMsgBoot(false);
         showAuthGate();
       }
     });
@@ -530,6 +631,14 @@ async function goLocalMode(silent) {
   }
   fb = { app: null, db: null, mod: null, appMod: null };
   mode = "local";
+  msgLimit = MSG_PAGE;
+  msgMoreLoading = false;
+  msgMoreDone = false;
+  msgMorePending = false;
+  msgLoadError = false;
+  clearTimeout(msgBootTimer);
+  msgBootTimer = null;
+  msgBootPending = false;
   try { localStorage.removeItem(LS_CFG); } catch (err) { /* noop */ }
   initLocal();
   updateModeUI();
@@ -696,9 +805,12 @@ function renderHero() {
   const standby = standbyCount();
   const title = $("#heroTitle");
   const count = $("#heroCount");
-  if (count) count.textContent = String(standby > 0 ? standby : list.length);
+  if (count) count.textContent = msgBootPending ? "…" : String(standby > 0 ? standby : list.length);
   if (title) {
-    if (!list.length) {
+    if (msgBootPending) {
+      // 첫 데이터가 도착하기 전에는 '첫 비서를 모셔 볼까요?' 같은 잘못된 안내를 띄우지 않아요.
+      title.innerHTML = "혜민 님, <br class='only-mobile' />비서실 문을 여는 중이에요";
+    } else if (!list.length) {
       title.innerHTML = "혜민 님, <br class='only-mobile' />첫 비서를 모셔 볼까요?";
     } else if (standby > 0) {
       title.innerHTML = "혜민 님, <br class='only-mobile' />비서 " + esc(standby) + "명이 대기 중이에요";
@@ -707,7 +819,7 @@ function renderHero() {
     }
   }
   const onPill = $("#onPill");
-  if (onPill) onPill.textContent = "👥 ON " + activeCount() + "명";
+  if (onPill) onPill.textContent = msgBootPending ? "👥 ON …" : "👥 ON " + activeCount() + "명";
   const roomsPill = $("#roomsPill");
   if (roomsPill) roomsPill.textContent = "🟢 3개 방 가동";
 
@@ -862,9 +974,35 @@ function renderAgenda() {
     .join("");
 }
 
+// 채팅 창 위쪽의 '이전 대화 더 보기' 영역 (Firebase 모드에서만)
+function chatMoreHtml() {
+  if (mode !== "firebase") return "";
+  if (msgMoreLoading) {
+    return '<div class="chat-more"><span class="chat-more-note">이전 대화를 불러오는 중…</span></div>';
+  }
+  if (msgMoreDone) {
+    return '<div class="chat-more"><span class="chat-more-note">🌱 대화의 처음이에요</span></div>';
+  }
+  return (
+    '<div class="chat-more">' +
+    '<button class="btn ghost tiny" type="button" data-chat-more>↑ 이전 대화 더 보기</button>' +
+    '<span class="chat-more-note">최근 ' + msgLimit + "개만 불러왔어요</span>" +
+    "</div>"
+  );
+}
+
 function renderChat() {
   const win = $("#chatWindow");
   if (!win) return;
+
+  // 첫 스냅샷 전에는 가짜 샘플 글 대신 깔끔한 로딩 안내만 보여 줘요.
+  if (msgBootPending) {
+    win.innerHTML =
+      '<div class="chat-loading"><span class="chat-spinner" aria-hidden="true"></span>대화를 불러오는 중...</div>';
+    lastMessageCount = null;
+    return;
+  }
+
   const nearBottom = win.scrollHeight - win.scrollTop - win.clientHeight < 90;
   const all = Object.values(cache.messages || {});
   const list = all
@@ -873,13 +1011,19 @@ function renderChat() {
 
   if (!list.length) {
     const ch = channelOf(activeChannel);
-    win.innerHTML =
-      '<div class="chat-empty">' + ch.emoji + " " + ch.name + josa(ch.name, "은", "는") + " 아직 조용해요.<br />첫 마디를 건네 볼까요? 🌷</div>";
+    const noMore = mode === "firebase" && !msgMoreDone && Object.keys(cache.messages || {}).length > 0;
+    const empty = msgLoadError
+      ? "대화를 불러오지 못했어요.<br />연결 상태를 확인하고 잠시 뒤 새로고침해 주세요."
+      : noMore
+        ? ch.emoji + " " + ch.name + josa(ch.name, "은", "는") + " 최근 대화가 아직 없어요.<br />위의 ‘이전 대화 더 보기’로 더 불러와 보세요."
+        : ch.emoji + " " + ch.name + josa(ch.name, "은", "는") + " 아직 조용해요.<br />첫 마디를 건네 볼까요? 🌷";
+    win.innerHTML = chatMoreHtml() + '<div class="chat-empty">' + empty + "</div>";
     lastMessageCount = 0;
+    msgKeepFromBottom = null;
     return;
   }
 
-  let html = "";
+  let html = chatMoreHtml();
   let lastDay = "";
   list.forEach((m) => {
     const k = dayKey(m.ts || Date.now());
@@ -904,7 +1048,11 @@ function renderChat() {
   });
   win.innerHTML = html;
 
-  if (nearBottom || lastMessageCount === null || list.length !== lastMessageCount) {
+  if (msgKeepFromBottom != null) {
+    // '이전 대화 더 보기'는 위쪽만 늘어나니 보던 위치를 그대로 지켜 줘요.
+    win.scrollTop = Math.max(0, win.scrollHeight - msgKeepFromBottom);
+    msgKeepFromBottom = null;
+  } else if (!msgMorePending && (nearBottom || lastMessageCount === null || list.length !== lastMessageCount)) {
     scrollChatToBottom(false);
   }
   lastMessageCount = list.length;
@@ -2166,6 +2314,14 @@ function bindEvents() {
     });
   }
 
+  // '이전 대화 더 보기' — 누를 때마다 최근 창을 100건씩 넓혀요.
+  const chatWindow = $("#chatWindow");
+  if (chatWindow) {
+    chatWindow.addEventListener("click", (event) => {
+      if (event.target.closest("[data-chat-more]")) loadMoreMessages();
+    });
+  }
+
   // 🗣️ 토론
   const newDebateBtn = $("#newDebate");
   if (newDebateBtn) newDebateBtn.addEventListener("click", openDebateForm);
@@ -2729,8 +2885,18 @@ function registerRenderers() {
 async function boot() {
   registerRenderers();
   bindEvents();
-  initLocal();
-  updateModeUI();
+
+  const cfg = resolveBootConfig();
+  if (cfg && cfg.databaseURL) {
+    // Firebase 모드에서는 샘플 글 2개를 먼저 그리지 않고,
+    // 첫 스냅샷이 올 때까지 '대화를 불러오는 중...'만 보여 줘요.
+    beginMsgBoot();
+    updateModeUI();
+    setConnState("connecting");
+  } else {
+    initLocal();
+    updateModeUI();
+  }
   if (activeProfile) {
     setActiveProfile(activeProfile, { save: false });
   }
@@ -2738,13 +2904,15 @@ async function boot() {
   const initialTab = (location.hash || "#map").slice(1);
   switchTab(initialTab);
 
-  const cfg = resolveBootConfig();
   if (cfg && cfg.databaseURL) {
     try {
       await connectFirebase(cfg, { save: false });
     } catch (err) {
       console.warn("저장된 Firebase 설정으로 연결하지 못했어요", err);
+      endMsgBoot(false);
+      initLocal();
       setConnState("local");
+      renderChat();
       toast("저장된 Firebase 설정으로 연결하지 못해 로컬 모드로 열었어요");
     }
   }

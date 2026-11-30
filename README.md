@@ -83,6 +83,13 @@ GitHub Pages(`main` 브랜치 루트)로 배포합니다. 정적 파일만 있�
 
 Realtime Database에서는 `yeoreum-office/` 아래에 `assistants`, `messages`, `agenda`, `projects`, `memos`, `tasks`, `journals`, `debates`, `dmRooms`, `dm`, `meta` 노드로 저장됩니다. 처음 연결할 때 비어 있으면 예시 데이터가 한 번 채워집니다.
 
+### 💬 대화 데이터 읽기 — `yeoreum-office/messages`
+
+- 앱은 `messages`를 통째로 구독하지 않습니다. `orderByChild("ts") + limitToLast(100)`으로 **최근 100건만** 먼저 받고, 회의실 상단의 `↑ 이전 대화 더 보기`를 누를 때마다 100건씩 넓힙니다. (전체가 1,100건·2MB쯤 되면 LTE 첫 화면이 몇 초씩 멈추기 때문입니다.)
+- 정렬 기준은 키가 아니라 `ts`입니다. 푸시 키(`-P…`)는 사전순과 시간순이 달라서 `orderByKey()`를 쓰면 `m-welcome` 같은 초기 글이 맨 뒤로 밀립니다.
+- 비서가 REST로 읽을 때도 같은 방식이 좋습니다: `…/messages.json?orderBy="ts"&limitToLast=100`. 쿼리 성능을 위해 규칙의 `yeoreum-office/messages`에 `".indexOn": ["ts"]`를 두는 걸 권합니다.
+- 새 메시지는 `ts`가 가장 크므로 항상 이 창 안에 들어옵니다.
+
 ### 🗣️ 토론 데이터 — `yeoreum-office/debates/{debateId}`
 
 ```json
