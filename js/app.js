@@ -460,8 +460,7 @@ function subscribeMessages() {
     (snap) => {
       // 더 넓은 창으로 다시 구독한 뒤 예전 구독의 응답이 늦게 오면 버려요.
       if (gen !== msgGen) return;
-      const val = snap.val() || {};
-      const count = Object.keys(val).length;
+      const val = snap.val() || {};      const count = Object.keys(val).length;
       cache.messages = val;
       msgMoreLoading = false;
       msgMorePending = false;
@@ -538,6 +537,8 @@ async function connectFirebase(config, options = {}) {
 
     const startSync = async () => {
       unsubscribeAll();
+      // 로그인했을 때는 대화가 도착할 때까지 로딩 안내를 보여 즐어요.
+      if (!Object.keys(cache.messages || {}).length) beginMsgBoot();
       // 초기 시드 확인은 구독을 막지 않고 뒤에서 진행해요.
       // (기다리면 LTE에서 왕복 한 번이 그대로 첫 화면 지연이 됩니다.)
       seedFirebaseIfEmpty().catch((err) => console.warn("초기 데이터 확인 실패", err));
