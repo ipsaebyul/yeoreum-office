@@ -160,6 +160,18 @@ function fmtTime(ts) {
   const d = new Date(ts);
   return pad(d.getHours()) + ":" + pad(d.getMinutes());
 }
+// 메시지 ts는 숫자(ms)가 기본이지만, REST로 쓴 글 중에는 ISO 문자열 ts도 있습니다.
+// 정렬·표시가 깨지지 않게 숫자로 맞춰 줘요.
+function tsNum(v) {
+  if (typeof v === "number" && isFinite(v)) return v;
+  if (typeof v === "string") {
+    const n = Number(v);
+    if (isFinite(n) && n > 0) return n;
+    const parsed = Date.parse(v);
+    if (!Number.isNaN(parsed)) return parsed;
+  }
+  return 0;
+}
 function fmtDay(ts) {
   const d = new Date(ts);
   const days = ["일", "월", "화", "수", "목", "금", "토"];
@@ -447,6 +459,8 @@ function endMsgBoot(ok) {
 // 전체 messages 대신 최근 msgLimit건만 받아요. 정렬 기준은 키가 아니라 ts예요.
 // (RTDB 푸시 키는 '-P…'로 시작해 키 순서가 시간 순서와 달라요. orderByKey를 쓰면
 //  'm-welcome' 같은 초기 글이 맨 뒤로 밀려요.)
+// 규칙의 yeoreum-office/messages에 ".indexOn": ["ts"]가 있어야 서버가 이 쿼리를
+// 직접 처리해요. 인덱스가 없으면 SDK가 전체를 내려받아 클라이언트에서 거릅니다.
 function subscribeMessages() {
   if (mode !== "firebase" || !fb.mod || !fb.db) return;
   msgGen += 1;
@@ -861,14 +875,15 @@ function renderSummary() {
   const wrap = $("#mapSummary");
   if (!wrap) return;
   const msgs = Object.values(cache.messages || {});
-  const lastMsg = msgs.sort((a, b) => (b.ts || 0) - (a.ts || 0))[0];
+  const lastMsg = msgs.sort((a, b) => tsNum(b.ts) - tsNum(a.ts))[0];
+  const lastTs = lastMsg ? tsNum(lastMsg.ts) : 0;
   const agendaCount = Object.keys(cache.agenda || {}).length;
   const doingProjects = Object.values(cache.projects || {}).filter((p) => p.status === "진행중").length;
   const memoCount = Object.keys(cache.memos || {}).length;
   const openTasks = Object.values(cache.tasks || {}).filter((t) => t.status !== "done").length;
 
   const items = [
-    { emoji: "🏛️", bg: "#fdeef0", title: "대회의실", text: "안건 " + agendaCount + "개 · 최근 대화 " + (lastMsg ? fmtRel(lastMsg.ts) : "없음"), time: lastMsg ? fmtTime(lastMsg.ts) : "" },
+    { emoji: "🏛️", bg: "#fdeef0", title: "대회의실", text: "안건 " + agendaCount + "개 · 최근 대화 " + (lastTs ? fmtRel(lastTs) : "없음"), time: lastTs ? fmtTime(lastTs) : "" },
     { emoji: "📋", bg: "#e7f2f9", title: "작업실", text: "진행 중 프로젝트 " + doingProjects + "개", time: "" },
     { emoji: "☕", bg: "#eaf3e6", title: "라운지", text: "포스트잇 " + memoCount + "장", time: "" },
     { emoji: "✅", bg: "#fff2dd", title: "할일 보드", text: "남은 할 일 " + openTasks + "개", time: "" },
@@ -1010,7 +1025,7 @@ function renderChat() {
   const all = Object.values(cache.messages || {});
   const list = all
     .filter((m) => (m.channel || "meeting") === activeChannel)
-    .sort((a, b) => (a.ts || 0) - (b.ts || 0));
+    .sort((a, b) => tsNum(a.ts) - tsNum(b.ts));
 
   if (!list.length) {
     const ch = channelOf(activeChannel);
@@ -1029,9 +1044,10 @@ function renderChat() {
   let html = chatMoreHtml();
   let lastDay = "";
   list.forEach((m) => {
-    const k = dayKey(m.ts || Date.now());
+    const ts = tsNum(m.ts) || Date.now();
+    const k = dayKey(ts);
     if (k !== lastDay) {
-      html += '<div class="date-chip">' + esc(fmtDayChip(m.ts)) + "</div>";
+      html += '<div class="date-chip">' + esc(fmtDayChip(ts)) + "</div>";
       lastDay = k;
     }
     const viewer = activeProfile || "혜민 님";
@@ -1045,7 +1061,7 @@ function renderChat() {
       '<div class="msg-body">' +
       '<div class="msg-meta"><span class="msg-name">' + esc(sender) + "</span>" +
       (role ? '<span class="msg-role">' + esc(role) + "</span>" : "") +
-      '<span class="msg-time">' + esc(fmtTime(m.ts || Date.now())) + "</span></div>" +
+      '<span class="msg-time">' + esc(fmtTime(ts)) + "</span></div>" +
       '<div class="msg-text">' + esc(m.text) + "</div>" +
       "</div></div>";
   });

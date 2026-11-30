@@ -87,8 +87,22 @@ Realtime Database에서는 `yeoreum-office/` 아래에 `assistants`, `messages`,
 
 - 앱은 `messages`를 통째로 구독하지 않습니다. `orderByChild("ts") + limitToLast(100)`으로 **최근 100건만** 먼저 받고, 회의실 상단의 `↑ 이전 대화 더 보기`를 누를 때마다 100건씩 넓힙니다. (전체가 1,100건·2MB쯤 되면 LTE 첫 화면이 몇 초씩 멈추기 때문입니다.)
 - 정렬 기준은 키가 아니라 `ts`입니다. 푸시 키(`-P…`)는 사전순과 시간순이 달라서 `orderByKey()`를 쓰면 `m-welcome` 같은 초기 글이 맨 뒤로 밀립니다.
-- 비서가 REST로 읽을 때도 같은 방식이 좋습니다: `…/messages.json?orderBy="ts"&limitToLast=100`. 쿼리 성능을 위해 규칙의 `yeoreum-office/messages`에 `".indexOn": ["ts"]`를 두는 걸 권합니다.
-- 새 메시지는 `ts`가 가장 크므로 항상 이 창 안에 들어옵니다.
+- **규칙에 인덱스가 필요합니다.** 아래처럼 `yeoreum-office/messages`에 `".indexOn": ["ts"]`가 없으면 RTDB가 이 쿼리를 서버에서 처리하지 못하고 **전체를 내려받아 클라이언트에서 거릅니다**(개발자 콘솔 경고: “Using an unspecified index. Your data will be downloaded and filtered on the client.”). REST로 같은 쿼리를 하면 400 `Index not defined`로 거부됩니다.
+
+```json
+{
+  "rules": {
+    "yeoreum-office": {
+      ".read": "auth != null",
+      ".write": "auth != null",
+      "messages": { ".indexOn": ["ts"] }
+    }
+  }
+}
+```
+
+- 비서가 REST로 읽을 때도 같은 방식이 좋습니다: `…/messages.json?orderBy="ts"&limitToLast=100` (인덱스가 있으면 약 100KB, 없으면 전체 1.9MB).
+- 새 메시지는 `ts`가 가장 크므로 항상 이 창 안에 들어옵니다. `ts`는 꼭 **숫자(ms)**로 써 주세요. REST로 ISO 문자열을 쓴 글이 8건 있어서(11-30 기준) 앱이 표시할 때만 숫자로 바꿔 읽습니다.
 
 ### 🗣️ 토론 데이터 — `yeoreum-office/debates/{debateId}`
 
