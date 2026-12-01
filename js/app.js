@@ -815,6 +815,9 @@ const BADGE_SLOTS = [
   { left: 27, top: 44 },
   { left: 78, top: 66 },
   { left: 48, top: 70 },
+  { left: 30, top: 63 },
+  { left: 62, top: 60 },
+  { left: 86, top: 42 },
 ];
 
 function renderHero() {
@@ -856,7 +859,7 @@ function renderMapAssistants() {
   if (!wrap) return;
   const list = assistantList();
   wrap.innerHTML = list
-    .slice(0, 6)
+    .slice(0, BADGE_SLOTS.length)
     .map((a, i) => {
       const slot = BADGE_SLOTS[i % BADGE_SLOTS.length];
       const dotCls = STATUS_DOT[a.status] || "";
