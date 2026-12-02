@@ -172,6 +172,14 @@ function tsNum(v) {
   }
   return 0;
 }
+// 발신자 이름은 from이 정식이지만, REST로 올린 글 중에는 sender/senderName만 있는 경우가 있어요.
+// 그대로 두면 화면에 '익명'이나 '?'로 뜨기 때문에 한곳에서 받아 줍니다.
+function fromName(obj, fallback = "익명") {
+  if (!obj || typeof obj !== "object") return fallback;
+  const name = obj.from || obj.sender || obj.senderName;
+  const text = String(name == null ? "" : name).trim();
+  return text || fallback;
+}
 function fmtDay(ts) {
   const d = new Date(ts);
   const days = ["일", "월", "화", "수", "목", "금", "토"];
@@ -1054,7 +1062,7 @@ function renderChat() {
       lastDay = k;
     }
     const viewer = activeProfile || "혜민 님";
-    const sender = m.from || m.senderName || "익명";
+    const sender = fromName(m);
     const mine = sender === viewer;
     const avatar = avatarOf(sender);
     const role = roleOf(sender);
@@ -1106,14 +1114,14 @@ function phase1KeyFor(name) {
 function phase1Entries(debate) {
   return Object.entries((debate && debate.phase1) || {})
     .filter(([, v]) => v && String(v.text || "").trim())
-    .map(([key, v]) => ({ key, from: v.from || key, text: String(v.text || ""), ts: v.ts || 0 }))
+    .map(([key, v]) => ({ key, from: fromName(v, key), text: String(v.text || ""), ts: v.ts || 0 }))
     .sort((a, b) => a.ts - b.ts);
 }
 
 function phase2Entries(debate) {
   return Object.entries((debate && debate.phase2) || {})
     .filter(([, v]) => v && String(v.text || "").trim())
-    .map(([key, v]) => ({ key, from: v.from || "?", to: v.to || DEBATE_ALL, text: String(v.text || ""), ts: v.ts || 0 }))
+    .map(([key, v]) => ({ key, from: fromName(v, "?"), to: v.to || DEBATE_ALL, text: String(v.text || ""), ts: v.ts || 0 }))
     .sort((a, b) => a.ts - b.ts);
 }
 
@@ -1551,7 +1559,7 @@ function dmMessages(roomId) {
     .filter(([, v]) => v && typeof v === "object" && String(v.text || "").trim())
     .map(([key, v]) => ({
       key: v.id || key,
-      from: String(v.from || ""),
+      from: fromName(v, ""),
       text: String(v.text || ""),
       ts: Number(v.ts) || 0,
     }))

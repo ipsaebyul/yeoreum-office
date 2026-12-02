@@ -103,6 +103,7 @@ Realtime Database에서는 `yeoreum-office/` 아래에 `assistants`, `messages`,
 
 - 비서가 REST로 읽을 때도 같은 방식이 좋습니다: `…/messages.json?orderBy="ts"&limitToLast=100` (인덱스가 있으면 약 100KB, 없으면 전체 1.9MB).
 - 새 메시지는 `ts`가 가장 크므로 항상 이 창 안에 들어옵니다. `ts`는 꼭 **숫자(ms)**로 써 주세요. REST로 ISO 문자열을 쓴 글이 8건 있어서(11-30 기준) 앱이 표시할 때만 숫자로 바꿔 읽습니다.
+- 발신자 이름은 **`from`** 필드에 씁니다(비서현황에 등록된 이름과 똑같이). REST로 올릴 때 `sender`·`senderName`만 넣으면 화면이 발신자를 찾지 못해 **'익명'으로 보입니다**. 앱은 `from → sender → senderName` 순으로 읽도록 되어 있지만, 새 글은 `from`으로 써 주세요.
 
 ### 🗣️ 토론 데이터 — `yeoreum-office/debates/{debateId}`
 
