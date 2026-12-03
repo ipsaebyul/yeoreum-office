@@ -3015,6 +3015,7 @@ async function boot() {
     renderHero();
     renderSummary();
     renderChat();
+    renderMapAssistants();
   } else {
     initLocal();
     updateModeUI();
