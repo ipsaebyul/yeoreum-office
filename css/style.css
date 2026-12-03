@@ -1728,8 +1728,8 @@ select.status-pill::before { content: none; }
   .app-main { padding: 18px 28px 30px; }
   .card { padding: 22px; margin-bottom: 18px; }
 
-  .hero { grid-template-columns: 1.1fr 1fr; }
-  .hero-copy { padding: 30px 28px; }
+  .hero { grid-template-columns: 1fr; }
+  .hero-copy { padding: 24px 28px; }
   .hero-title { font-size: 27px; }
   .hero-sub { font-size: 13.5px; }
   .hero-media { min-height: 260px; }
