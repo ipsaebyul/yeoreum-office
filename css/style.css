@@ -365,10 +365,10 @@ body {
   transform: translate(-50%, -50%) scale(1.08);
   box-shadow: 0 8px 20px rgba(140, 105, 80, 0.3);
 }
-.pin-director { left: 50%; top: 20%; }
-.pin-meeting { left: 21%; top: 33%; }
-.pin-work { left: 57%; top: 58%; }
-.pin-lounge { left: 50%; top: 88%; }
+.pin-director { left: 69%; top: 15%; }
+.pin-meeting { left: 25%; top: 14%; }
+.pin-work { left: 44%; top: 44%; }
+.pin-lounge { left: 74%; top: 69%; }
 
 .map-assistants { position: absolute; inset: 0; pointer-events: none; }
 
@@ -1807,10 +1807,10 @@ select.status-pill::before { content: none; }
   .section-title { font-size: 16.5px; }
   .card { padding: 15px; }
   .map-frame { border-radius: 16px; }
-  .pin-director { top: 18%; }
-  .pin-meeting { left: 22%; top: 31%; }
-  .pin-work { left: 58%; top: 58%; }
-  .pin-lounge { top: 89%; }
+  .pin-director { left: 69%; top: 15%; }
+  .pin-meeting { left: 25%; top: 14%; }
+  .pin-work { left: 44%; top: 44%; }
+  .pin-lounge { left: 74%; top: 69%; }
   .chat-window { height: 42vh; }
   .msg { max-width: 94%; }
 }

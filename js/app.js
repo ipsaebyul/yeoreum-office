@@ -848,15 +848,15 @@ function switchWorkSub(sub, options = {}) {
 
 /* ---------- 10. 렌더: 오피스 맵 ---------- */
 const BADGE_SLOTS = [
-  { left: 45, top: 45 },
-  { left: 67, top: 45 },
-  { left: 49, top: 25 },
-  { left: 27, top: 44 },
-  { left: 78, top: 66 },
-  { left: 48, top: 70 },
-  { left: 30, top: 63 },
-  { left: 62, top: 60 },
-  { left: 86, top: 42 },
+  { left: 26, top: 32 },
+  { left: 70, top: 31 },
+  { left: 21, top: 67 },
+  { left: 41, top: 60 },
+  { left: 60, top: 53 },
+  { left: 79, top: 81 },
+  { left: 60, top: 82 },
+  { left: 88, top: 52 },
+  { left: 32, top: 85 },
 ];
 
 function renderHero() {
