@@ -1111,7 +1111,7 @@ select.status-pill::before { content: none; }
 .rank-list { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 8px; }
 .rank-row {
   display: grid;
-  grid-template-columns: 20px minmax(0, 1.05fr) minmax(46px, 0.95fr) auto;
+  grid-template-columns: 20px minmax(0, 1.05fr) minmax(46px, 0.95fr) 62px;
   align-items: center;
   gap: 7px;
   min-width: 0;
@@ -2024,7 +2024,7 @@ select.status-pill::before { content: none; }
   .rank-hero-time { font-size: 31px; }
   .rank-least .rank-sprite { height: 82px; }
   .rank-list-head h3 { font-size: 16.5px; }
-  .rank-row { grid-template-columns: 22px minmax(0, 1.1fr) minmax(70px, 0.9fr) auto; gap: 10px; }
+  .rank-row { grid-template-columns: 22px minmax(0, 1.1fr) minmax(70px, 0.9fr) 68px; gap: 10px; }
   .rank-name { font-size: 13.5px; }
   .rank-role { font-size: 10.5px; }
   .rank-time { font-size: 12px; }
@@ -2041,7 +2041,7 @@ select.status-pill::before { content: none; }
   .rank-least { padding: 11px 11px 10px; border-radius: 18px; }
   .rank-least .rank-sprite { height: 62px; }
   .rank-least-time { font-size: 18px; }
-  .rank-row { grid-template-columns: 17px minmax(0, 1fr) minmax(38px, 0.88fr) auto; gap: 6px; }
+  .rank-row { grid-template-columns: 17px minmax(0, 1fr) minmax(38px, 0.88fr) 56px; gap: 6px; }
   .rank-name { font-size: 12px; }
   .rank-role { font-size: 9.5px; }
   .rank-time { font-size: 10.5px; }
@@ -2050,7 +2050,7 @@ select.status-pill::before { content: none; }
 
 @media (max-width: 360px) {
   .rank-hero-time { font-size: 22px; }
-  .rank-row { grid-template-columns: 15px minmax(0, 1fr) minmax(34px, 0.8fr) auto; gap: 5px; }
+  .rank-row { grid-template-columns: 15px minmax(0, 1fr) minmax(34px, 0.8fr) 52px; gap: 5px; }
   .rank-name { font-size: 11.5px; }
   .rank-time { font-size: 10px; }
 }
