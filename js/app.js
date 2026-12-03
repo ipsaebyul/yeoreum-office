@@ -928,11 +928,18 @@ function mapSay(c) {
   bubble.classList.add("pop");
 }
 
+function mapGap() {
+  // 좁은 화면에서는 말풍선이 차지하는 비율이 커서 더 넓게 떨어져 있어야 해요.
+  const narrow = !!(window.matchMedia && window.matchMedia("(max-width: 759px)").matches);
+  return narrow ? { x: 13, y: 8 } : { x: 6, y: 5 };
+}
+
 function mapSpotFree(c, spot) {
+  const gap = mapGap();
   return MAP_CHARS.every((o) => {
     if (o.id === c.id) return true;
     const s = mapState[o.id] && mapState[o.id].spot;
-    return !s || Math.abs(s[0] - spot[0]) > 6 || Math.abs(s[1] - spot[1]) > 5;
+    return !s || Math.abs(s[0] - spot[0]) > gap.x || Math.abs(s[1] - spot[1]) > gap.y;
   });
 }
 
