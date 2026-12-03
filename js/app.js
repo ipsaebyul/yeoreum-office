@@ -851,42 +851,42 @@ function switchWorkSub(sub, options = {}) {
 const MAP_CHARS = [
   {
     id: "tor", name: "토르", img: "assets/chars/tor.png",
-    bubble: "#FFE0EA", ink: "#A2556E",
+    bubble: "#FFE0EA", ink: "#A2556E", bxm: -18,
     spots: [[21, 51], [24, 52], [28, 50]],
     roam: [[70, 64]],
     lines: ["열일 중!", "검수 완료~", "확인할게요!", "정리 중이에요", "보고서 쓰는 중"],
   },
   {
     id: "muse", name: "뮤즈", img: "assets/chars/muse.png",
-    bubble: "#ECE0FA", ink: "#7B5AA6",
+    bubble: "#ECE0FA", ink: "#7B5AA6", bxm: 20,
     spots: [[59, 57], [56, 55], [63, 57]],
     roam: [[57, 66]],
     lines: ["초안 쓰는 중 ✍️", "디자인 다듬는 중", "커피 한 잔 ☕", "확인할게요!"],
   },
   {
     id: "stark", name: "스타크", img: "assets/chars/stark.png",
-    bubble: "#DCEBFB", ink: "#4C6E96",
+    bubble: "#DCEBFB", ink: "#4C6E96", bxm: 8,
     spots: [[40, 67], [38, 68], [43, 65]],
     roam: [[31, 49]],
     lines: ["코드 올렸어요", "빌드 돌리는 중", "버그 잡는 중", "잠깐 회의 중"],
   },
   {
     id: "odung", name: "오둥이", img: "assets/chars/odung.png",
-    bubble: "#DDF3E6", ink: "#3F7C5B",
+    bubble: "#DDF3E6", ink: "#3F7C5B", bxm: -14,
     spots: [[26, 71], [24, 69], [29, 73]],
     roam: [[63, 70]],
     lines: ["일정 정리 중", "차 한 잔 ☕", "보고 드릴게요", "확인 완료!"],
   },
   {
     id: "oting", name: "오팅이", img: "assets/chars/oting.png",
-    bubble: "#FFF3CF", ink: "#9A7A35",
+    bubble: "#FFF3CF", ink: "#9A7A35", bxm: 10,
     spots: [[47, 60], [49, 62], [44, 58]],
     roam: [[40, 75]],
     lines: ["할일 정리 중", "잠깐 쉬는 중~", "정리 완료!", "다음 할 일은?"],
   },
   {
     id: "oz", name: "오즈", img: "assets/chars/oz.png",
-    bubble: "#FFE6D2", ink: "#A2623B",
+    bubble: "#FFE6D2", ink: "#A2623B", bxm: 12,
     spots: [[35, 48], [33, 47], [37, 49]],
     roam: [[47, 74]],
     lines: ["달려갈게요!", "체크 완료!", "메모 중 📝", "같이 할까요?"],
@@ -1009,7 +1009,7 @@ function renderMapAssistants() {
   if (!mapRendered) {
     wrap.innerHTML = MAP_CHARS.map((c, i) => {
       const spot = c.spots[0];
-      const vars = "--bubble:" + c.bubble + ";--ink:" + c.ink +
+      const vars = "--bubble:" + c.bubble + ";--ink:" + c.ink + ";--bxm:" + (c.bxm || 0) + "px" +
         ";--dur:" + (3.2 + i * 0.27).toFixed(2) + "s;--delay:-" + (i * 0.43).toFixed(2) + "s";
       return (
         '<div class="map-char" data-char="' + c.id + '" style="left:' + spot[0] + "%;top:" + spot[1] +
