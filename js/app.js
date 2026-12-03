@@ -874,21 +874,21 @@ const MAP_CHARS = [
     id: "odung", name: "오둥이", img: "assets/chars/odung.png",
     bubble: "#DDF3E6", ink: "#3F7C5B",
     spots: [[26, 71], [24, 69], [29, 73]],
-    roam: [[46, 67]],
+    roam: [[63, 70]],
     lines: ["일정 정리 중", "차 한 잔 ☕", "보고 드릴게요", "확인 완료!"],
   },
   {
     id: "oting", name: "오팅이", img: "assets/chars/oting.png",
     bubble: "#FFF3CF", ink: "#9A7A35",
     spots: [[47, 60], [49, 62], [44, 58]],
-    roam: [[40, 73]],
+    roam: [[40, 75]],
     lines: ["할일 정리 중", "잠깐 쉬는 중~", "정리 완료!", "다음 할 일은?"],
   },
   {
     id: "oz", name: "오즈", img: "assets/chars/oz.png",
     bubble: "#FFE6D2", ink: "#A2623B",
     spots: [[36, 52], [33, 50], [38, 49]],
-    roam: [[35, 60]],
+    roam: [[47, 74]],
     lines: ["달려갈게요!", "체크 완료!", "메모 중 📝", "같이 할까요?"],
   },
 ];
@@ -928,13 +928,22 @@ function mapSay(c) {
   bubble.classList.add("pop");
 }
 
+function mapSpotFree(c, spot) {
+  return MAP_CHARS.every((o) => {
+    if (o.id === c.id) return true;
+    const s = mapState[o.id] && mapState[o.id].spot;
+    return !s || Math.abs(s[0] - spot[0]) > 6 || Math.abs(s[1] - spot[1]) > 5;
+  });
+}
+
 function mapMoveSome(force) {
   if (!mapMotionActive) return;
   const picks = MAP_CHARS.filter(() => force || Math.random() < 0.45).slice(0, 2);
   picks.forEach((c) => {
     const st = mapState[c.id];
-    const roam = c.roam && c.roam.length && Math.random() < 0.25;
-    const pool = roam ? c.roam : c.spots;
+    const roam = c.roam && c.roam.length && Math.random() < 0.12;
+    const pool = (roam ? c.roam : c.spots).filter((sp) => mapSpotFree(c, sp));
+    if (!pool.length) return;
     let idx = Math.floor(Math.random() * pool.length);
     if (pool.length > 1 && pool[idx] === st.spot) idx = (idx + 1) % pool.length;
     mapSetSpot(c, pool[idx]);
