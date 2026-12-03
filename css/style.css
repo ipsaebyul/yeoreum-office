@@ -366,10 +366,10 @@ body {
   transform: translate(-50%, -50%) scale(1.08);
   box-shadow: 0 8px 20px rgba(140, 105, 80, 0.3);
 }
-.pin-director { left: 72%; top: 16%; }
-.pin-meeting { left: 28%; top: 17%; }
-.pin-work { left: 34%; top: 43%; }
-.pin-lounge { left: 77%; top: 55%; }
+.pin-director { left: 73%; top: 16%; }
+.pin-meeting { left: 21%; top: 26%; }
+.pin-work { left: 38%; top: 48%; }
+.pin-lounge { left: 77%; top: 56%; }
 
 /* ---- 오피스 맵 캐릭터 (스프라이트 + 말풍선) ---- */
 .map-assistants { position: absolute; inset: 0; pointer-events: none; z-index: 3; }
@@ -1850,10 +1850,10 @@ select.status-pill::before { content: none; }
   .section-title { font-size: 16.5px; }
   .card { padding: 15px; }
   .map-frame { border-radius: 16px; }
-  .pin-director { left: 72%; top: 16%; }
-  .pin-meeting { left: 28%; top: 17%; }
-  .pin-work { left: 34%; top: 43%; }
-  .pin-lounge { left: 77%; top: 55%; }
+  .pin-director { left: 73%; top: 16%; }
+  .pin-meeting { left: 21%; top: 26%; }
+  .pin-work { left: 38%; top: 48%; }
+  .pin-lounge { left: 77%; top: 56%; }
   .map-char { --char-h: clamp(42px, 13.2vw, 58px); }
   .mc-bubble { font-size: 8.5px; padding: 2px 5px 3px; }
   .mc-name { font-size: 1.05em; }
