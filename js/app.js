@@ -13,6 +13,7 @@ const LS_PROFILE = "yeoreum-office-profile";
 const LS_VIEW = "yeoreum-office-meeting-view";
 const LS_DEBATE = "yeoreum-office-debate-open";
 const LS_DM = "yeoreum-office-dm-room";
+const LS_WORK_SUB = "yeoreum-office-work-sub";
 
 function resolveInitialProfile() {
   try {
@@ -51,7 +52,6 @@ const STATUS_DOT = { "대기중": "", "업무중": "busy", "회의중": "busy", 
 const MEMO_COLORS = ["pink", "sky", "sage", "butter", "cream"];
 const MEMO_COLOR_HEX = { pink: "#fbd7dc", sky: "#cfe8f5", sage: "#d9ecdc", butter: "#fbe8c2", cream: "#f7ead9" };
 const MEMO_COLOR_NAME = { pink: "분홍", sky: "하늘", sage: "세이지", butter: "버터", cream: "크림" };
-const PROJECT_STATUSES = ["기획중", "진행중", "검토중", "보류", "완료"];
 const TASK_COLUMNS = [
   { key: "todo", label: "할 일", cls: "col-todo" },
   { key: "doing", label: "진행 중", cls: "col-doing" },
@@ -61,11 +61,16 @@ const AVATAR_FALLBACK = {
   "혜민 님": { emoji: "👑", color: "#fde3e7", role: "여름이네 대표" },
   "준형 님": { emoji: "🌟", color: "#d6ebf8", role: "공동 운영" },
 };
+// 회의실 탭 안의 하위 채널 — 순서: 지휘 / 회의실 / 라운지 / 토론 / 1:1 대화
+// 지휘(director)는 채팅이 아니라 규칙 보드(rules)로 보여 줘요.
 const CHANNELS = [
-  { key: "meeting", name: "대회의실", emoji: "🏛️" },
-  { key: "director", name: "지휘실", emoji: "🎯" },
+  { key: "director", name: "지휘", emoji: "🎯", rules: true },
+  { key: "meeting", name: "회의실", emoji: "🏛️" },
   { key: "lounge", name: "라운지", emoji: "☕" },
 ];
+const RULES_CHANNEL = "director";
+const RULE_SCOPES = ["공통 규칙", "혜민 님 규칙", "준형 님 규칙"];
+const RULE_SCOPE_CLS = { "공통 규칙": "common", "혜민 님 규칙": "hyemin", "준형 님 규칙": "jun" };
 const DEBATE_KEY = "debate";
 const DM_VIEW = "dm";
 const DEBATE_STEPS = [
@@ -76,7 +81,9 @@ const DEBATE_STEPS = [
 const DEBATE_ALL = "@모두";
 
 /* ---------- 1. 상태 ---------- */
-const COLLECTIONS = ["meta", "assistants", "messages", "agenda", "projects", "memos", "tasks", "journals", "debates", "dmRooms", "dm"];
+// projects · memos는 화면에서 뺐어요(공용 메모장 탭 제거 · 작업실의 옛 프로젝트 보드 제거).
+// DB에 남아 있는 예전 데이터는 그대로 두고, 새로 구독하지도 않아요.
+const COLLECTIONS = ["meta", "assistants", "messages", "agenda", "rules", "tasks", "journals", "debates", "dmRooms", "dm"];
 let mode = "local";
 const PROFILE_EMAILS = {
   "혜민 님": "hyemin@yeoreum.local",
@@ -102,7 +109,7 @@ let dmLastCount = null;
 let activeDebateId = localStorage.getItem(LS_DEBATE) || "";
 let debateOpenAt = 0;
 const autoRevealTried = new Set();
-let projectFilter = "전체";
+let workSub = localStorage.getItem(LS_WORK_SUB) === "journals" ? "journals" : "tasks";
 let motionOn = localStorage.getItem(LS_MOTION) !== "off";
 let lastMessageCount = null;
 
@@ -399,18 +406,6 @@ function defaultData() {
     messages: {
       "m-welcome": { id: "m-welcome", channel: "meeting", from: "토르", text: "여름이네 비서실 문 열었어요! 🌷 필요한 건 언제든 말씀해 주세요.", ts: t - 52 * 60000 },
       "m-welcome-2": { id: "m-welcome-2", channel: "meeting", from: "준형님 비서", text: "연못 사이트 포인트 상점 초안 정리해서 작업실에 올려 둘게요.", ts: t - 38 * 60000 },
-      "m-director": { id: "m-director", channel: "director", from: "토르", text: "오늘 지휘실 안건은 ‘비서실 운영 규칙’이에요. 신호 주시면 바로 시작할게요.", ts: t - 26 * 60000 },
-    },
-    projects: {
-      "p-yeonmot": { id: "p-yeonmot", title: "연못 문파 사이트", status: "진행중", owner: "준형님 비서", memo: "포인트 적립 상점 + 싸이월드식 마이홈 아바타 꾸미기 기획", link: "", ts: t - 3 * 3600000 },
-      "p-office": { id: "p-office", title: "여름이네 비서실 세팅", status: "진행중", owner: "토르", memo: "6개 탭 · 오피스 맵 · Firebase 실시간 연동", link: "", ts: t - 2 * 3600000 },
-      "p-fukuoka": { id: "p-fukuoka", title: "후쿠오카 2박 3일 준비", status: "기획중", owner: "토르", memo: "2027년 설 전 평일 · 서준이 동반 일정과 식당 후보", link: "", ts: t - 30 * 3600000 },
-    },
-    memos: {
-      "memo-1": { id: "memo-1", text: "서준이 하원 후 옥구공원 산책 코스 🌳", color: "sage", pinned: true, ts: t - 5 * 3600000 },
-      "memo-2": { id: "memo-2", text: "연못 포인트 상점 아이디어 — 튤립 쿠폰, 출석 체크", color: "pink", pinned: false, ts: t - 4 * 3600000 },
-      "memo-3": { id: "memo-3", text: "비서실에 인스팅트 · 뮤즈 합류시키기", color: "sky", pinned: false, ts: t - 3 * 3600000 },
-      "memo-4": { id: "memo-4", text: "장보기: 보습 크림, 애호박 · 단호박", color: "butter", pinned: false, ts: t - 2 * 3600000 },
     },
     tasks: {
       "t-1": { id: "t-1", title: "오피스 맵 방 라벨 위치 다듬기", status: "doing", owner: "토르", ts: t - 40 * 60000 },
@@ -642,7 +637,7 @@ async function seedFirebaseIfEmpty() {
   const snap = await fb.mod.get(metaRef);
   if (snap.exists()) return;
   const seed = defaultData();
-  const order = ["assistants", "projects", "memos", "tasks", "agenda", "messages"];
+  const order = ["assistants", "tasks", "agenda", "messages"];
   for (const col of order) {
     if (seed[col]) {
       await fb.mod.set(fb.mod.ref(fb.db, NS + "/" + col), seed[col]);
@@ -756,6 +751,10 @@ function roleOf(name) {
 function channelOf(key) {
   return CHANNELS.find((c) => c.key === key) || CHANNELS[0];
 }
+// 지휘(director) 채널은 채팅 대신 규칙 보드를 보여 줘요.
+function rulesActive() {
+  return !debateMode && !dmMode && activeChannel === RULES_CHANNEL;
+}
 function setChannel(key, render) {
   if (key === DM_VIEW) {
     dmMode = true;
@@ -788,6 +787,7 @@ function setChannel(key, render) {
     renderDm();
     renderChat();
     renderDebate(true);
+    renderRules();
   }
 }
 function activeCount() {
@@ -798,10 +798,17 @@ function standbyCount() {
 }
 
 /* ---------- 9. 탭 ---------- */
-const TABS = ["map", "meeting", "work", "assistants", "memos", "tasks", "journals"];
+// 상단 탭은 4개 — 오피스 맵 / 비서현황 / 회의실 / 작업실
+const TABS = ["map", "assistants", "meeting", "work"];
 
-function switchTab(tab) {
+function currentTab() {
+  const active = $(".panel.active");
+  return active ? String(active.id || "").replace("panel-", "") : "";
+}
+
+function switchTab(tab, sub) {
   if (!TABS.includes(tab)) tab = "map";
+  const from = currentTab();
   $$(".tab").forEach((btn) => {
     const on = btn.dataset.tab === tab;
     btn.classList.toggle("active", on);
@@ -813,8 +820,30 @@ function switchTab(tab) {
   if (location.hash !== "#" + tab) {
     history.replaceState(null, "", "#" + tab);
   }
-  if (tab === "meeting") scrollChatToBottom(true);
+  // 작업실로 들어올 때는 할일 보드를 먼저 보여 줘요. (이미 작업실 안이면 보던 하위 탭 유지)
+  if (tab === "work") switchWorkSub(sub || (from === "work" ? workSub : "tasks"));
+  if (tab === "meeting") {
+    renderRules();
+    scrollChatToBottom(true);
+  }
   window.scrollTo({ top: 0, behavior: "smooth" });
+}
+
+// 작업실 하위 탭 — 할일 보드(기본) / 일지
+function switchWorkSub(sub, options = {}) {
+  workSub = sub === "journals" ? "journals" : "tasks";
+  $$("[data-work-sub]").forEach((btn) => {
+    const on = btn.dataset.workSub === workSub;
+    btn.classList.toggle("active", on);
+    btn.setAttribute("aria-selected", on ? "true" : "false");
+  });
+  const tasksView = $("#workViewTasks");
+  const journalsView = $("#workViewJournals");
+  if (tasksView) tasksView.hidden = workSub !== "tasks";
+  if (journalsView) journalsView.hidden = workSub !== "journals";
+  if (options.save !== false) {
+    try { localStorage.setItem(LS_WORK_SUB, workSub); } catch (err) { /* noop */ }
+  }
 }
 
 /* ---------- 10. 렌더: 오피스 맵 ---------- */
@@ -888,18 +917,28 @@ function renderSummary() {
   const wrap = $("#mapSummary");
   if (!wrap) return;
   const msgs = Object.values(cache.messages || {});
-  const lastMsg = msgs.sort((a, b) => tsNum(b.ts) - tsNum(a.ts))[0];
-  const lastTs = lastMsg ? tsNum(lastMsg.ts) : 0;
+  const lastTsOf = (channel) => {
+    let last = 0;
+    msgs.forEach((m) => {
+      if (!m || (m.channel || "meeting") !== channel) return;
+      const ts = tsNum(m.ts);
+      if (ts > last) last = ts;
+    });
+    return last;
+  };
   const agendaCount = Object.keys(cache.agenda || {}).length;
-  const doingProjects = Object.values(cache.projects || {}).filter((p) => p.status === "진행중").length;
-  const memoCount = Object.keys(cache.memos || {}).length;
+  const ruleCount = rulesList().length;
   const openTasks = Object.values(cache.tasks || {}).filter((t) => t.status !== "done").length;
+  const journalCount = Object.keys(cache.journals || {}).length;
+  const meetingTs = lastTsOf("meeting");
+  const directorTs = lastTsOf(RULES_CHANNEL);
+  const loungeTs = lastTsOf("lounge");
 
   const items = [
-    { emoji: "🏛️", bg: "#fdeef0", title: "대회의실", text: "안건 " + agendaCount + "개 · 최근 대화 " + (lastTs ? fmtRel(lastTs) : "없음"), time: lastTs ? fmtTime(lastTs) : "" },
-    { emoji: "📋", bg: "#e7f2f9", title: "작업실", text: "진행 중 프로젝트 " + doingProjects + "개", time: "" },
-    { emoji: "☕", bg: "#eaf3e6", title: "라운지", text: "포스트잇 " + memoCount + "장", time: "" },
-    { emoji: "✅", bg: "#fff2dd", title: "할일 보드", text: "남은 할 일 " + openTasks + "개", time: "" },
+    { emoji: "🎯", bg: "#f6effb", title: "지휘", text: "규칙 " + ruleCount + "개", time: directorTs ? fmtTime(directorTs) : "" },
+    { emoji: "🏛️", bg: "#fdeef0", title: "회의실", text: "안건 " + agendaCount + "개 · 최근 대화 " + (meetingTs ? fmtRel(meetingTs) : "없음"), time: meetingTs ? fmtTime(meetingTs) : "" },
+    { emoji: "📋", bg: "#e7f2f9", title: "작업실", text: "남은 할 일 " + openTasks + "개 · 일지 " + journalCount + "편", time: "" },
+    { emoji: "☕", bg: "#eaf3e6", title: "라운지", text: "최근 대화 " + (loungeTs ? fmtRel(loungeTs) : "없음"), time: loungeTs ? fmtTime(loungeTs) : "" },
   ];
 
   wrap.innerHTML = items
@@ -940,6 +979,8 @@ function renderChatFrom() {
       line.textContent = "💌 1:1 대화 · " + (room ? dmRoomTitle(room) : "방을 골라 주세요");
     } else if (debateMode) {
       line.textContent = "🗣️ 토론 · 비서 " + debateParticipants().length + "명 · 1단 → 2단 → 3단";
+    } else if (rulesActive()) {
+      line.textContent = "🎯 지휘 · 규칙 " + rulesList().length + "개";
     } else {
       const ch = channelOf(activeChannel);
       line.textContent = ch.emoji + " " + ch.name + " · ON " + activeCount() + "명";
@@ -948,9 +989,11 @@ function renderChatFrom() {
   const chatView = $("#chatView");
   const debateView = $("#debateView");
   const dmView = $("#dmView");
-  if (chatView) chatView.hidden = debateMode || dmMode;
+  const rulesView = $("#rulesView");
+  if (chatView) chatView.hidden = debateMode || dmMode || rulesActive();
   if (debateView) debateView.hidden = !debateMode;
   if (dmView) dmView.hidden = !dmMode;
+  if (rulesView) rulesView.hidden = !rulesActive();
 
   const names = peopleNames();
   if (!names.includes(chatFromValue)) chatFromValue = names[0] || "혜민 님";
@@ -1883,52 +1926,66 @@ function openDmRoomForm() {
   });
 }
 
-/* ---------- 12. 렌더: 작업실 ---------- */
-function renderProjectFilters() {
-  const wrap = $("#projectFilters");
-  if (!wrap) return;
-  const present = PROJECT_STATUSES.filter((s) => Object.values(cache.projects || {}).some((p) => p.status === s));
-  const options = ["전체"].concat(present);
-  if (!options.includes(projectFilter)) projectFilter = "전체";
-  wrap.innerHTML = options
-    .map((s) => '<button type="button" class="filter-chip' + (s === projectFilter ? " active" : "") + '" data-project-filter="' + esc(s) + '">' + esc(s) + "</button>")
-    .join("");
+/* ---------- 12. 렌더: 🎯 지휘 — 규칙 보드 ---------- */
+// 규칙은 yeoreum-office/rules에 쌓여요. 비서들이 REST로 직접 쓸 때를 대비해
+// title/text/body/from 처럼 다른 이름으로 들어온 칸도 함께 받아 줍니다.
+function ruleScope(rule) {
+  const raw = String((rule && (rule.scope || rule.target || rule.category)) || "");
+  if (RULE_SCOPES.includes(raw)) return raw;
+  if (/준형/.test(raw)) return "준형 님 규칙";
+  if (/혜민/.test(raw)) return "혜민 님 규칙";
+  return "공통 규칙";
 }
-
-function renderProjects() {
-  renderProjectFilters();
-  const grid = $("#projectGrid");
-  if (!grid) return;
-  let list = Object.values(cache.projects || {}).sort((a, b) => (b.ts || 0) - (a.ts || 0));
-  if (projectFilter !== "전체") list = list.filter((p) => p.status === projectFilter);
-
+function ruleTitle(rule) {
+  return String((rule && (rule.title || rule.name || rule.heading)) || "제목 없는 규칙");
+}
+function ruleBody(rule) {
+  return String((rule && (rule.text || rule.body || rule.rule || rule.content)) || "");
+}
+function ruleAuthor(rule) {
+  return String((rule && (rule.author || rule.writer || rule.from)) || "");
+}
+function ruleTs(rule) {
+  return tsNum((rule && (rule.ts || rule.updatedAt || rule.createdAt)) || 0);
+}
+function rulesList() {
+  return Object.entries(cache.rules || {})
+    .filter(([, v]) => v && typeof v === "object")
+    .map(([key, v]) => Object.assign({}, v, { id: v.id || key }))
+    .sort((a, b) => ruleTs(b) - ruleTs(a));
+}
+function ruleCardHtml(rule) {
+  const scope = ruleScope(rule);
+  const cls = RULE_SCOPE_CLS[scope] || "common";
+  const ts = ruleTs(rule);
+  const author = ruleAuthor(rule);
+  return (
+    '<article class="rule-card scope-' + cls + '">' +
+    '<div class="rule-head">' +
+    '<div class="rule-meta">' +
+    '<span class="rule-badge">' + esc(scope) + "</span>" +
+    (ts ? '<span class="rule-date">' + esc(dayKey(ts)) + " " + esc(fmtTime(ts)) + "</span>" : "") +
+    (author ? '<span class="rule-author">작성: ' + esc(author) + "</span>" : "") +
+    "</div>" +
+    '<div class="rule-actions">' +
+    '<button class="btn ghost tiny" type="button" data-rule-edit="' + esc(rule.id) + '">✏️ 편집</button>' +
+    '<button class="btn ghost tiny" type="button" data-rule-del="' + esc(rule.id) + '" aria-label="규칙 삭제" title="규칙 삭제">🗑</button>' +
+    "</div></div>" +
+    '<h3 class="rule-title">' + esc(ruleTitle(rule)) + "</h3>" +
+    '<p class="rule-text">' + esc(ruleBody(rule)) + "</p>" +
+    "</article>"
+  );
+}
+function renderRules() {
+  const listEl = $("#ruleList");
+  if (!listEl) return;
+  const list = rulesList();
   if (!list.length) {
-    grid.innerHTML = '<div class="empty-hint">아직 카드가 없어요. 새 프로젝트를 추가해 보세요.</div>';
+    listEl.innerHTML =
+      '<div class="rule-empty">🎯 아직 적어 둔 규칙이 없어요.<br />+ 규칙 추가로 비서실 모두가 지킬 약속을 하나씩 남겨 보세요. 비서들도 이 보드(<code>yeoreum-office/rules</code>)를 그대로 읽어 갑니다.</div>';
     return;
   }
-
-  grid.innerHTML = list
-    .map((p) => {
-      const link = p.link
-        ? '<a href="' + esc(safeUrl(p.link)) + '" target="_blank" rel="noopener">🔗 링크 열기</a>'
-        : "";
-      return (
-        '<article class="project-card">' +
-        '<div class="project-top"><h3 class="project-title">' + esc(p.title) + '</h3>' +
-        '<span class="card-badge st-' + esc(p.status) + '">' + esc(p.status) + "</span></div>" +
-        (p.memo ? '<p class="project-memo">' + esc(p.memo) + "</p>" : "") +
-        '<div class="project-meta">' +
-        (p.owner ? '<span class="owner-chip">👤 ' + esc(p.owner) + "</span>" : "") +
-        '<span>' + esc(fmtRel(p.ts)) + " 업데이트</span>" +
-        '</div>' +
-        (link ? '<div class="project-link">' + link + "</div>" : "") +
-        '<div class="project-actions">' +
-        '<button type="button" class="btn ghost tiny" data-project-edit="' + esc(p.id) + '">✏️ 편집</button>' +
-        '<button type="button" class="btn ghost tiny danger" data-project-del="' + esc(p.id) + '">🗑 삭제</button>' +
-        "</div></article>"
-      );
-    })
-    .join("");
+  listEl.innerHTML = list.map(ruleCardHtml).join("");
 }
 
 /* ---------- 13. 렌더: 비서현황 ---------- */
@@ -1961,37 +2018,7 @@ function renderAssistants() {
     .join("");
 }
 
-/* ---------- 14. 렌더: 메모장 ---------- */
-function renderMemos() {
-  const grid = $("#memoGrid");
-  if (!grid) return;
-  const list = Object.values(cache.memos || {}).sort((a, b) => {
-    if (!!b.pinned !== !!a.pinned) return b.pinned ? 1 : -1;
-    return (b.ts || 0) - (a.ts || 0);
-  });
-  if (!list.length) {
-    grid.innerHTML = '<div class="empty-hint">아직 메모가 없어요. + 메모 추가로 생각을 붙여 두세요.</div>';
-    return;
-  }
-  grid.innerHTML = list
-    .map((m) => {
-      const color = MEMO_COLORS.includes(m.color) ? m.color : "pink";
-      return (
-        '<article class="memo color-' + color + (m.pinned ? " pinned" : "") + '">' +
-        (m.pinned ? '<span class="pin-flag" aria-hidden="true">📌</span>' : "") +
-        '<p class="memo-text">' + esc(m.text) + "</p>" +
-        '<div class="memo-foot"><span class="memo-time">' + esc(fmtRel(m.ts)) + "</span>" +
-        '<span class="memo-tools">' +
-        '<button type="button" data-memo-pin="' + esc(m.id) + '" aria-label="고정 전환" title="고정">📌</button>' +
-        '<button type="button" data-memo-edit="' + esc(m.id) + '" aria-label="메모 편집" title="편집">✏️</button>' +
-        '<button type="button" data-memo-del="' + esc(m.id) + '" aria-label="메모 삭제" title="삭제">🗑</button>' +
-        "</span></div></article>"
-      );
-    })
-    .join("");
-}
-
-/* ---------- 14-2. 렌더: 일지 ---------- */
+/* ---------- 14. 렌더: 일지 ---------- */
 function renderJournals() {
   const listEl = $("#journalList");
   if (!listEl) return;
@@ -2200,53 +2227,31 @@ function openAssistantForm(assistant) {
   });
 }
 
-function openProjectForm(project) {
-  const isNew = !project;
+function openRuleForm(rule) {
+  const isNew = !rule;
+  const authorDefault = activeProfile || "혜민 님";
   openForm({
-    title: isNew ? "새 프로젝트" : "프로젝트 편집",
+    title: isNew ? "규칙 추가" : "규칙 편집",
     fields: [
-      { name: "title", label: "프로젝트 이름", value: project ? project.title : "", placeholder: "예: 연못 문파 사이트", required: true, maxLength: 60 },
-      { name: "status", label: "진행 상태", type: "select", options: PROJECT_STATUSES, value: project ? project.status : "기획중" },
-      { name: "owner", label: "담당 비서", type: "select", options: [""].concat(peopleNames()), value: project ? project.owner || "" : "" },
-      { name: "memo", label: "메모", type: "textarea", value: project ? project.memo : "", placeholder: "무엇을 하는 프로젝트인지 적어 두세요", rows: 3, maxLength: 300 },
-      { name: "link", label: "링크 (선택)", value: project ? project.link : "", placeholder: "https://", maxLength: 300 },
+      { name: "scope", label: "구분", type: "select", options: RULE_SCOPES, value: rule ? ruleScope(rule) : "공통 규칙" },
+      { name: "title", label: "규칙 제목", value: rule ? ruleTitle(rule) : "", placeholder: "예: 결제·예약은 꼭 승인받고 진행", required: true, maxLength: 80 },
+      { name: "author", label: "작성자", type: "select", options: peopleNames(), value: rule ? ruleAuthor(rule) || authorDefault : authorDefault },
+      { name: "text", label: "규칙 내용", type: "textarea", value: rule ? ruleBody(rule) : "", placeholder: "비서실 모두가 지킬 약속을 편하게 적어 주세요", required: true, rows: 6, maxLength: 2000 },
     ],
     onSubmit: async (values) => {
-      const payload = {
-        id: project ? project.id : uid("p"),
-        title: values.title || "새 프로젝트",
-        status: values.status || "기획중",
-        owner: values.owner || "",
-        memo: values.memo || "",
-        link: values.link || "",
-        ts: Date.now(),
-      };
-      await dbSet("projects", payload.id, payload);
-      closeForm();
-      toast("프로젝트 카드를 저장했어요");
-    },
-  });
-}
-
-function openMemoForm(memo) {
-  const isNew = !memo;
-  openForm({
-    title: isNew ? "새 메모" : "메모 편집",
-    fields: [
-      { name: "text", label: "메모 내용", type: "textarea", value: memo ? memo.text : "", placeholder: "떠오른 생각을 적어 두세요", required: true, rows: 4, maxLength: 400 },
-      { name: "color", label: "색", type: "color", value: memo ? memo.color : "pink" },
-    ],
-    onSubmit: async (values) => {
-      const payload = {
-        id: memo ? memo.id : uid("memo"),
+      const now = Date.now();
+      const payload = Object.assign({}, rule || {}, {
+        id: rule ? rule.id : uid("r"),
+        scope: RULE_SCOPES.includes(values.scope) ? values.scope : "공통 규칙",
+        title: values.title || "제목 없는 규칙",
         text: values.text || "",
-        color: MEMO_COLORS.includes(values.color) ? values.color : "pink",
-        pinned: memo ? !!memo.pinned : false,
-        ts: memo ? memo.ts : Date.now(),
-      };
-      await dbSet("memos", payload.id, payload);
+        author: values.author || authorDefault,
+        ts: rule ? ruleTs(rule) : now,
+        updatedAt: now,
+      });
+      await dbSet("rules", payload.id, payload);
       closeForm();
-      toast("메모를 저장했어요");
+      toast(isNew ? "규칙을 추가했어요" : "규칙을 저장했어요");
     },
   });
 }
@@ -2305,10 +2310,13 @@ function openTaskForm(task, presetStatus) {
 function bindEvents() {
   // 탭
   $$(".tab").forEach((btn) => btn.addEventListener("click", () => switchTab(btn.dataset.tab)));
+  $$("[data-work-sub]").forEach((btn) =>
+    btn.addEventListener("click", () => switchWorkSub(btn.dataset.workSub))
+  );
   $$("[data-goto]").forEach((btn) =>
     btn.addEventListener("click", () => {
       if (btn.dataset.channel) setChannel(btn.dataset.channel, true);
-      switchTab(btn.dataset.goto);
+      switchTab(btn.dataset.goto, btn.dataset.workSub || "");
     })
   );
 
@@ -2523,6 +2531,31 @@ function bindEvents() {
     });
   }
 
+  // 🎯 지휘 — 규칙 보드
+  const addRule = $("#addRule");
+  if (addRule) addRule.addEventListener("click", () => openRuleForm(null));
+  const ruleList = $("#ruleList");
+  if (ruleList) {
+    ruleList.addEventListener("click", async (event) => {
+      const edit = event.target.closest("[data-rule-edit]");
+      if (edit) {
+        const id = edit.dataset.ruleEdit;
+        const found = (cache.rules || {})[id];
+        if (found) openRuleForm(Object.assign({ id }, found));
+        return;
+      }
+      const del = event.target.closest("[data-rule-del]");
+      if (del) {
+        const id = del.dataset.ruleDel;
+        const found = (cache.rules || {})[id];
+        if (found && confirm("‘" + ruleTitle(found) + "’ 규칙을 지울까요?")) {
+          await dbRemove("rules", id);
+          toast("규칙을 지웠어요");
+        }
+      }
+    });
+  }
+
   // 비서
   const addAssistant = $("#addAssistant");
   if (addAssistant) addAssistant.addEventListener("click", () => openAssistantForm(null));
@@ -2553,42 +2586,6 @@ function bindEvents() {
     });
   }
 
-  // 프로젝트
-  const addProject = $("#addProject");
-  if (addProject) addProject.addEventListener("click", () => openProjectForm(null));
-  const projectGrid = $("#projectGrid");
-  if (projectGrid) {
-    projectGrid.addEventListener("click", async (event) => {
-      const edit = event.target.closest("[data-project-edit]");
-      if (edit) {
-        const found = cache.projects[edit.dataset.projectEdit];
-        if (found) openProjectForm(found);
-        return;
-      }
-      const del = event.target.closest("[data-project-del]");
-      if (del) {
-        const found = cache.projects[del.dataset.projectDel];
-        if (found && confirm("‘" + found.title + "’ 카드를 삭제할까요?")) {
-          await dbRemove("projects", found.id);
-          toast("카드를 삭제했어요");
-        }
-      }
-    });
-  }
-  const filters = $("#projectFilters");
-  if (filters) {
-    filters.addEventListener("click", (event) => {
-      const chip = event.target.closest("[data-project-filter]");
-      if (!chip) return;
-      projectFilter = chip.dataset.projectFilter;
-      renderProjects();
-    });
-  }
-
-  // 메모
-  const addMemo = $("#addMemo");
-  if (addMemo) addMemo.addEventListener("click", () => openMemoForm(null));
-
   // 일지
   const addJournal = $("#addJournal");
   if (addJournal) addJournal.addEventListener("click", () => openJournalForm(null));
@@ -2608,32 +2605,6 @@ function bindEvents() {
       }
     });
   }
-  const memoGrid = $("#memoGrid");
-  if (memoGrid) {
-    memoGrid.addEventListener("click", async (event) => {
-      const pin = event.target.closest("[data-memo-pin]");
-      if (pin) {
-        const found = cache.memos[pin.dataset.memoPin];
-        if (found) await dbUpdate("memos", found.id, { pinned: !found.pinned });
-        return;
-      }
-      const edit = event.target.closest("[data-memo-edit]");
-      if (edit) {
-        const found = cache.memos[edit.dataset.memoEdit];
-        if (found) openMemoForm(found);
-        return;
-      }
-      const del = event.target.closest("[data-memo-del]");
-      if (del) {
-        const found = cache.memos[del.dataset.memoDel];
-        if (found && confirm("이 메모를 지울까요?")) {
-          await dbRemove("memos", found.id);
-          toast("메모를 지웠어요");
-        }
-      }
-    });
-  }
-
   // 할일
   const addTask = $("#addTask");
   if (addTask) addTask.addEventListener("click", () => openTaskForm(null, "todo"));
@@ -2903,9 +2874,8 @@ function registerRenderers() {
     renderChatFrom();
     renderChat();
     renderAgenda();
-    renderProjects();
+    renderRules();
     renderAssistants();
-    renderMemos();
     renderTasks();
     renderJournals();
     renderDebate();
