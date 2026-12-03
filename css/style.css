@@ -345,7 +345,7 @@ body {
 
 .room-pin {
   position: absolute;
-  z-index: 6;
+  z-index: 40;
   transform: translate(-50%, -50%);
   font-family: inherit;
   font-size: 11.5px;
@@ -1863,7 +1863,7 @@ select.status-pill::before { content: none; }
   .room-pin { font-size: 10.5px; padding: 3px 8px; }
   .pin-director { left: 80%; top: 15%; }
   .pin-meeting { left: 30%; top: 15%; }
-  .pin-work { left: 21%; top: 49%; }
+  .pin-work { left: 16%; top: 44%; }
   .pin-lounge { left: 77%; top: 57%; }
   .chat-window { height: 42vh; }
   .msg { max-width: 94%; }
