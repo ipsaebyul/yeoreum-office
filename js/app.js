@@ -847,17 +847,117 @@ function switchWorkSub(sub, options = {}) {
 }
 
 /* ---------- 10. 렌더: 오피스 맵 ---------- */
-const BADGE_SLOTS = [
-  { left: 26, top: 32 },
-  { left: 70, top: 31 },
-  { left: 21, top: 67 },
-  { left: 41, top: 60 },
-  { left: 60, top: 53 },
-  { left: 79, top: 81 },
-  { left: 60, top: 82 },
-  { left: 88, top: 52 },
-  { left: 32, top: 85 },
+// 오피스 맵에 사는 비서 6명 — 스프라이트 · 말불선 색 · 자리(발끝 기준 %) · 하는 말
+const MAP_CHARS = [
+  {
+    id: "tor", name: "토르", img: "assets/chars/tor.png",
+    bubble: "#FFE0EA", ink: "#A2556E",
+    spots: [[24, 46], [27, 56], [31, 52]],
+    roam: [[67, 76]],
+    lines: ["열일 중!", "검수 완료~", "확인할게요!", "정리 중이에요", "보고서 쓰는 중"],
+  },
+  {
+    id: "muse", name: "뮤즈", img: "assets/chars/muse.png",
+    bubble: "#ECE0FA", ink: "#7B5AA6",
+    spots: [[67, 49], [62, 53], [73, 51]],
+    roam: [[70, 74]],
+    lines: ["초안 쓰는 중 ✍️", "디자인 다듬는 중", "커피 한 잔 ☕", "확인할게요!"],
+  },
+  {
+    id: "stark", name: "스타크", img: "assets/chars/stark.png",
+    bubble: "#DCEBFB", ink: "#4C6E96",
+    spots: [[40, 66], [36, 70], [47, 62]],
+    roam: [[30, 50]],
+    lines: ["코드 올렸어요", "빌드 돌리는 중", "버그 잡는 중", "잠깐 회의 중"],
+  },
+  {
+    id: "odung", name: "오둥이", img: "assets/chars/odung.png",
+    bubble: "#DDF3E6", ink: "#3F7C5B",
+    spots: [[26, 73], [23, 67], [30, 76]],
+    roam: [[44, 53]],
+    lines: ["일정 정리 중", "차 한 잔 ☕", "보고 드릴게요", "확인 완료!"],
+  },
+  {
+    id: "oting", name: "오팅이", img: "assets/chars/oting.png",
+    bubble: "#FFF3CF", ink: "#9A7A35",
+    spots: [[56, 59], [59, 64], [51, 56]],
+    roam: [[72, 72]],
+    lines: ["할일 정리 중", "잠깐 쉬는 중~", "정리 완료!", "다음 할 일은?"],
+  },
+  {
+    id: "oz", name: "오즈", img: "assets/chars/oz.png",
+    bubble: "#FFE6D2", ink: "#A2623B",
+    spots: [[43, 51], [45, 43], [40, 57]],
+    roam: [[38, 66]],
+    lines: ["달려갈게요!", "체크 완료!", "메모 중 📝", "같이 할까요?"],
+  },
 ];
+
+const MAP_MOVE_MS = 4600;
+const MAP_TALK_MS = 3600;
+const mapState = {};
+const mapTimers = { move: 0, talk: 0 };
+let mapRendered = false;
+let mapMotionActive = false;
+
+function mapCharEl(id) {
+  const wrap = $("#mapAssistants");
+  return wrap ? wrap.querySelector('.map-char[data-char="' + id + '"]') : null;
+}
+
+function mapSetSpot(c, spot) {
+  const el = mapCharEl(c.id);
+  if (!el || !spot) return;
+  el.style.left = spot[0] + "%";
+  el.style.top = spot[1] + "%";
+  el.style.zIndex = String(4 + Math.round(spot[1] / 4));
+  mapState[c.id].spot = spot;
+}
+
+function mapSay(c) {
+  const el = mapCharEl(c.id);
+  if (!el) return;
+  const bubble = el.querySelector(".mc-bubble");
+  const text = el.querySelector(".mc-text");
+  if (!bubble || !text) return;
+  const st = mapState[c.id];
+  st.line = (st.line + 1 + Math.floor(Math.random() * (c.lines.length - 1))) % c.lines.length;
+  text.textContent = c.lines[st.line];
+  bubble.classList.remove("pop");
+  void bubble.offsetWidth; // 애니메이션 재생을 위한 리플로우
+  bubble.classList.add("pop");
+}
+
+function mapMoveSome(force) {
+  if (!mapMotionActive) return;
+  const picks = MAP_CHARS.filter(() => force || Math.random() < 0.45).slice(0, 2);
+  picks.forEach((c) => {
+    const st = mapState[c.id];
+    const roam = c.roam && c.roam.length && Math.random() < 0.25;
+    const pool = roam ? c.roam : c.spots;
+    let idx = Math.floor(Math.random() * pool.length);
+    if (pool.length > 1 && pool[idx] === st.spot) idx = (idx + 1) % pool.length;
+    mapSetSpot(c, pool[idx]);
+    if (Math.random() < 0.4) mapSay(c);
+  });
+}
+
+function syncMapMotion() {
+  const reduce = !!(window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches);
+  const shouldRun = mapRendered && motionOn && !reduce;
+  if (shouldRun === mapMotionActive) return;
+  mapMotionActive = shouldRun;
+  window.clearInterval(mapTimers.move);
+  window.clearInterval(mapTimers.talk);
+  mapTimers.move = 0;
+  mapTimers.talk = 0;
+  if (!shouldRun) return;
+  mapTimers.move = window.setInterval(() => mapMoveSome(false), MAP_MOVE_MS);
+  mapTimers.talk = window.setInterval(() => {
+    MAP_CHARS.forEach((c) => { if (Math.random() < 0.55) mapSay(c); });
+  }, MAP_TALK_MS);
+  window.setTimeout(() => mapMoveSome(false), 1600);
+}
 
 function renderHero() {
   const list = assistantList();
@@ -891,26 +991,33 @@ function renderHero() {
     toggle.setAttribute("aria-pressed", motionOn ? "true" : "false");
   }
   if (frame) frame.classList.toggle("motion-on", motionOn);
+  syncMapMotion();
 }
 
 function renderMapAssistants() {
   const wrap = $("#mapAssistants");
   if (!wrap) return;
-  const list = assistantList();
-  wrap.innerHTML = list
-    .slice(0, BADGE_SLOTS.length)
-    .map((a, i) => {
-      const slot = BADGE_SLOTS[i % BADGE_SLOTS.length];
-      const dotCls = STATUS_DOT[a.status] || "";
+  if (!mapRendered) {
+    wrap.innerHTML = MAP_CHARS.map((c, i) => {
+      const spot = c.spots[0];
+      const vars = "--bubble:" + c.bubble + ";--ink:" + c.ink +
+        ";--dur:" + (3.2 + i * 0.27).toFixed(2) + "s;--delay:-" + (i * 0.43).toFixed(2) + "s";
       return (
-        '<div class="assistant-badge" style="left:' + slot.left + "%;top:" + slot.top + '%">' +
-        '<span class="ab-emoji" style="background:' + esc(a.color || "#f6e4cf") + '">' + esc(a.emoji || "🧸") + "</span>" +
-        '<span class="ab-name">' + esc(a.name) + "</span>" +
-        '<span class="ab-dot ' + dotCls + '"></span>' +
+        '<div class="map-char" data-char="' + c.id + '" style="left:' + spot[0] + "%;top:" + spot[1] +
+        "%;z-index:" + (4 + Math.round(spot[1] / 4)) + ";" + vars + '">' +
+        '<div class="mc-bubble" role="presentation">' +
+        '<span class="mc-name">' + esc(c.name) + "</span>" +
+        '<span class="mc-text">' + esc(c.lines[i % c.lines.length]) + "</span>" +
+        "</div>" +
+        '<div class="mc-body"><img class="mc-img" src="' + esc(c.img) + '" alt="' + esc(c.name) +
+        ' 캐릭터" loading="eager" decoding="async" draggable="false" /></div>' +
         "</div>"
       );
-    })
-    .join("");
+    }).join("");
+    MAP_CHARS.forEach((c, i) => { mapState[c.id] = { spot: c.spots[0], line: i % c.lines.length }; });
+    mapRendered = true;
+  }
+  syncMapMotion();
 }
 
 function renderSummary() {

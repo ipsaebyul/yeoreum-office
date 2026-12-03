@@ -345,6 +345,7 @@ body {
 
 .room-pin {
   position: absolute;
+  z-index: 6;
   transform: translate(-50%, -50%);
   font-family: inherit;
   font-size: 11.5px;
@@ -365,57 +366,100 @@ body {
   transform: translate(-50%, -50%) scale(1.08);
   box-shadow: 0 8px 20px rgba(140, 105, 80, 0.3);
 }
-.pin-director { left: 69%; top: 15%; }
-.pin-meeting { left: 25%; top: 14%; }
-.pin-work { left: 44%; top: 44%; }
-.pin-lounge { left: 74%; top: 69%; }
+.pin-director { left: 72%; top: 16%; }
+.pin-meeting { left: 28%; top: 17%; }
+.pin-work { left: 34%; top: 43%; }
+.pin-lounge { left: 77%; top: 55%; }
 
-.map-assistants { position: absolute; inset: 0; pointer-events: none; }
+/* ---- 오피스 맵 캐릭터 (스프라이트 + 말풍선) ---- */
+.map-assistants { position: absolute; inset: 0; pointer-events: none; z-index: 3; }
 
-.assistant-badge {
+/* 캐릭터는 발끝(left,top)을 기준으로 놓고, 움직일 때 left/top이 부드럽게 흘러가요. */
+.map-char {
+  --char-h: clamp(46px, 5.6vw, 74px);
   position: absolute;
-  transform: translate(-50%, -50%);
-  display: inline-flex;
-  align-items: center;
-  gap: 5px;
-  background: rgba(255, 255, 255, 0.96);
-  border: 1px solid #fff;
-  border-radius: 999px;
-  padding: 3px 9px 3px 3px;
-  font-size: 10.5px;
-  color: #6b4f45;
-  box-shadow: 0 6px 16px rgba(140, 105, 80, 0.24);
-  white-space: nowrap;
+  transform: translate(-50%, -100%);
+  transition: left 2.4s ease-in-out, top 2.4s ease-in-out;
+  will-change: left, top;
+  z-index: 5;
 }
-.assistant-badge .ab-emoji {
-  width: 22px; height: 22px;
-  border-radius: 50%;
-  display: grid; place-items: center;
-  font-size: 13px;
-  background: #f6e9d8;
-}
-.assistant-badge .ab-name { font-weight: 700; }
-.assistant-badge .ab-dot {
-  width: 6px; height: 6px;
-  border-radius: 50%;
-  background: #7cc39a;
-  box-shadow: 0 0 0 3px rgba(124, 195, 154, 0.2);
-  margin-left: 1px;
-}
-.assistant-badge .ab-dot.rest { background: #d8c3a8; box-shadow: 0 0 0 3px rgba(216, 195, 168, 0.22); }
-.assistant-badge .ab-dot.busy { background: #f0a0aa; box-shadow: 0 0 0 3px rgba(240, 160, 170, 0.22); }
 
-.motion-on .assistant-badge {
-  animation: bob 3.6s ease-in-out infinite;
+.mc-body {
+  position: relative;
+  display: flex;
+  justify-content: center;
+  transform-origin: 50% 100%;
+  animation: charBob var(--dur, 3.6s) ease-in-out infinite;
+  animation-delay: var(--delay, 0s);
+  filter: drop-shadow(0 5px 4px rgba(158, 118, 96, 0.2));
 }
-.motion-on .assistant-badge:nth-child(2n) { animation-duration: 4.4s; animation-delay: -1.4s; }
-.motion-on .assistant-badge:nth-child(3n) { animation-duration: 5.2s; animation-delay: -2.2s; }
-@keyframes bob {
-  0%, 100% { transform: translate(-50%, -50%) translateY(0); }
-  50% { transform: translate(-50%, -50%) translateY(-6px); }
+.mc-img {
+  height: var(--char-h, 64px);
+  width: auto;
+  display: block;
+  -webkit-user-select: none;
+  user-select: none;
+  -webkit-user-drag: none;
 }
+@keyframes charBob {
+  0%, 100% { transform: translateY(0) rotate(0deg); }
+  30% { transform: translateY(-2px) rotate(-1.4deg); }
+  60% { transform: translateY(0) rotate(0deg); }
+  80% { transform: translateY(-1px) rotate(1.4deg); }
+}
+
+/* 캐릭터 위 말풍선 — 비서마다 다른 파스텔 색 */
+.mc-bubble {
+  position: absolute;
+  left: 50%;
+  bottom: calc(100% - 3px);
+  transform: translateX(-50%);
+  background: var(--bubble, #ffe0ea);
+  color: var(--ink, #8a5a68);
+  border: 1.5px solid rgba(255, 255, 255, 0.95);
+  border-radius: 12px;
+  padding: 3px 7px 4px;
+  box-shadow: 0 4px 10px rgba(150, 110, 95, 0.16);
+  text-align: center;
+  white-space: nowrap;
+  font-size: clamp(8.5px, 0.82vw, 10.5px);
+  line-height: 1.3;
+  z-index: 2;
+}
+.mc-bubble::after {
+  content: "";
+  position: absolute;
+  top: 100%;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 0;
+  height: 0;
+  border: 5px solid transparent;
+  border-top-color: var(--bubble, #ffe0ea);
+  margin-top: -1px;
+}
+.mc-name {
+  display: block;
+  font-weight: 800;
+  font-size: 1.06em;
+  letter-spacing: -0.02em;
+}
+.mc-text {
+  display: block;
+  font-size: 0.92em;
+  opacity: 0.88;
+}
+.mc-bubble.pop { animation: bubblePop 0.36s ease; }
+@keyframes bubblePop {
+  0% { transform: translateX(-50%) scale(0.86); opacity: 0.45; }
+  100% { transform: translateX(-50%) scale(1); opacity: 1; }
+}
+
+.map-frame:not(.motion-on) .mc-body { animation: none; }
+.map-frame:not(.motion-on) .map-char { transition: none; }
 @media (prefers-reduced-motion: reduce) {
-  .motion-on .assistant-badge { animation: none; }
+  .mc-body { animation: none; }
+  .map-char { transition: none; }
   .panel { animation: none; }
 }
 
@@ -1736,8 +1780,7 @@ select.status-pill::before { content: none; }
 
   .room-pin { font-size: 13px; padding: 6px 14px; }
   .room-legend { grid-template-columns: repeat(4, 1fr); }
-  .assistant-badge { font-size: 12px; padding: 4px 12px 4px 4px; }
-  .assistant-badge .ab-emoji { width: 26px; height: 26px; font-size: 15px; }
+  .mc-bubble { font-size: 9px; padding: 2px 6px 3px; border-radius: 10px; }
 
   .lounge-banner { grid-template-columns: 1.05fr 1fr; }
   .lounge-media { min-height: 200px; }
@@ -1807,31 +1850,24 @@ select.status-pill::before { content: none; }
   .section-title { font-size: 16.5px; }
   .card { padding: 15px; }
   .map-frame { border-radius: 16px; }
-  .pin-director { left: 69%; top: 15%; }
-  .pin-meeting { left: 25%; top: 14%; }
-  .pin-work { left: 44%; top: 44%; }
-  .pin-lounge { left: 74%; top: 69%; }
+  .pin-director { left: 72%; top: 16%; }
+  .pin-meeting { left: 28%; top: 17%; }
+  .pin-work { left: 34%; top: 43%; }
+  .pin-lounge { left: 77%; top: 55%; }
+  .map-char { --char-h: clamp(42px, 13.2vw, 58px); }
+  .mc-bubble { font-size: 8.5px; padding: 2px 5px 3px; }
+  .mc-name { font-size: 1.05em; }
   .chat-window { height: 42vh; }
   .msg { max-width: 94%; }
 }
 
 @media (max-width: 600px) {
-  .assistant-badge {
-    padding: 2px;
-    gap: 0;
-    border-radius: 999px;
+  .mc-bubble {
+    padding: 2px 5px 3px;
+    border-radius: 10px;
+    font-size: 8.5px;
   }
-  .assistant-badge .ab-name { display: none; }
-  .assistant-badge .ab-emoji { width: 27px; height: 27px; font-size: 15px; }
-  .assistant-badge .ab-dot {
-    position: absolute;
-    right: -1px;
-    bottom: -1px;
-    margin: 0;
-    width: 7px;
-    height: 7px;
-    border: 1px solid #fff;
-  }
+  .mc-bubble::after { border-width: 4px; }
 }
 
 @media (max-width: 360px) {
