@@ -368,7 +368,7 @@ body {
 }
 .pin-director { left: 73%; top: 16%; }
 .pin-meeting { left: 21%; top: 26%; }
-.pin-work { left: 38%; top: 48%; }
+.pin-work { left: 45%; top: 46%; }
 .pin-lounge { left: 77%; top: 56%; }
 
 /* ---- 오피스 맵 캐릭터 (스프라이트 + 말풍선) ---- */
@@ -1852,7 +1852,7 @@ select.status-pill::before { content: none; }
   .map-frame { border-radius: 16px; }
   .pin-director { left: 73%; top: 16%; }
   .pin-meeting { left: 21%; top: 26%; }
-  .pin-work { left: 38%; top: 48%; }
+  .pin-work { left: 45%; top: 46%; }
   .pin-lounge { left: 77%; top: 56%; }
   .map-char { --char-h: clamp(42px, 13.2vw, 58px); }
   .mc-bubble { font-size: 8.5px; padding: 2px 5px 3px; }

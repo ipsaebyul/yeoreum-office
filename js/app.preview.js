@@ -866,7 +866,7 @@ const MAP_CHARS = [
   {
     id: "stark", name: "스타크", img: "assets/chars/stark.png",
     bubble: "#DCEBFB", ink: "#4C6E96",
-    spots: [[41, 65], [38, 67], [44, 63]],
+    spots: [[40, 67], [38, 68], [43, 65]],
     roam: [[31, 49]],
     lines: ["코드 올렸어요", "빌드 돌리는 중", "버그 잡는 중", "잠깐 회의 중"],
   },
@@ -880,7 +880,7 @@ const MAP_CHARS = [
   {
     id: "oting", name: "오팅이", img: "assets/chars/oting.png",
     bubble: "#FFF3CF", ink: "#9A7A35",
-    spots: [[46, 61], [48, 63], [43, 59]],
+    spots: [[47, 60], [49, 62], [44, 58]],
     roam: [[40, 73]],
     lines: ["할일 정리 중", "잠깐 쉬는 중~", "정리 완료!", "다음 할 일은?"],
   },
