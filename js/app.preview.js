@@ -887,7 +887,7 @@ const MAP_CHARS = [
   {
     id: "oz", name: "오즈", img: "assets/chars/oz.png",
     bubble: "#FFE6D2", ink: "#A2623B",
-    spots: [[36, 52], [33, 50], [38, 49]],
+    spots: [[35, 48], [33, 47], [37, 49]],
     roam: [[47, 74]],
     lines: ["달려갈게요!", "체크 완료!", "메모 중 📝", "같이 할까요?"],
   },
