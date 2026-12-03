@@ -178,7 +178,9 @@ function fromName(obj, fallback = "익명") {
   if (!obj || typeof obj !== "object") return fallback;
   const name = obj.from || obj.sender || obj.senderName;
   const text = String(name == null ? "" : name).trim();
-  return text || fallback;
+  if (!text) return fallback;
+  const byId = (cache.assistants && cache.assistants[text]) || null;
+  return byId && byId.name ? byId.name : text;
 }
 function fmtDay(ts) {
   const d = new Date(ts);
@@ -736,7 +738,7 @@ function assistantList() {
   return Object.values(cache.assistants || {}).sort((a, b) => (a.order || 0) - (b.order || 0) || String(a.name).localeCompare(String(b.name), "ko"));
 }
 function assistantByName(name) {
-  return assistantList().find((a) => a.name === name) || null;
+  return assistantList().find((a) => a.name === name || a.id === name) || null;
 }
 function avatarOf(name) {
   const found = assistantByName(name);
