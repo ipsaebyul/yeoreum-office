@@ -361,6 +361,12 @@ body {
   transition: transform 0.18s ease, box-shadow 0.18s ease, background 0.18s ease;
   backdrop-filter: blur(4px);
 }
+.room-pin::after {
+  content: "";
+  position: absolute;
+  inset: -9px;
+  border-radius: 999px;
+}
 .room-pin:hover {
   background: #fff;
   transform: translate(-50%, -50%) scale(1.08);
