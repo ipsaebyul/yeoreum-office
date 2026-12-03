@@ -1016,6 +1016,124 @@ select.status-pill {
 }
 select.status-pill::before { content: none; }
 
+/* ---------------- 비서현황 › 오늘의 비서 (이달의 일한 시간) ---------------- */
+.assist-sub { min-width: 0; }
+.work-rank-card {
+  display: flex;
+  flex-direction: column;
+  gap: 11px;
+  padding: 14px;
+  overflow: hidden;
+}
+.rank-duo { display: flex; flex-direction: column; gap: 10px; min-width: 0; }
+
+/* 1위 — 버터빛 히어로 카드 */
+.rank-hero {
+  position: relative;
+  padding: 16px 14px 13px;
+  text-align: center;
+  border-radius: 20px;
+  background: linear-gradient(168deg, #ffe484 0%, #fbe173 45%, #fff2b8 100%);
+  border: 1px solid #f6d96f;
+  box-shadow: 0 10px 22px rgba(224, 180, 60, 0.22), inset 0 1px 0 rgba(255, 255, 255, 0.55);
+  overflow: hidden;
+}
+.rank-hero::after {
+  content: "";
+  position: absolute;
+  left: -20%;
+  right: -20%;
+  bottom: -70px;
+  height: 130px;
+  background: radial-gradient(closest-side, rgba(255, 255, 255, 0.5), rgba(255, 255, 255, 0));
+  pointer-events: none;
+}
+.rank-sprite {
+  position: relative;
+  z-index: 1;
+  display: block;
+  height: 92px;
+  width: auto;
+  max-width: 58%;
+  margin: 0 auto 4px;
+  object-fit: contain;
+  filter: drop-shadow(0 8px 10px rgba(150, 105, 25, 0.18));
+}
+.rank-sprite.small { height: 70px; filter: drop-shadow(0 6px 8px rgba(90, 120, 155, 0.18)); }
+.rank-emoji {
+  display: grid;
+  place-items: center;
+  width: 84px;
+  height: 84px;
+  margin: 0 auto 4px;
+  border-radius: 50%;
+  font-size: 38px;
+  box-shadow: inset 0 0 0 2px rgba(255, 255, 255, 0.75), 0 6px 12px rgba(150, 110, 60, 0.16);
+}
+.rank-emoji.small { width: 68px; height: 68px; font-size: 30px; }
+.rank-hero-name { position: relative; z-index: 1; margin: 2px 0 0; font-family: var(--font-title); font-size: 17px; color: #5f4a1f; letter-spacing: -0.2px; }
+.rank-hero-role { position: relative; z-index: 1; margin: 0; font-size: 11px; color: #a98c4c; }
+.rank-hero-time {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  margin: 5px 0 0;
+  font-family: var(--font-title);
+  font-size: 27px;
+  line-height: 1.2;
+  color: #4f3c14;
+  letter-spacing: -0.5px;
+}
+.rank-hero-time span { font-size: 21px; }
+.rank-hero-sub { position: relative; z-index: 1; margin: 3px 0 0; font-size: 11px; color: #a98c4c; }
+
+/* 일 제일 적게 한 비서 — 하늘빛 카드 */
+.rank-least {
+  padding: 13px 14px 12px;
+  text-align: center;
+  border-radius: 20px;
+  background: linear-gradient(168deg, #dce8f6 0%, #e5effa 55%, #eef5fd 100%);
+  border: 1px solid #cfe0f2;
+  box-shadow: 0 8px 18px rgba(120, 158, 196, 0.15);
+}
+.rank-least-badge { margin: 0 0 5px; font-size: 12px; font-weight: 700; color: #4c6a8a; letter-spacing: -0.1px; }
+.rank-least-name { margin: 2px 0 0; font-family: var(--font-title); font-size: 15.5px; color: #3f5872; }
+.rank-least-role { margin: 0; font-size: 10.5px; color: #7f97ae; }
+.rank-least-time { margin: 3px 0 0; font-family: var(--font-title); font-size: 20px; color: #35506b; letter-spacing: -0.3px; }
+
+/* 이달의 순위 막대 리스트 */
+.rank-list-head { display: flex; align-items: baseline; justify-content: space-between; gap: 8px; padding: 5px 4px 0; }
+.rank-list-head h3 { margin: 0; font-family: var(--font-title); font-size: 15px; color: #6b4f45; letter-spacing: -0.2px; }
+.rank-list-head span { font-size: 10.5px; color: var(--muted); white-space: nowrap; }
+.rank-list { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 8px; }
+.rank-row {
+  display: grid;
+  grid-template-columns: 20px minmax(0, 1.05fr) minmax(46px, 0.95fr) auto;
+  align-items: center;
+  gap: 7px;
+  min-width: 0;
+}
+.rank-medal { font-size: 12.5px; font-weight: 700; line-height: 1; text-align: center; color: #b09a8c; }
+.rank-row.rank-top1 .rank-medal, .rank-row.rank-top2 .rank-medal, .rank-row.rank-top3 .rank-medal { font-size: 15px; }
+.rank-who { display: flex; flex-direction: column; min-width: 0; line-height: 1.25; }
+.rank-name { font-size: 12.5px; font-weight: 700; color: #6b4f45; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.rank-role { font-size: 10px; color: var(--muted); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.rank-bar {
+  display: block;
+  min-width: 0;
+  height: 13px;
+  border-radius: 999px;
+  background: #f6e9dd;
+  box-shadow: inset 0 1px 2px rgba(190, 150, 120, 0.13);
+  overflow: hidden;
+}
+.rank-bar i { display: block; height: 100%; border-radius: 999px; transition: width 0.5s ease; }
+.rank-time { font-size: 11px; color: #7c655d; white-space: nowrap; text-align: right; font-variant-numeric: tabular-nums; }
+.rank-note { margin: 2px 2px 0; font-size: 10.5px; line-height: 1.5; color: #b6a294; }
+
 /* ---------------- meeting channels ---------------- */
 .channel-bar {
   display: flex;
@@ -1893,4 +2011,53 @@ select.status-pill::before { content: none; }
   .conn-badge { display: none; }
   .hero-pills { gap: 5px; }
   .chip { font-size: 11px; padding: 5px 9px; }
+}
+
+/* 비서현황 › 오늘의 비서 — 화면 크기별 */
+@media (min-width: 760px) {
+  .work-rank-card { padding: 22px; gap: 15px; max-width: 780px; margin-left: auto; margin-right: auto; }
+  .rank-duo { display: grid; grid-template-columns: 1.12fr 1fr; gap: 14px; align-items: stretch; }
+  .rank-duo .rank-hero, .rank-duo .rank-least { display: flex; flex-direction: column; justify-content: center; }
+  .rank-hero { padding: 20px 18px 16px; }
+  .rank-sprite { height: 108px; }
+  .rank-hero-name { font-size: 19px; }
+  .rank-hero-time { font-size: 31px; }
+  .rank-least .rank-sprite { height: 82px; }
+  .rank-list-head h3 { font-size: 16.5px; }
+  .rank-row { grid-template-columns: 22px minmax(0, 1.1fr) minmax(70px, 0.9fr) auto; gap: 10px; }
+  .rank-name { font-size: 13.5px; }
+  .rank-role { font-size: 10.5px; }
+  .rank-time { font-size: 12px; }
+  .rank-bar { height: 14px; }
+}
+
+@media (max-width: 400px) {
+  .work-rank-card { padding: 12px; gap: 10px; }
+  .rank-hero { padding: 14px 11px 11px; border-radius: 18px; }
+  .rank-sprite { height: 82px; }
+  .rank-hero-name { font-size: 16px; }
+  .rank-hero-time { font-size: 24px; }
+  .rank-hero-time span { font-size: 18px; }
+  .rank-least { padding: 11px 11px 10px; border-radius: 18px; }
+  .rank-least .rank-sprite { height: 62px; }
+  .rank-least-time { font-size: 18px; }
+  .rank-row { grid-template-columns: 17px minmax(0, 1fr) minmax(38px, 0.88fr) auto; gap: 6px; }
+  .rank-name { font-size: 12px; }
+  .rank-role { font-size: 9.5px; }
+  .rank-time { font-size: 10.5px; }
+  .rank-bar { height: 12px; }
+}
+
+@media (max-width: 360px) {
+  .rank-hero-time { font-size: 22px; }
+  .rank-row { grid-template-columns: 15px minmax(0, 1fr) minmax(34px, 0.8fr) auto; gap: 5px; }
+  .rank-name { font-size: 11.5px; }
+  .rank-time { font-size: 10px; }
+}
+
+/* 비서현황 하위 탭 — 지금 보고 있는 탭을 한눈에 */
+#assistSubBar .subtab.active {
+  background: linear-gradient(180deg, #fffdfb, #fdf1f1);
+  border-color: #f2d2d5;
+  color: #a8606c;
 }

@@ -15,7 +15,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com" />
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
 <link href="https://fonts.googleapis.com/css2?family=Gowun+Dodum&family=Jua&display=swap" rel="stylesheet" />
-<link rel="stylesheet" href="css/style.css?v=20261204e" />
+<link rel="stylesheet" href="css/style.css?v=20261204f" />
 </head>
 <body>
 <div class="bg-deco" aria-hidden="true">
@@ -225,15 +225,28 @@
 
   <!-- ============ 비서현황 ============ -->
   <section id="panel-assistants" class="panel" role="tabpanel" aria-labelledby="tab-assistants">
-    <div class="card">
-      <div class="card-head">
-        <div>
-          <h2 class="section-title">📊 비서현황</h2>
-          <p class="section-desc">지금 누가 무엇을 하고 있는지 한눈에 봐요.</p>
+    <div class="subtab-bar" id="assistSubBar" role="tablist" aria-label="비서현황 메뉴">
+      <button class="subtab active" type="button" role="tab" data-assist-sub="roster" aria-selected="true"><span class="subtab-ico">🌷</span>비서명단</button>
+      <button class="subtab" type="button" role="tab" data-assist-sub="today" aria-selected="false"><span class="subtab-ico">⏱️</span>오늘의 비서</button>
+    </div>
+
+    <div class="assist-sub" id="assistViewRoster">
+      <div class="card">
+        <div class="card-head">
+          <div>
+            <h2 class="section-title">📊 비서명단</h2>
+            <p class="section-desc">지금 누가 무엇을 하고 있는지 한눈에 봐요.</p>
+          </div>
+          <button class="btn primary small" id="addAssistant" type="button">+ 새 비서 추가</button>
         </div>
-        <button class="btn primary small" id="addAssistant" type="button">+ 새 비서 추가</button>
+        <div class="assistant-grid" id="assistantGrid"></div>
       </div>
-      <div class="assistant-grid" id="assistantGrid"></div>
+    </div>
+
+    <div class="assist-sub" id="assistViewToday" hidden>
+      <div class="card work-rank-card" id="workRankCard" aria-live="polite">
+        <div class="empty-hint">이번 달 기록을 모으는 중이에요…</div>
+      </div>
     </div>
   </section>
 
@@ -366,6 +379,6 @@
 
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
 
-<script type="module" src="js/app.js?v=20261204c"></script>
+<script type="module" src="js/app.js?v=20261204d"></script>
 </body>
 </html>

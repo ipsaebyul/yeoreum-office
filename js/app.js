@@ -83,7 +83,7 @@ const DEBATE_ALL = "@모두";
 /* ---------- 1. 상태 ---------- */
 // projects · memos는 화면에서 뺐어요(공용 메모장 탭 제거 · 작업실의 옛 프로젝트 보드 제거).
 // DB에 남아 있는 예전 데이터는 그대로 두고, 새로 구독하지도 않아요.
-const COLLECTIONS = ["meta", "assistants", "messages", "agenda", "rules", "tasks", "journals", "debates", "dmRooms", "dm"];
+const COLLECTIONS = ["meta", "assistants", "messages", "agenda", "rules", "tasks", "journals", "debates", "dmRooms", "dm", "worklogs"];
 let mode = "local";
 const PROFILE_EMAILS = {
   "혜민 님": "hyemin@yeoreum.local",
@@ -110,6 +110,7 @@ let activeDebateId = localStorage.getItem(LS_DEBATE) || "";
 let debateOpenAt = 0;
 const autoRevealTried = new Set();
 let workSub = localStorage.getItem(LS_WORK_SUB) === "journals" ? "journals" : "tasks";
+let assistSub = "roster";
 let motionOn = localStorage.getItem(LS_MOTION) !== "off";
 let lastMessageCount = null;
 
@@ -402,6 +403,7 @@ function defaultData() {
     agenda: {
       "g-1": { id: "g-1", text: "이번 주 비서실 운영 점검", ts: t - 3600000 },
     },
+    worklogs: {},
 // 시드 메시지에 채널 지정(회의실)
     messages: {
       "m-welcome": { id: "m-welcome", channel: "meeting", from: "토르", text: "여름이네 비서실 문 열었어요! 🌷 필요한 건 언제든 말씀해 주세요.", ts: t - 52 * 60000 },
@@ -822,6 +824,8 @@ function switchTab(tab, sub) {
   }
   // 작업실로 들어올 때는 할일 보드를 먼저 보여 줘요. (이미 작업실 안이면 보던 하위 탭 유지)
   if (tab === "work") switchWorkSub(sub || (from === "work" ? workSub : "tasks"));
+  // 비서현황도 하위 탭 2개 — 비서명단(기본) / 오늘의 비서
+  if (tab === "assistants") switchAssistSub(sub || (from === "assistants" ? assistSub : "roster"));
   if (tab === "meeting") {
     renderRules();
     scrollChatToBottom(true);
@@ -844,6 +848,21 @@ function switchWorkSub(sub, options = {}) {
   if (options.save !== false) {
     try { localStorage.setItem(LS_WORK_SUB, workSub); } catch (err) { /* noop */ }
   }
+}
+
+// 비서현황 하위 탭 — 비서명단(기본) / 오늘의 비서(이달의 일한 시간 순위)
+function switchAssistSub(sub) {
+  assistSub = sub === "today" ? "today" : "roster";
+  $$("[data-assist-sub]").forEach((btn) => {
+    const on = btn.dataset.assistSub === assistSub;
+    btn.classList.toggle("active", on);
+    btn.setAttribute("aria-selected", on ? "true" : "false");
+  });
+  const rosterView = $("#assistViewRoster");
+  const todayView = $("#assistViewToday");
+  if (rosterView) rosterView.hidden = assistSub !== "roster";
+  if (todayView) todayView.hidden = assistSub !== "today";
+  if (assistSub === "today") renderWorkRank();
 }
 
 /* ---------- 10. 렌더: 오피스 맵 ---------- */
@@ -2142,6 +2161,186 @@ function renderAssistants() {
     .join("");
 }
 
+/* ---------- 13-b. 렌더: 비서현황 › 오늘의 비서 (이달의 일한 시간 순위) ---------- */
+// 비서들이 남긴 대화·할일·일지·토론 기록의 시각을 이어 붙여 일한 시간을 어림해요.
+// - 15분 안에 이어지는 기록은 한 번의 작업(session)으로 보고, 세션마다 기본 8분을 잡아요.
+//   (기록이 하나뿐이면 8분, 여러 개가 이어지면 실제로 이어진 시간 + 마무리 4분을 더해요)
+// - 비서가 직접 남긴 `yeoreum-office/worklogs/{id}` = { assistant, minutes, note, ts } 분은 그대로 더해요.
+const WORK_CORE_ASSISTANTS = ["토르", "뮤즈", "스타크", "오둥이", "오팅이", "오즈"];
+const WORK_BAR_COLORS = { "토르": "#f0949f", "뮤즈": "#b9a3e3", "스타크": "#8cbde3", "오둥이": "#8ecf9b", "오팅이": "#f3c46c", "오즈": "#f0a986" };
+const WORK_BAR_FALLBACK = ["#f0949f", "#8cbde3", "#8ecf9b", "#b9a3e3", "#f3c46c", "#f0a986", "#9fd6cd", "#e9a7c4"];
+const SEOUL_OFFSET_MS = 9 * 60 * 60 * 1000;
+const WORK_GAP_MS = 15 * 60 * 1000;
+const WORK_SESSION_MIN = 8;
+const WORK_TAIL_MIN = 4;
+
+// 이번 달(한국 시간)의 시작·끝과 몇 월인지
+function seoulMonthRange(now = Date.now()) {
+  const seoul = new Date(now + SEOUL_OFFSET_MS);
+  const year = seoul.getUTCFullYear();
+  const month = seoul.getUTCMonth() + 1;
+  return {
+    year,
+    month,
+    start: Date.UTC(year, month - 1, 1) - SEOUL_OFFSET_MS,
+    end: Date.UTC(year, month, 1) - SEOUL_OFFSET_MS,
+  };
+}
+
+// 한 세션(이어진 기록 묶음)의 일한 시간(분)
+function sessionMinutes(stamps) {
+  const list = Array.from(new Set(stamps.filter((t) => Number.isFinite(t) && t > 0))).sort((a, b) => a - b);
+  let total = 0;
+  let i = 0;
+  while (i < list.length) {
+    let j = i;
+    while (j + 1 < list.length && list[j + 1] - list[j] <= WORK_GAP_MS) j += 1;
+    const span = (list[j] - list[i]) / 60000;
+    total += WORK_SESSION_MIN + span + (j > i ? WORK_TAIL_MIN : 0);
+    i = j + 1;
+  }
+  return total;
+}
+
+function workBarColor(name, index) {
+  if (WORK_BAR_COLORS[name]) return WORK_BAR_COLORS[name];
+  let hash = 0;
+  for (let i = 0; i < name.length; i += 1) hash = (hash * 31 + name.charCodeAt(i)) % 997;
+  return WORK_BAR_FALLBACK[(hash + index) % WORK_BAR_FALLBACK.length];
+}
+
+function fmtWorkMinutes(minutes) {
+  const total = Math.max(0, Math.round(Number(minutes) || 0));
+  if (total < 60) return total + "분";
+  const h = Math.floor(total / 60);
+  const m = total % 60;
+  return h + "시간" + (m ? " " + m + "분" : "");
+}
+
+// 순위에 올릴 비서 — 여섯 핵심 비서 + 비서현황에 추가로 등록된 비서
+function workRankRoster() {
+  const seen = new Set();
+  const out = [];
+  assistantList().forEach((a) => {
+    const name = String(a.name || "").trim();
+    if (!name || seen.has(name)) return;
+    seen.add(name);
+    out.push({ name, role: String(a.role || "").trim() || "비서", emoji: a.emoji || "", color: a.color || "" });
+  });
+  WORK_CORE_ASSISTANTS.forEach((name) => {
+    if (seen.has(name)) return;
+    seen.add(name);
+    out.push({ name, role: "비서", emoji: "", color: "" });
+  });
+  return out;
+}
+
+// 비서별로 이번 달 기록 시각을 모아요 (대화 · 할일 · 일지 · 토론)
+function workEventStamps() {
+  const map = new Map();
+  const add = (name, rawTs) => {
+    const who = String(name || "").trim();
+    const ts = tsNum(rawTs);
+    if (!who || !ts) return;
+    if (!map.has(who)) map.set(who, []);
+    map.get(who).push(ts);
+  };
+  Object.values(cache.messages || {}).forEach((m) => add(fromName(m), m.ts));
+  Object.values(cache.tasks || {}).forEach((t) => add(t.owner, t.ts));
+  Object.values(cache.journals || {}).forEach((j) => add(j.author, j.ts || (j.date ? String(j.date) + "T00:00:00+09:00" : 0)));
+  Object.values(cache.debates || {}).forEach((d) => {
+    phase1Entries(d).forEach((e) => add(e.from, e.ts));
+    phase2Entries(d).forEach((e) => add(e.from, e.ts));
+  });
+  return map;
+}
+
+function workRankData() {
+  const range = seoulMonthRange();
+  const limit = Math.min(range.end, Date.now() + 60000);
+  const stamps = workEventStamps();
+  const logs = Object.values(cache.worklogs || {});
+  const rows = workRankRoster().map((person, index) => {
+    const list = (stamps.get(person.name) || []).filter((t) => t >= range.start && t < limit);
+    let minutes = sessionMinutes(list);
+    logs.forEach((w) => {
+      if (!w || String(w.assistant || "").trim() !== person.name) return;
+      const ts = tsNum(w.ts);
+      const value = Number(w.minutes);
+      if (!(value > 0) || !ts || ts < range.start || ts >= range.end) return;
+      minutes += Math.min(value, 24 * 60);
+    });
+    return Object.assign({}, person, { minutes: Math.max(0, Math.round(minutes)), order: index });
+  });
+  rows.sort((a, b) => b.minutes - a.minutes || a.order - b.order);
+  return { range, rows };
+}
+
+// MAP_CHARS의 산리오 풍 스프라이트, 없으면 비서 아바타 이모지
+function workSpriteHtml(name, small) {
+  const char = MAP_CHARS.find((c) => c.name === name);
+  if (char) {
+    return '<img class="rank-sprite' + (small ? " small" : "") + '" src="' + char.img + '" alt="' + esc(name) + ' 캐릭터" loading="lazy" />';
+  }
+  const av = avatarOf(name);
+  return '<span class="rank-emoji' + (small ? " small" : "") + '" style="background:' + esc(av.color) + '" aria-hidden="true">' + esc(av.emoji) + "</span>";
+}
+
+function renderWorkRank() {
+  const card = $("#workRankCard");
+  if (!card) return;
+  const { range, rows } = workRankData();
+  const monthLabel = range.month + "월";
+  if (!rows.length) {
+    card.innerHTML = '<div class="empty-hint">아직 비서 명단이 비어 있어요. 🌷</div>';
+    return;
+  }
+
+  const top = rows[0];
+  const least = rows.length > 1 ? rows[rows.length - 1] : null;
+  const maxMinutes = Math.max(1, top.minutes);
+
+  const heroHtml =
+    '<section class="rank-hero" aria-label="이번 달 가장 열일한 비서">' +
+    workSpriteHtml(top.name, false) +
+    '<p class="rank-hero-name">' + esc(top.name) + "</p>" +
+    '<p class="rank-hero-role">' + esc(top.role) + "</p>" +
+    '<p class="rank-hero-time"><span aria-hidden="true">👑</span>' + esc(fmtWorkMinutes(top.minutes)) + "</p>" +
+    '<p class="rank-hero-sub">' + monthLabel + " 1일부터 지금까지</p>" +
+    "</section>";
+
+  const leastHtml = least
+    ? '<section class="rank-least" aria-label="이번 달 일 제일 적게 한 비서">' +
+      '<p class="rank-least-badge"><span aria-hidden="true">🐢</span> 일 제일 적게 한 비서</p>' +
+      workSpriteHtml(least.name, true) +
+      '<p class="rank-least-name">' + esc(least.name) + "</p>" +
+      '<p class="rank-least-role">' + esc(least.role) + "</p>" +
+      '<p class="rank-least-time">' + esc(fmtWorkMinutes(least.minutes)) + "</p>" +
+      "</section>"
+    : "";
+
+  const listHtml = rows
+    .map((row, i) => {
+      const medal = ["🥇", "🥈", "🥉"][i] || String(i + 1);
+      const pct = row.minutes > 0 ? Math.max(4, Math.round((row.minutes / maxMinutes) * 100)) : 0;
+      return (
+        '<li class="rank-row' + (i < 3 ? " rank-top" + (i + 1) : "") + '">' +
+        '<span class="rank-medal" aria-hidden="true">' + medal + "</span>" +
+        '<span class="rank-who"><b class="rank-name">' + esc(row.name) + '</b><small class="rank-role">' + esc(row.role) + "</small></span>" +
+        '<span class="rank-bar" aria-hidden="true"><i style="width:' + pct + "%;background:" + workBarColor(row.name, i) + '"></i></span>' +
+        '<span class="rank-time">' + esc(fmtWorkMinutes(row.minutes)) + "</span>" +
+        "</li>"
+      );
+    })
+    .join("");
+
+  card.innerHTML =
+    '<div class="rank-duo">' + heroHtml + leastHtml + "</div>" +
+    '<div class="rank-list-head"><h3>⏱️ ' + monthLabel + ' 일한 시간 순위</h3><span>' + rows.length + "명</span></div>" +
+    '<ol class="rank-list">' + listHtml + "</ol>" +
+    '<p class="rank-note">대화 · 할일 · 일지 · 토론 기록으로 자동 집계하고, 직접 남긴 작업시간도 더해요.</p>';
+}
+
 /* ---------- 14. 렌더: 일지 ---------- */
 function renderJournals() {
   const listEl = $("#journalList");
@@ -2437,11 +2636,14 @@ function bindEvents() {
   $$("[data-work-sub]").forEach((btn) =>
     btn.addEventListener("click", () => switchWorkSub(btn.dataset.workSub))
   );
+  $$("[data-assist-sub]").forEach((btn) =>
+    btn.addEventListener("click", () => switchAssistSub(btn.dataset.assistSub))
+  );
   document.addEventListener("click", (e) => {
     const btn = e.target.closest("[data-goto]");
     if (!btn) return;
     if (btn.dataset.channel) setChannel(btn.dataset.channel, true);
-    switchTab(btn.dataset.goto, btn.dataset.workSub || "");
+    switchTab(btn.dataset.goto, btn.dataset.workSub || btn.dataset.assistSub || "");
   });
 
   // 움직임 토글
@@ -3000,6 +3202,7 @@ function registerRenderers() {
     renderAgenda();
     renderRules();
     renderAssistants();
+    renderWorkRank();
     renderTasks();
     renderJournals();
     renderDebate();
