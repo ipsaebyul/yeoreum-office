@@ -1058,20 +1058,21 @@ function renderSummary() {
   const loungeTs = lastTsOf("lounge");
 
   const items = [
-    { emoji: "🎯", bg: "#f6effb", title: "지휘", text: "규칙 " + ruleCount + "개", time: directorTs ? fmtTime(directorTs) : "" },
-    { emoji: "🏛️", bg: "#fdeef0", title: "회의실", text: "안건 " + agendaCount + "개 · 최근 대화 " + (meetingTs ? fmtRel(meetingTs) : "없음"), time: meetingTs ? fmtTime(meetingTs) : "" },
-    { emoji: "📋", bg: "#e7f2f9", title: "작업실", text: "남은 할 일 " + openTasks + "개 · 일지 " + journalCount + "편", time: "" },
-    { emoji: "☕", bg: "#eaf3e6", title: "라운지", text: "최근 대화 " + (loungeTs ? fmtRel(loungeTs) : "없음"), time: loungeTs ? fmtTime(loungeTs) : "" },
+    { emoji: "🎯", bg: "#f6effb", title: "지휘", text: "규칙 " + ruleCount + "개", time: directorTs ? fmtTime(directorTs) : "", goto: "meeting", channel: "director" },
+    { emoji: "🏛️", bg: "#fdeef0", title: "회의실", text: "안건 " + agendaCount + "개 · 최근 대화 " + (meetingTs ? fmtRel(meetingTs) : "없음"), time: meetingTs ? fmtTime(meetingTs) : "", goto: "meeting", channel: "meeting" },
+    { emoji: "📋", bg: "#e7f2f9", title: "작업실", text: "남은 할 일 " + openTasks + "개 · 일지 " + journalCount + "편", time: "", goto: "work", channel: "" },
+    { emoji: "☕", bg: "#eaf3e6", title: "라운지", text: "최근 대화 " + (loungeTs ? fmtRel(loungeTs) : "없음"), time: loungeTs ? fmtTime(loungeTs) : "", goto: "meeting", channel: "lounge" },
   ];
 
   wrap.innerHTML = items
     .map(
       (it) =>
-        '<div class="mini">' +
+        '<button type="button" class="mini mini-link" data-goto="' + it.goto + '"' +
+        (it.channel ? ' data-channel="' + it.channel + '"' : "") + ">" +
         '<span class="mini-emoji" style="background:' + it.bg + '">' + it.emoji + "</span>" +
         '<span class="mini-text"><b>' + it.title + "</b><span>" + esc(it.text) + "</span></span>" +
         (it.time ? '<span class="mini-time">' + esc(it.time) + "</span>" : "") +
-        "</div>"
+        "</button>"
     )
     .join("");
 }
@@ -2436,12 +2437,12 @@ function bindEvents() {
   $$("[data-work-sub]").forEach((btn) =>
     btn.addEventListener("click", () => switchWorkSub(btn.dataset.workSub))
   );
-  $$("[data-goto]").forEach((btn) =>
-    btn.addEventListener("click", () => {
-      if (btn.dataset.channel) setChannel(btn.dataset.channel, true);
-      switchTab(btn.dataset.goto, btn.dataset.workSub || "");
-    })
-  );
+  document.addEventListener("click", (e) => {
+    const btn = e.target.closest("[data-goto]");
+    if (!btn) return;
+    if (btn.dataset.channel) setChannel(btn.dataset.channel, true);
+    switchTab(btn.dataset.goto, btn.dataset.workSub || "");
+  });
 
   // 움직임 토글
   const motionBtn = $("#motionToggle");

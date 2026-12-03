@@ -720,6 +720,19 @@ body {
   border-radius: 16px;
   padding: 11px 13px;
 }
+.mini-link {
+  width: 100%;
+  font: inherit;
+  color: inherit;
+  text-align: left;
+  cursor: pointer;
+  transition: transform 0.14s ease, box-shadow 0.14s ease, background 0.14s ease;
+}
+.mini-link:hover {
+  background: #fff4ea;
+  box-shadow: 0 4px 12px rgba(200, 155, 120, 0.12);
+}
+.mini-link:active { transform: scale(0.99); }
 .mini-emoji {
   width: 34px; height: 34px;
   border-radius: 12px;
