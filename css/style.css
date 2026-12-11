@@ -518,7 +518,7 @@ body {
   border: 1px solid #cfe3da; flex-shrink: 0;
   white-space: nowrap;
 }
-.ext-text b, .ext-text small { display: block; line-height: 1.4; }
+.ext-text b, .ext-text small { display: block; line-height: 1.4; word-break: keep-all; overflow-wrap: break-word; }
 
 @media (max-width: 430px) {
   .external-link-btn { padding: 10px 11px; gap: 9px; border-radius: 14px; }
