@@ -29,7 +29,7 @@
 | 📝 블로그 · 인스타 · 카톡 테마 | 토르 · 뮤즈 · 클로드 | https://app.notion.com/p/43f6d95debde81298725f7a5dea3a1c6 |
 | 🎨 디자인허브 · OGQ 마켓 | 토르 · 뮤즈 | https://app.notion.com/p/OGQ-43f6d95debde81279542d8ef52fde1c0 |
 | 🎁 무료 이벤트 | 스타크 수집 → 승인 → 토르 대리 응모 | https://app.notion.com/p/43f6d95debde81e2810ad8fc082f66f9 |
-| 📋 공통 일지 · 규칙 | 클로드 초안 · 뮤즈 확정 | https://app.notion.com/p/43f6d95debde8168956bd7170cf7652c |
+| 🏢 비서실 공통 | 일지 · 토론·의견 보드 | https://app.notion.com/p/43f6d95debde8168956bd7170cf7652c |
 
 ## 파일 구성
 
