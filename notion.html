@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#FFF8F2">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<meta name="apple-mobile-web-app-title" content="여름이네 비서실">
+<title>여름이네 비서실 — 📒 노션 바로가기</title>
+<meta name="description" content="여름이네 비서실 — 노션 프로젝트 작업실 바로가기 6개">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ctext y='.9em' font-size='90'%3E%F0%9F%91%91%3C/text%3E%3C/svg%3E">
+<link rel="apple-touch-icon" sizes="180x180" href="assets/apple-touch-icon.png">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Gowun+Dodum&family=Jua&family=Noto+Sans+KR:wght@400;700;900&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="hub.css?v=20261223a">
+</head>
+<body>
+<div class="page t3">
+  <span class="blob blob-1"></span><span class="blob blob-2"></span><span class="blob blob-3"></span><span class="blob blob-4"></span>
+
+  <header class="hdr">
+    <div class="brand">
+      <div class="logo" aria-hidden="true">👑</div>
+      <div>
+        <h1>여름이네 비서실</h1>
+        <p><span class="live-dot"></span>혜민 님 전용 · 노션 작업실과 함께</p>
+      </div>
+    </div>
+    <div class="hdr-right">
+      <span class="pill" id="whoPill">👑 혜민 님</span>
+    </div>
+  </header>
+
+  <div class="tabsbar">
+    <nav class="tabs" aria-label="비서실 메뉴">
+      <a class="tab" href="index.html"><span class="ico">🗺️</span>오피스 맵</a>
+      <a class="tab" href="assistants.html"><span class="ico">👥</span>비서현황</a>
+      <a class="tab active" href="notion.html" aria-current="page"><span class="ico">📒</span>노션 바로가기</a>
+    </nav>
+  </div>
+
+  <main class="main">
+    <div class="page-head">
+      <div>
+        <h2>📒 노션 바로가기</h2>
+        <p>프로젝트 6개 — 누르면 노션 작업실이 열려요</p>
+      </div>
+      <a class="mini home-link" href="https://app.notion.com/p/43f6d95debde816d9c25dbc0e7d81dfe" target="_blank" rel="noopener noreferrer" title="🏠 여름이네 비서실 — 메인 홈">🏠 메인 홈 ↗</a>
+    </div>
+
+    <div class="ngrid">
+      <a class="ncard pond" href="https://app.notion.com/p/43f6d95debde81b1a933d668724f1e41" target="_blank" rel="noopener noreferrer"><span class="ntile">🪷</span><span><b>연못 앱</b><small>오둥이 · 오팅이 · 오즈 · 토르 · 뮤즈</small></span><span class="go">↗</span></a>
+      <a class="ncard nyam" href="https://app.notion.com/p/43f6d95debde819d9463ecf6fccf7562" target="_blank" rel="noopener noreferrer"><span class="ntile">🍚</span><span><b>냠콩 앱</b><small>토르 · 스타크 · 클로드</small></span><span class="go">↗</span></a>
+      <a class="ncard blog" href="https://app.notion.com/p/43f6d95debde81298725f7a5dea3a1c6" target="_blank" rel="noopener noreferrer"><span class="ntile">📝</span><span><b>블로그 · 인스타 · 카톡 테마</b><small>토르 · 뮤즈 · 클로드</small></span><span class="go">↗</span></a>
+      <a class="ncard dh" href="https://app.notion.com/p/OGQ-43f6d95debde81279542d8ef52fde1c0" target="_blank" rel="noopener noreferrer"><span class="ntile">🎨</span><span><b>디자인허브 · OGQ 마켓</b><small>토르 · 뮤즈</small></span><span class="go">↗</span></a>
+      <a class="ncard event" href="https://app.notion.com/p/43f6d95debde81e2810ad8fc082f66f9" target="_blank" rel="noopener noreferrer"><span class="ntile">🎁</span><span><b>무료 이벤트</b><small>스타크 수집 → 승인 → 토르 대리 응모</small></span><span class="go">↗</span></a>
+      <a class="ncard log" href="https://app.notion.com/p/43f6d95debde8168956bd7170cf7652c" target="_blank" rel="noopener noreferrer"><span class="ntile">📋</span><span><b>공통 일지 · 규칙</b><small>클로드 초안 · 뮤즈 확정</small></span><span class="go">↗</span></a>
+    </div>
+
+    <footer class="foot">📒 <b>모든 작업 · 결정사항 · 기록은 노션에서 관리해요</b></footer>
+  </main>
+</div>
+
+<!-- 비밀번호 로그인 게이트 (Firebase Auth) -->
+<div class="auth-gate" id="authGate" role="dialog" aria-modal="true" aria-labelledby="authTitle">
+  <div class="auth-card">
+    <div class="auth-badge">🌷 여름이네 비서실</div>
+    <h2 class="auth-title" id="authTitle">비밀번호를 입력해 주세요</h2>
+    <p class="auth-sub">접속할 사람을 고르고 비밀번호를 치면 바로 들어가요.</p>
+    <form id="authForm" class="auth-form">
+      <div class="auth-who" role="radiogroup" aria-label="접속할 사람">
+        <button type="button" class="auth-who-btn active" data-auth-who="혜민 님">👑 혜민 님</button>
+        <button type="button" class="auth-who-btn" data-auth-who="준형 님">🌟 준형 님</button>
+      </div>
+      <label class="auth-pw-label" for="authPassword">비밀번호</label>
+      <input id="authPassword" class="auth-pw-input" type="password" autocomplete="current-password" placeholder="비밀번호 입력" required>
+      <p class="auth-err" id="authErr" hidden></p>
+      <button type="submit" class="auth-submit" id="authSubmit">들어가기</button>
+    </form>
+  </div>
+</div>
+
+<script type="module" src="js/hub-auth.js?v=20261223a"></script>
+</body>
+</html>

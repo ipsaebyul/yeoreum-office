@@ -1,0 +1,126 @@
+/* ==========================================================
+   여름이네 비서실 — 3탭 허브 · 비밀번호 로그인 게이트
+   · 기존 Firebase Authentication(hyemin@ / jun@) 그대로 유지
+   · 실시간 대화·RTDB 구독 없음 — 로그인 확인만 담당
+   ========================================================== */
+
+const FB_VERSION = "10.14.1";
+const FIREBASE_CONFIG = {
+  apiKey: "AIzaSyBvf_m_qtDcaMuUshu3b0TqNbLDL38joLM",
+  authDomain: "yeoreum-office.firebaseapp.com",
+  projectId: "yeoreum-office",
+  storageBucket: "yeoreum-office.firebasestorage.app",
+  messagingSenderId: "74439066190",
+  appId: "1:74439066190:web:6cae0a8841376d875a791f",
+};
+const PROFILE_EMAILS = {
+  "혜민 님": "hyemin@yeoreum.local",
+  "준형 님": "jun@yeoreum.local",
+};
+
+const gate = document.getElementById("authGate");
+const form = document.getElementById("authForm");
+const pwInput = document.getElementById("authPassword");
+const errEl = document.getElementById("authErr");
+const submitBtn = document.getElementById("authSubmit");
+const whoBtns = Array.from(document.querySelectorAll("[data-auth-who]"));
+
+let authWho = "혜민 님";
+let fbAuth = null;
+let fbAuthMod = null;
+
+function showGate() {
+  if (gate) gate.hidden = false;
+}
+function hideGate() {
+  if (gate) gate.hidden = true;
+}
+function showErr(msg) {
+  if (!errEl) return;
+  errEl.textContent = msg;
+  errEl.hidden = false;
+}
+function clearErr() {
+  if (errEl) errEl.hidden = true;
+}
+
+whoBtns.forEach((btn) => {
+  btn.addEventListener("click", () => {
+    authWho = btn.dataset.authWho || "혜민 님";
+    whoBtns.forEach((b) => b.classList.toggle("active", b === btn));
+  });
+});
+
+if (form) {
+  form.addEventListener("submit", async (event) => {
+    event.preventDefault();
+    clearErr();
+    const pw = (pwInput && pwInput.value ? pwInput.value : "").trim();
+    if (!pw) {
+      showErr("비밀번호를 입력해 주세요.");
+      return;
+    }
+    if (!fbAuth || !fbAuthMod) {
+      showErr("로그인을 준비 중이에요. 잠시 후 다시 시도해 주세요.");
+      return;
+    }
+    const email = PROFILE_EMAILS[authWho] || PROFILE_EMAILS["혜민 님"];
+    if (submitBtn) {
+      submitBtn.disabled = true;
+      submitBtn.textContent = "확인 중...";
+    }
+    try {
+      await fbAuthMod.signInWithEmailAndPassword(fbAuth, email, pw);
+      if (pwInput) pwInput.value = "";
+    } catch (err) {
+      const code = (err && err.code) || "";
+      if (code === "auth/wrong-password" || code === "auth/invalid-credential") {
+        showErr("비밀번호가 맞지 않아요. 다시 확인해 주세요.");
+      } else if (code === "auth/user-not-found") {
+        showErr("아직 등록되지 않은 계정이에요.");
+      } else {
+        showErr("로그인에 실패했어요: " + ((err && err.message) || code));
+      }
+    } finally {
+      if (submitBtn) {
+        submitBtn.disabled = false;
+        submitBtn.textContent = "들어가기";
+      }
+    }
+  });
+}
+
+function updateWhoPill(email) {
+  const pill = document.getElementById("whoPill");
+  if (!pill) return;
+  const junEmail = PROFILE_EMAILS["준형 님"];
+  const hyeminEmail = PROFILE_EMAILS["혜민 님"];
+  if (email === junEmail) pill.textContent = "🌟 준형 님";
+  else if (email === hyeminEmail) pill.textContent = "👑 혜민 님";
+}
+
+(async function initAuthGate() {
+  try {
+    const [appMod, authMod] = await Promise.all([
+      import("https://www.gstatic.com/firebasejs/" + FB_VERSION + "/firebase-app.js"),
+      import("https://www.gstatic.com/firebasejs/" + FB_VERSION + "/firebase-auth.js"),
+    ]);
+    const app = appMod.initializeApp(FIREBASE_CONFIG);
+    fbAuth = authMod.getAuth(app);
+    fbAuthMod = authMod;
+    authMod.onAuthStateChanged(fbAuth, (user) => {
+      if (user) {
+        hideGate();
+        clearErr();
+        document.body.classList.add("authed");
+        updateWhoPill((user.email || "").toLowerCase());
+      } else {
+        showGate();
+        document.body.classList.remove("authed");
+      }
+    });
+  } catch (err) {
+    showGate();
+    showErr("연결에 문제가 있어요. 인터넷 연결을 확인한 뒤 새로고침해 주세요.");
+  }
+})();

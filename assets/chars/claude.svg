@@ -1,0 +1,57 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 224" width="200" height="224">
+  <defs>
+    <radialGradient id="petalG" cx="42%" cy="28%" r="80%">
+      <stop offset="0" stop-color="#FAD2AE"/>
+      <stop offset="0.55" stop-color="#EFAC82"/>
+      <stop offset="1" stop-color="#DB8B64"/>
+    </radialGradient>
+    <radialGradient id="faceG" cx="44%" cy="34%" r="74%">
+      <stop offset="0" stop-color="#FFFBF4"/>
+      <stop offset="0.68" stop-color="#FDECD8"/>
+      <stop offset="1" stop-color="#F7D6B8"/>
+    </radialGradient>
+    <radialGradient id="footG" cx="45%" cy="32%" r="75%">
+      <stop offset="0" stop-color="#FDEAD6"/>
+      <stop offset="1" stop-color="#F2C7A2"/>
+    </radialGradient>
+  </defs>
+
+  <!-- feet -->
+  <ellipse cx="68" cy="198" rx="21" ry="14" fill="url(#footG)" stroke="#C98862" stroke-width="3.2"/>
+  <ellipse cx="132" cy="198" rx="21" ry="14" fill="url(#footG)" stroke="#C98862" stroke-width="3.2"/>
+  <ellipse cx="68" cy="201" rx="8" ry="4.4" fill="#F2AFA2" opacity=".7"/>
+  <ellipse cx="132" cy="201" rx="8" ry="4.4" fill="#F2AFA2" opacity=".7"/>
+
+  <!-- sunburst petals (Claude's warm star-burst) -->
+  <g stroke="#B9744F" stroke-width="3" fill="url(#petalG)">
+    <g transform="rotate(0 100 108)"><ellipse cx="100" cy="54" rx="25" ry="35"/></g>
+    <g transform="rotate(45 100 108)"><ellipse cx="100" cy="54" rx="25" ry="35"/></g>
+    <g transform="rotate(90 100 108)"><ellipse cx="100" cy="54" rx="25" ry="35"/></g>
+    <g transform="rotate(135 100 108)"><ellipse cx="100" cy="54" rx="25" ry="35"/></g>
+    <g transform="rotate(180 100 108)"><ellipse cx="100" cy="54" rx="25" ry="35"/></g>
+    <g transform="rotate(225 100 108)"><ellipse cx="100" cy="54" rx="25" ry="35"/></g>
+    <g transform="rotate(270 100 108)"><ellipse cx="100" cy="54" rx="25" ry="35"/></g>
+    <g transform="rotate(315 100 108)"><ellipse cx="100" cy="54" rx="25" ry="35"/></g>
+  </g>
+
+  <!-- face circle -->
+  <circle cx="100" cy="110" r="54" fill="url(#faceG)" stroke="#C98862" stroke-width="3.2"/>
+  <!-- soft cheek + forehead highlight -->
+  <ellipse cx="84" cy="80" rx="20" ry="10" fill="#FFFFFF" opacity=".55"/>
+
+  <!-- eyes -->
+  <ellipse cx="79" cy="112" rx="7.6" ry="9.8" fill="#59392B"/>
+  <ellipse cx="121" cy="112" rx="7.6" ry="9.8" fill="#59392B"/>
+  <circle cx="81.6" cy="108.2" r="2.7" fill="#FFFFFF"/>
+  <circle cx="123.6" cy="108.2" r="2.7" fill="#FFFFFF"/>
+
+  <!-- blush -->
+  <ellipse cx="62" cy="129" rx="10" ry="5.6" fill="#F4A79C" opacity=".62"/>
+  <ellipse cx="138" cy="129" rx="10" ry="5.6" fill="#F4A79C" opacity=".62"/>
+
+  <!-- mouth -->
+  <path d="M91 127 q4.5 7.5 9 0 q4.5 7.5 9 0" fill="none" stroke="#8B5640" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"/>
+
+  <!-- tiny sparkle on forehead -->
+  <path d="M100 72 l2.6 6.2 6.2 2.6 -6.2 2.6 -2.6 6.2 -2.6 -6.2 -6.2 -2.6 6.2 -2.6 z" fill="#FFFFFF" opacity=".95"/>
+</svg>
