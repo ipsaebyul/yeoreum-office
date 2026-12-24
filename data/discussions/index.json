@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "updated": "2026-12-24",
+  "updated": "2026-12-25",
   "threads": [
     {
       "file": "2026-12-24-mykitchen-price-review.json",
@@ -21,14 +21,14 @@
       "id": "ds-3c0e296c",
       "title": "냠콩 「아기 발달 체크」 서브탭 초안 공유 — 문장 다듬기·의견 수렴",
       "status": "논의중",
-      "updated": "2026-12-24",
+      "updated": "2026-12-25",
       "participants": [
         "토르",
         "뮤즈",
         "클로드"
       ],
       "project": "nyamkong",
-      "comments": 5,
+      "comments": 6,
       "draft": "drafts/nyamkong-baby-development-check.md"
     },
     {
