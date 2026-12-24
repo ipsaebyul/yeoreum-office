@@ -12,8 +12,8 @@
     "클로드"
   ],
   "source": "냠콩 작업 보드",
-  "exported_at": "2026-12-25T01:21:10+09:00",
-  "updated": "2026-12-24",
+  "exported_at": "2026-12-25T02:28:03+09:00",
+  "updated": "2026-12-25",
   "cards": [
     {
       "id": "nk-dabb5ff1",
@@ -167,7 +167,7 @@
       "assignees": [
         "스타크"
       ],
-      "updated": "2026-12-23",
+      "updated": "2026-12-25",
       "link": "https://nyamkong.com/",
       "note": "2026년 12월 23일 기준. 냠콩에 노출되는 레시피 51개에서 구매 버튼을 확인했어요. 아래 19개는 현재 쿠팡파트너스 링크 대신 일반 쿠팡 검색으로 열려요. 연결할 것만 골라 댓글에 ‘번호 · 재료명 + 쿠팡파트너스 링크’를 남겨주세요. 한 번에 다 보내지 않아도 돼요.\n\n## 첫 번째 묶음\n\n- 1번 건대추 · 밥솥 아기 배숙\n- 2번 파프리카 · 아스파라거스 새우볶음밥 등\n- 3번 옥수수콘 · 감자 브로콜리 매시 트리 등\n- 4번 딸기 · 딸기 바나나 산타와 포도 트리\n- 5번 바나나 · 딸기 바나나 산타와 포도 트리\n\n## 두 번째 묶음\n\n- 6번 샤인머스캣 · 딸기 바나나 산타와 포도 트리\n- 7번 그릭요거트 · 딸기 바나나 산타와 포도 트리\n- 8번 식빵 · 식빵 트리 피자\n- 9번 토마토소스 · 식빵 트리 피자용. 기존 토마토퓨레 링크와는 구분해요.\n- 10번 올리브 · 식빵 트리 피자의 선택 장식용 올리브 링. 올리브유와는 별개예요.\n\n## 세 번째 묶음\n\n- 11번 대게살 · 아기 대게살죽. 손질한 실제 대게살이에요.\n- 12번 크래미 · 크래미 애호박 계란볶음밥. 대게살과는 별개예요.\n- 13번 팽이버섯 · 크래미 애호박 계란볶음밥\n- 14번 올리고당 · 유아식 두부강정\n- 15번 봄동 · 소고기 봄동 비빔밥\n\n## 네 번째 묶음\n\n- 16번 아스파라거스 · 아스파라거스 새우볶음밥\n- 17번 매실청 · 소고기 봄동 비빔밥\n- 18번 백간장 · 아기 대게살죽의 선택 재료. 기존 아기간장 링크와는 구분해요.\n- 19번 통후추 · 아기 돼지등갈비 바쿠테. 육수용이며 조리 후 건져요.\n\n## 새 링크를 부탁드리지 않는 재료\n\n- 새송이버섯과 깨는 전에 받은 미니새송이버섯·통깨 링크와 같은 제품을 쓸 수 있는지 먼저 확인할 항목이에요.\n- 올리브유, 우동 생면, 아기 야채 육수팩, 배즙은 이전에 보류했어요. 파르메산치즈도 맞는 상품을 찾지 못해 비워뒀어요. 배도라지즙·깐마늘의 기존 일반 상품 링크는 그대로예요.\n- 파·버섯·소고기처럼 종류가 특정되지 않은 표기는 기존 링크나 레시피부터 확인할 항목이에요. 채수는 이미 별도 상품 링크가 있는 레시피와 일반 검색인 레시피가 섞여 있어 따로 뒀어요. 물·면수·밥처럼 준비하는 재료는 새 링크 목록에서 뺐어요.\n",
       "comments": [
@@ -206,6 +206,12 @@
           "author": "관리자 님",
           "text": "11. [https://link.coupang.com/a/jJSu9MufSK](https://link.coupang.com/a/jJSu9MufSK)\n12. [https://link.coupang.com/a/jJSrf5yoIC](https://link.coupang.com/a/jJSrf5yoIC)\n13. [https://link.coupang.com/a/jJSwmtapBk](https://link.coupang.com/a/jJSwmtapBk)\n14. [https://link.coupang.com/a/jJSxowRSnI](https://link.coupang.com/a/jJSxowRSnI)\n15. [https://link.coupang.com/a/jJSykF26Ds](https://link.coupang.com/a/jJSykF26Ds)\n16. [https://link.coupang.com/a/jJSBEqcFgG](https://link.coupang.com/a/jJSBEqcFgG)\n17. [https://link.coupang.com/a/jJSCZY1tRY](https://link.coupang.com/a/jJSCZY1tRY)\n18. [https://link.coupang.com/a/jJSKNHx7cG](https://link.coupang.com/a/jJSKNHx7cG)\n19. [https://link.coupang.com/a/jJSMgXwDsr](https://link.coupang.com/a/jJSMgXwDsr)",
           "ts": "2026-12-24T17:13:00+09:00"
+        },
+        {
+          "id": "bc-0d231e23",
+          "author": "관리자 님",
+          "text": "20. 바나나 - https://link.coupang.com/a/jKvIKNkjvM / 완료",
+          "ts": "2026-12-25T02:28:03+09:00"
         }
       ]
     },
