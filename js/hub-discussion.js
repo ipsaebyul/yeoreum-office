@@ -1,6 +1,6 @@
 /* 토론·규칙 — data/discussions/*.json + data/drafts/*.md + data/rules.json */
 import {
-  CFG, DISC_STATUS_ORDER, DISC_TONE, ASSISTANTS, esc, fmtShortDate, fmtDateKo, fmtTimeKo, canonName,
+  CFG, DISC_STATUS_ORDER, DISC_TONE, ASSISTANTS, esc, fmtShortDate, fmtDateKo, fmtTimeKo, canonName, toWireName,
   assistant, loadRules, loadDiscussions, fetchText, renderMarkdown, renderComment,
   avatarChip, statusChip, isWriteEnabled, apiWrite, toast, dateStr,
 } from "./hub-core.js";
@@ -292,7 +292,7 @@ async function submitComment(t) {
   const btn = $("#cmtSend");
   if (btn) { btn.disabled = true; btn.textContent = "저장 중…"; }
   try {
-    const res = await apiWrite("POST", "/api/discussion/comment", { file: t.file, author, text });
+    const res = await apiWrite("POST", "/api/discussion/comment", { file: t.file, author: toWireName(author), text });
     if (res.comment) {
       t.comments = t.comments || [];
       t.comments.push(res.comment);
@@ -407,7 +407,7 @@ async function submitNewThread() {
   if (btn) { btn.disabled = true; btn.textContent = "올리는 중…"; }
   try {
     const res = await apiWrite("POST", "/api/discussion", {
-      title, body: (d.body || "").trim(), participants: d.participants.length ? d.participants : ["전체"],
+      title, body: (d.body || "").trim(), participants: (d.participants.length ? d.participants : ["전체"]).map(toWireName),
       link: (d.link || "").trim() || null, status: "논의중",
     });
     const th = res.thread || res.discussion;

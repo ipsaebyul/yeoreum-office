@@ -1,7 +1,7 @@
 /* 프로젝트 보드 — data/boards/{project}.json 을 읽어 칸반/표/목록으로 그리고,
    Worker 연결 시 카드 추가·상태 변경을 GitHub data/에 커밋해요 */
 import {
-  CFG, STATUS_ORDER, STATUS_TONE, ASSISTANTS, esc, fmtShortDate, fmtDateKo, fmtTimeKo, assistant, canonName,
+  CFG, STATUS_ORDER, STATUS_TONE, ASSISTANTS, esc, fmtShortDate, fmtDateKo, fmtTimeKo, assistant, canonName, toWireName,
   loadRules, loadBoard, fetchText, renderMarkdown, renderComment, avatarChip, statusChip,
   isWriteEnabled, apiWrite, toast, dateStr,
 } from "./hub-core.js";
@@ -472,7 +472,7 @@ async function submitComment(card) {
   if (btn) { btn.disabled = true; btn.textContent = "저장 중…"; }
   try {
     const res = await apiWrite("POST", "/api/board/comment", {
-      project: state.projectId, id: card.id, author, text,
+      project: state.projectId, id: card.id, author: toWireName(author), text,
     });
     if (res.card) {
       updateCardLocal(res.card);
@@ -599,7 +599,7 @@ async function submitNew() {
         title,
         summary: (d.summary || "").trim(),
         status: d.status || "요청",
-        assignees: d.assignees || [],
+        assignees: (d.assignees || []).map(toWireName),
         link: (d.link || "").trim() || null,
       },
     };

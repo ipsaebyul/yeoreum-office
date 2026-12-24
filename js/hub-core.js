@@ -34,6 +34,11 @@ const NAME_ALIASES = { "관리자 님": "혜민님", "가족 계정": "준형님
 export function canonName(name) {
   return NAME_ALIASES[name] || name;
 }
+/* 화면 표기 → Worker 허용 표기 (canonName의 역방향). Worker는 배포본 그대로 두고 쓰기 요청에서만 맞춰 보내요 */
+const WIRE_ALIASES = { "혜민님": "관리자 님", "준형님": "가족 계정" };
+export function toWireName(name) {
+  return WIRE_ALIASES[name] || name;
+}
 const AMAP = Object.fromEntries(ASSISTANTS.map((a) => [a.name, a]));
 
 for (const [oldName, newName] of Object.entries(NAME_ALIASES)) {
