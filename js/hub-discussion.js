@@ -307,7 +307,7 @@ async function submitComment(t) {
       state.threads[i] = Object.assign({}, state.threads[i], res.discussion);
     }
     render();
-    toast(`댓글을 저장했어요${res.commit?.short ? " · 커밋 " + res.commit.short : ""}`, "ok");
+    toast("댓글을 저장했어요", "ok");
   } catch (e) {
     toast("저장하지 못했어요: " + (e.message || e), "err");
   } finally {
@@ -335,7 +335,7 @@ async function submitConclusion(t) {
       state.conclStatus = null;
     }
     render();
-    toast(`안건을 저장했어요${res.commit?.short ? " · 커밋 " + res.commit.short : ""}`, "ok");
+    toast("안건을 저장했어요", "ok");
   } catch (e) {
     toast("저장하지 못했어요: " + (e.message || e), "err");
   } finally {
@@ -418,7 +418,7 @@ async function submitNewThread() {
     closeModal();
     history.replaceState(null, "", `discussion.html?d=${encodeURIComponent(state.threadId || "")}`);
     render();
-    toast(`새 안건을 올렸어요${res.commit?.short ? " · 커밋 " + res.commit.short : ""}`, "ok");
+    toast("새 안건을 올렸어요", "ok");
   } catch (e) {
     toast("저장하지 못했어요: " + (e.message || e), "err");
   } finally {

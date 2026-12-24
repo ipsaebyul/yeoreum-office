@@ -486,7 +486,7 @@ async function submitComment(card) {
     render();
     if (state.card) renderCardModal();
     document.getElementById("cmtText")?.focus();
-    toast(`댓글을 남겼어요${res.commit?.short ? " · 커밋 " + res.commit.short : ""}`, "ok");
+    toast("댓글을 남겼어요", "ok");
   } catch (e) {
     const oldWorker = e.status === 404 && (e.code === "not_found" || /없는 API|not.?found/i.test(e.message || ""));
     if (oldWorker) {
@@ -527,7 +527,7 @@ async function changeStatus(card, next) {
     const res = await apiWrite("PATCH", "/api/board/card", { project: state.projectId, id: card.id, patch: { status: next } });
     updateCardLocal(res.card);
     if (res.sha) state.board.sha = res.sha;
-    toast(`'${next}'(으)로 저장했어요${res.commit?.short ? " · 커밋 " + res.commit.short : ""}`, "ok");
+    toast(`'${next}'(으)로 저장했어요`, "ok");
     render();
     if (state.card) renderCardModal();
   } catch (e) {
@@ -608,7 +608,7 @@ async function submitNew() {
     state.newDraft = null;
     closeModals();
     render();
-    toast(`새 요청을 저장했어요${res.commit?.short ? " · 커밋 " + res.commit.short : ""}`, "ok");
+    toast("새 요청을 저장했어요", "ok");
   } catch (e) {
     toast("저장하지 못했어요: " + (e.message || e), "err");
   } finally {
