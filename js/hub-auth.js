@@ -1,6 +1,6 @@
 /* ==========================================================
    여름이네 비서실 — 3탭 허브 · 비밀번호 로그인 게이트
-   · 기존 Firebase Authentication(hyemin@ / jun@) 그대로 유지
+   · 기존 Firebase Authentication 계정 그대로 유지(내부 이메일은 매핑에만 보관)
    · 실시간 대화·RTDB 구독 없음 — 로그인 확인만 담당
    ========================================================== */
 
@@ -13,9 +13,10 @@ const FIREBASE_CONFIG = {
   messagingSenderId: "74439066190",
   appId: "1:74439066190:web:6cae0a8841376d875a791f",
 };
+// 화면에 보이는 이름 ↔ Firebase Auth 내부 이메일(기존 로그인 유지용, 화면에 노출하지 않음)
 const PROFILE_EMAILS = {
-  "혜민 님": "hyemin@yeoreum.local",
-  "준형 님": "jun@yeoreum.local",
+  "관리자 님": "hyemin@yeoreum.local",
+  "가족 계정": "jun@yeoreum.local",
 };
 
 const gate = document.getElementById("authGate");
@@ -25,7 +26,7 @@ const errEl = document.getElementById("authErr");
 const submitBtn = document.getElementById("authSubmit");
 const whoBtns = Array.from(document.querySelectorAll("[data-auth-who]"));
 
-let authWho = "혜민 님";
+let authWho = "관리자 님";
 let fbAuth = null;
 let fbAuthMod = null;
 const authListeners = [];
@@ -70,7 +71,7 @@ function clearErr() {
 
 whoBtns.forEach((btn) => {
   btn.addEventListener("click", () => {
-    authWho = btn.dataset.authWho || "혜민 님";
+    authWho = btn.dataset.authWho || "관리자 님";
     whoBtns.forEach((b) => b.classList.toggle("active", b === btn));
   });
 });
@@ -88,7 +89,7 @@ if (form) {
       showErr("로그인을 준비 중이에요. 잠시 후 다시 시도해 주세요.");
       return;
     }
-    const email = PROFILE_EMAILS[authWho] || PROFILE_EMAILS["혜민 님"];
+    const email = PROFILE_EMAILS[authWho] || PROFILE_EMAILS["관리자 님"];
     if (submitBtn) {
       submitBtn.disabled = true;
       submitBtn.textContent = "확인 중...";
@@ -117,10 +118,10 @@ if (form) {
 function updateWhoPill(email) {
   const pill = document.getElementById("whoPill");
   if (!pill) return;
-  const junEmail = PROFILE_EMAILS["준형 님"];
-  const hyeminEmail = PROFILE_EMAILS["혜민 님"];
-  if (email === junEmail) pill.textContent = "🌟 가족 계정";
-  else if (email === hyeminEmail) pill.textContent = "👑 관리자 님";
+  const familyEmail = PROFILE_EMAILS["가족 계정"];
+  const adminEmail = PROFILE_EMAILS["관리자 님"];
+  if (email === familyEmail) pill.textContent = "🌟 가족 계정";
+  else if (email === adminEmail) pill.textContent = "👑 관리자 님";
 }
 
 (async function initAuthGate() {
