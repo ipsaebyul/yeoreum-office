@@ -12,9 +12,22 @@
     "클로드"
   ],
   "source": "냠콩 작업 보드",
-  "exported_at": "2026-12-25T02:28:03+09:00",
+  "exported_at": "2026-12-25T02:44:46+09:00",
   "updated": "2026-12-25",
   "cards": [
+    {
+      "id": "nk-bd29c47b",
+      "title": "유아식 레시피 등록",
+      "status": "요청",
+      "summary": "중복 레시피 확인하여 중복이면 등록 안해도 됩니다.\n\n1. https://blog.naver.com/careerhyemi/224527662589\n2. https://blog.naver.com/mygrape123/224503295701\n3. https://blog.naver.com/mygrape123/224517929426\n4. https://blog.naver.com/mandu1114/224529260163\n5. https://blog.naver.com/novembro_12/224447602092",
+      "assignees": [
+        "스타크",
+        "관리자 님"
+      ],
+      "updated": "2026-12-25",
+      "created": "2026-12-25",
+      "link": null
+    },
     {
       "id": "nk-dabb5ff1",
       "title": "2026-12-24 아기 발달 체크 톤 검토·마이 키친 가격 재조정",
