@@ -258,6 +258,8 @@ a.mini.home-link:hover{filter:brightness(.99);}
 .auth-gate[hidden]{display:none !important;}
 .auth-gate{position:fixed;inset:0;z-index:900;display:flex;align-items:center;justify-content:center;padding:20px;
   background:radial-gradient(circle at top,#fff3e8 0%,#fde8ec 55%,#f9efe6 100%);}
+/* 로그인 상태 확인 중(pending): 로그인 폼 없이 배경만 잠시 덮어 두고, 확인이 끝나면(form=null일 때만) 폼을 보여요 */
+.auth-gate.pending .auth-card{display:none;}
 .auth-card{width:100%;max-width:380px;background:rgba(255,253,251,.96);border:1.5px solid #f2dfd2;border-radius:26px;
   padding:26px 22px;box-shadow:0 20px 50px rgba(139,98,72,.14);text-align:center;}
 .auth-badge{display:inline-block;font-family:var(--f-ui);font-size:12.5px;font-weight:700;color:#7b4e48;

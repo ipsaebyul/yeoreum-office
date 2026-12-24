@@ -35,6 +35,14 @@ function showGate() {
 function hideGate() {
   if (gate) gate.hidden = true;
 }
+// 로그인 확인이 끝났을 때(로그인됨/로그아웃/오류) '확인 중' 상태를 풀어요.
+// 페이지가 열릴 땐 gate 가 pending 상태라 로그인 폼 없이 배경만 보이고,
+// 여기서 pending 을 풀면 그때부터 user 가 null 인 경우에만 폼이 보여요.
+function resolveGate() {
+  if (!gate) return;
+  gate.classList.remove("pending");
+  gate.removeAttribute("aria-hidden");
+}
 function showErr(msg) {
   if (!errEl) return;
   errEl.textContent = msg;
@@ -109,6 +117,7 @@ function updateWhoPill(email) {
     fbAuth = authMod.getAuth(app);
     fbAuthMod = authMod;
     authMod.onAuthStateChanged(fbAuth, (user) => {
+      resolveGate();
       if (user) {
         hideGate();
         clearErr();
@@ -120,6 +129,7 @@ function updateWhoPill(email) {
       }
     });
   } catch (err) {
+    resolveGate();
     showGate();
     showErr("연결에 문제가 있어요. 인터넷 연결을 확인한 뒤 새로고침해 주세요.");
   }

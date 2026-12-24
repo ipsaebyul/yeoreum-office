@@ -14,8 +14,9 @@
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="preconnect" href="https://www.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Gowun+Dodum&family=Jua&family=Noto+Sans+KR:wght@400;700;900&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="hub.css?v=20261223a">
+<link rel="stylesheet" href="hub.css?v=20261224a">
 </head>
 <body>
 <div class="page t1">
@@ -99,7 +100,7 @@
 </div>
 
 <!-- 비밀번호 로그인 게이트 (Firebase Auth) -->
-<div class="auth-gate" id="authGate" role="dialog" aria-modal="true" aria-labelledby="authTitle">
+<div class="auth-gate pending" id="authGate" role="dialog" aria-modal="true" aria-labelledby="authTitle" aria-hidden="true">
   <div class="auth-card">
     <div class="auth-badge">🌷 여름이네 비서실</div>
     <h2 class="auth-title" id="authTitle">비밀번호를 입력해 주세요</h2>
@@ -117,6 +118,6 @@
   </div>
 </div>
 
-<script type="module" src="js/hub-auth.js?v=20261223a"></script>
+<script type="module" src="js/hub-auth.js?v=20261224a"></script>
 </body>
 </html>
