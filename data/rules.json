@@ -301,5 +301,8 @@
     "discussions": 4,
     "drafts": 8,
     "logs": 49
+  },
+  "board_notes": {
+    "yeonmot": "연못 보드의 모든 카드 담당자(assignees)에는 가족 계정(화면 표기: 🌟 준형님)이 이해관계자로 함께 포함돼요."
   }
 }
