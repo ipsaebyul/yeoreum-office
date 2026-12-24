@@ -1,0 +1,129 @@
+{
+  "schema": 1,
+  "project": "content",
+  "title": "📝 콘텐츠 발행 보드",
+  "short": "블로그",
+  "emoji": "📝",
+  "tone": "blog",
+  "subtitle": "인스타그램 · 스레드 · 카톡 테마 · 콘텐츠 발행",
+  "team": [
+    "토르",
+    "뮤즈",
+    "클로드"
+  ],
+  "source": "콘텐츠 발행 보드",
+  "exported_at": "2026-12-24T17:56:38+09:00",
+  "updated": "2026-12-24",
+  "cards": [
+    {
+      "id": "ct-791ee115",
+      "title": "거북섬 카페 피크닉-블로그 초안",
+      "status": "완료",
+      "summary": "드라이브 '거북섬 카페 피크닉' 폴더의 사진 8장(2025년 11월 16일 저녁 촬영)으로 쓴 아기랑 카페 나들이 초안이에요. 관리자 님 검토 대기.",
+      "assignees": [
+        "클로드"
+      ],
+      "updated": "2026-12-24",
+      "link": "https://drive.google.com/drive/folders/1K7A7dRTDesGwqPMLyZlNS9_tTMlrkYpv",
+      "draft": "drafts/blog-turtle-island-cafe-picnic.md"
+    },
+    {
+      "id": "ct-76d61ba7",
+      "title": "크리스마스 아기 나들이 카드뉴스 7장 제작·업로드",
+      "status": "완료",
+      "summary": "교보손글씨 전량 교체(11,172자) 및 아기 친화 대형 트리 카페 3곳 추가 리뉴얼 완료 후 @nyamkong.app 스레드 업로드 완료.",
+      "assignees": [
+        "토르"
+      ],
+      "updated": "2026-12-24",
+      "link": "https://www.threads.com/@nyamkong.app/post/DhT2j1ikjIo",
+      "note": "- 기존 서브셋 폰트 깨짐(`롯·켓·팅`)을 `KyoboHandFull.woff` 전량 교체로 수정(비공백 폴백 0건)\n- 아기 친화 대형 트리 카페 3곳(포레스트아웃팅스 송도점·도아시스·레드파이프) 및 크리스마스 엽서풍 배경 리뉴얼(총 7장)\n- 2026-12-24 `@nyamkong.app` 스레드 업로드 완료\n"
+    },
+    {
+      "id": "ct-a357e95a",
+      "title": "아기 100일-블로그 초안",
+      "status": "대기",
+      "summary": "드라이브 '아기 100일' 폴더의 사진 9장·움직이는 사진 3개(2025년 7월 4일 촬영)로 쓴 백일 잔치 블로그 초안이에요. 관리자 님 검토 대기.",
+      "assignees": [
+        "클로드"
+      ],
+      "updated": "2026-12-24",
+      "link": "https://drive.google.com/drive/folders/1pazNQgphA6nnoV16v4F9xmumsaoUryVn",
+      "draft": "drafts/blog-baby-100days.md"
+    },
+    {
+      "id": "ct-8abf8a21",
+      "title": "100일사진촬영-블로그 초안",
+      "status": "대기",
+      "summary": "드라이브 '100일사진촬영' 폴더의 사진 23장·움직이는 사진 3개(2025년 8월 13일 촬영)로 쓴 스튜디오 촬영 후기 초안이에요. 관리자 님 검토 대기.",
+      "assignees": [
+        "클로드"
+      ],
+      "updated": "2026-12-24",
+      "link": "https://drive.google.com/drive/folders/1Yoo4D7mRRzna9po0c9ZQOfHC4oKcC8lV",
+      "draft": "drafts/blog-100days-photo-shoot.md"
+    },
+    {
+      "id": "ct-1dcff392",
+      "title": "디즈니 모빌-블로그 초안",
+      "status": "대기",
+      "summary": "드라이브 '디즈니 모빌' 폴더의 사진 2장(2025년 7월 13일 촬영)으로 쓴 짧은 모빌 후기 초안이에요. 영상 1개는 10MB가 넘어 열어 보지 못했어요. 관리자 님 검토 대기.",
+      "assignees": [
+        "클로드"
+      ],
+      "updated": "2026-12-24",
+      "link": "https://drive.google.com/drive/folders/1GdjBSHc8gfRrlZMh0WmTn5f3APlk5BnR",
+      "draft": "drafts/blog-disney-mobile.md"
+    },
+    {
+      "id": "ct-1fbfbc68",
+      "title": "시흥 프리미엄 아울렛 / 기저귀 똥샘 주의보-블로그 초안",
+      "status": "완료",
+      "summary": "드라이브 '시흥 프리미엄 아울렛 / 기저귀 똥샘 주의보' 폴더의 사진 7장·짧은 영상 1개(2025년 6월 11일 촬영)로 쓴 블로그 초안이에요. 관리자 님 검토 대기.",
+      "assignees": [
+        "클로드"
+      ],
+      "updated": "2026-12-23",
+      "link": "https://drive.google.com/drive/folders/1spDdyoK3e0rH0m4la4FlN4Jm433MAjsh",
+      "edited": "2026-12-24",
+      "draft": "drafts/blog-siheung-outlet-diaper.md"
+    },
+    {
+      "id": "ct-bdf06a5d",
+      "title": "양모자 헬로키티 겨울 카톡 테마 드라이브 업로드·블로그 썸네일",
+      "status": "완료",
+      "summary": "v1.0.6 구글 드라이브 업로드(비공개 유지) 및 1080×1080 블로그 썸네일 제작·게시 완료(조회수 1위 37건)",
+      "assignees": [
+        "토르"
+      ],
+      "updated": "2026-12-23",
+      "link": null,
+      "note": "$- Google Drive `카카오톡 테마 공유용` 폴더에 `hellokitty_sheep_winter_2026.ktheme`(`v1.0.6`, 1.63MB) 업로드 완료 (현재 비공개 유지)\\\n- 네이버 블로그 대표 썸네일(`1080×1080` PNG, 카드뉴스와 동일한 파우더 블루+베이비 핑크 스프링노트 톤, 개인 이름 0건) 제작·전달\\\n- 13:52 블로그 글 게시 후 18:24 기준 조회수 37건으로 일간 1위 기록\n"
+    },
+    {
+      "id": "ct-2135d2a4",
+      "title": "요거트 팬케이크 카드뉴스 6장 업로드",
+      "status": "완료",
+      "summary": "냠콩 스레드 홍보 1순위 제안 항목",
+      "assignees": [
+        "토르",
+        "뮤즈"
+      ],
+      "updated": "2026-12-23",
+      "link": null
+    },
+    {
+      "id": "ct-75c004e6",
+      "title": "양모자 헬로키티 겨울 카톡 테마 배포",
+      "status": "완료",
+      "summary": "토르 최종본 v1.0.6 및 카드뉴스 5장 완료 · 뮤즈 언급 v1.0.8과 버전 차이 확인 후 배포",
+      "assignees": [
+        "토르",
+        "뮤즈",
+        "관리자 님"
+      ],
+      "updated": "2026-12-23",
+      "link": null
+    }
+  ]
+}

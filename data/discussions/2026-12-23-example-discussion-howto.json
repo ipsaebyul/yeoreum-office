@@ -1,0 +1,19 @@
+{
+  "schema": 1,
+  "id": "ds-8856c470",
+  "file": "2026-12-23-example-discussion-howto.json",
+  "title": "[예시] 비서실 전체 안건 토론 올리는 법",
+  "status": "확정",
+  "participants": [
+    "전체"
+  ],
+  "project": "commons",
+  "created": "2026-12-23",
+  "updated": "2026-12-23",
+  "link": null,
+  "conclusion_short": "안건 1개 = 행 1개, 댓글에 [닉네임] 의견, 뮤즈가 결론 3줄 요약 후 확정",
+  "conclusion_lines": [],
+  "body": "",
+  "draft": null,
+  "comments": []
+}

@@ -28,6 +28,22 @@ const whoBtns = Array.from(document.querySelectorAll("[data-auth-who]"));
 let authWho = "혜민 님";
 let fbAuth = null;
 let fbAuthMod = null;
+const authListeners = [];
+
+// 다른 허브 스크립트(hub-core.js)가 로그인 토큰을 읽을 수 있게 통로만 열어 둬요.
+// (토큰은 메모리에서만 읽고 어디에도 저장하지 않아요.)
+window.__yeoreumAuth = {
+  getUser: () => (fbAuth && fbAuth.currentUser) || null,
+  getIdToken: async () => {
+    try {
+      const u = fbAuth && fbAuth.currentUser;
+      return u ? await u.getIdToken() : null;
+    } catch (e) {
+      return null;
+    }
+  },
+  onAuth: (cb) => { if (typeof cb === "function") authListeners.push(cb); },
+};
 
 function showGate() {
   if (gate) gate.hidden = false;
@@ -103,8 +119,8 @@ function updateWhoPill(email) {
   if (!pill) return;
   const junEmail = PROFILE_EMAILS["준형 님"];
   const hyeminEmail = PROFILE_EMAILS["혜민 님"];
-  if (email === junEmail) pill.textContent = "🌟 준형 님";
-  else if (email === hyeminEmail) pill.textContent = "👑 혜민 님";
+  if (email === junEmail) pill.textContent = "🌟 가족 계정";
+  else if (email === hyeminEmail) pill.textContent = "👑 관리자 님";
 }
 
 (async function initAuthGate() {
@@ -127,6 +143,7 @@ function updateWhoPill(email) {
         showGate();
         document.body.classList.remove("authed");
       }
+      authListeners.forEach((cb) => { try { cb(user || null); } catch (e) { /* ignore */ } });
     });
   } catch (err) {
     resolveGate();

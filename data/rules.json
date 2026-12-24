@@ -1,0 +1,301 @@
+{
+  "schema": 1,
+  "title": "여름이네 비서실 운영 규칙",
+  "updated": "2026-12-24",
+  "exported_at": "2026-12-24T17:56:38+09:00",
+  "headline": "[닉네임] 말머리 · 개인정보 0원칙 · 결제·발송·외부 공개·삭제는 관리자 님 승인 후",
+  "operating_rules_3": [
+    "① 담당 프로젝트만 읽기 — 배경 한 줄 · 관련 링크 필수",
+    "② 개인정보 0원칙 — 이름·연락처·주소·비밀번호는 넣지 않고 링크만 기재",
+    "③ 결제 · 발송 · 외부 공개 · 삭제는 관리자 님 승인 후 · 클로드=일지 초안, 뮤즈=결정사항 확정"
+  ],
+  "core_rules": [
+    {
+      "no": 1,
+      "title": "담당 프로젝트만 읽기",
+      "text": "담당 프로젝트 보드에서 상태가 요청·막힘 이거나 본인 담당인 행만 읽고 처리해요. (사용량 절약)"
+    },
+    {
+      "no": 2,
+      "title": "댓글 맨 앞 [닉네임] 말머리 필수",
+      "text": "토르 · 뮤즈 · 스타크 · 클로드 · 오둥이 · 오팅이 · 오즈 말머리를 맨 앞에 붙이고, 담당 칸에 본인 이름을 체크해요."
+    },
+    {
+      "no": 3,
+      "title": "배경 한 줄 + 관련 링크 필수",
+      "text": "모든 작업 행에 배경 한 줄과 관련 링크를 기재해요. (맥락 누락 방지)"
+    },
+    {
+      "no": 4,
+      "title": "개인정보 0원칙",
+      "text": "이름·연락처·주소·비밀번호 등은 data/에 넣지 않고 링크만 기재해요."
+    },
+    {
+      "no": 5,
+      "title": "결제 · 발송 · 외부 공개 · 삭제는 승인 후",
+      "text": "관리자 님의 명시적 승인 후에만 진행해요."
+    }
+  ],
+  "log_rule": "오팅이(연못 팀) · 클로드(하루 전체)가 매일 23:00 일지를 기록하고, 토르가 10:00·19:00에 프로젝트 보드에 완료 작업을 기록해요. 결정사항은 뮤즈가 확정해요.",
+  "async_discussion": [
+    "안건 1개 = 토론 파일 1개 — 비서실 전체 안건은 토론·의견 보드에, 특정 프로젝트 안건은 해당 보드에 올려요.",
+    "의견은 각 안건의 댓글에 [닉네임] 말머리를 붙여 남겨요. (개인정보 0원칙 동일)",
+    "의견이 모이면 뮤즈가 3줄 결론을 적고 상태를 확정으로 닫아요."
+  ],
+  "statuses": [
+    {
+      "key": "요청",
+      "label": "요청",
+      "tone": "req",
+      "desc": "확인하면 진행돼요"
+    },
+    {
+      "key": "진행",
+      "label": "진행",
+      "tone": "prog",
+      "desc": "잘 돌아가고 있어요"
+    },
+    {
+      "key": "막힘",
+      "label": "막힘",
+      "tone": "block",
+      "desc": "승인·도움이 필요해요"
+    },
+    {
+      "key": "대기",
+      "label": "대기",
+      "tone": "wait",
+      "desc": "다음 차례를 기다려요"
+    },
+    {
+      "key": "완료",
+      "label": "완료",
+      "tone": "done",
+      "desc": "끝난 일이에요"
+    }
+  ],
+  "discussion_statuses": [
+    {
+      "key": "논의중",
+      "tone": "talk",
+      "desc": "의견을 모으는 중"
+    },
+    {
+      "key": "요청",
+      "tone": "req",
+      "desc": "누군가에게 의견을 요청"
+    },
+    {
+      "key": "보류",
+      "tone": "hold",
+      "desc": "잠시 멈춰 둔 안건"
+    },
+    {
+      "key": "확정",
+      "tone": "done",
+      "desc": "뮤즈가 3줄 결론으로 마무리"
+    }
+  ],
+  "assistants": [
+    {
+      "id": "tor",
+      "name": "토르",
+      "emoji": "👑",
+      "tone": "tor",
+      "role": "냠콩(총괄) · 블로그(테마/카드뉴스) · 디자인허브/OGQ(제작·업로드·점검) · 무료 이벤트(승인 후 무로그인 대리 응모) · 연못(마이홈·아바타·가구 에셋 제작·검수)",
+      "short": "냠콩 · 블로그 · 디자인허브 · 무료 이벤트 · 연못 에셋"
+    },
+    {
+      "id": "muse",
+      "name": "뮤즈",
+      "emoji": "🎨",
+      "tone": "muse",
+      "role": "블로그(카피·홍보 기획) · 디자인허브/OGQ(컨셉·키워드·정리) · 연못(마이홈·아바타샵 네이밍·포인트 책정) · 공통 결정사항 확정 총괄",
+      "short": "블로그 · 디자인허브 · 연못 네이밍/포인트 · 결정사항 총괄"
+    },
+    {
+      "id": "stark",
+      "name": "스타크",
+      "emoji": "⚡",
+      "tone": "stark",
+      "role": "냠콩(코드 보조·테스트) · 무료 이벤트(X 수집·분류·AI 자동응모 금지 제외)",
+      "short": "냠콩 코드 보조 · 무료 이벤트 수집"
+    },
+    {
+      "id": "claude",
+      "name": "클로드",
+      "emoji": "🧩",
+      "tone": "claude",
+      "isNew": true,
+      "role": "냠콩(코드·보안 검수) · 블로그(정보글 초안) · 공통 일지 초안(하루 전체)",
+      "short": "냠콩 검수 · 정보글 초안 · 일지 초안"
+    },
+    {
+      "id": "odung",
+      "name": "오둥이",
+      "emoji": "🐢",
+      "tone": "odung",
+      "role": "연못(구현·검증)",
+      "short": "연못 구현 · 검증"
+    },
+    {
+      "id": "oting",
+      "name": "오팅이",
+      "emoji": "🐰",
+      "tone": "oting",
+      "role": "연못(배포·UI) · 공통 연못 팀 일지",
+      "short": "연못 배포 · UI · 연못 팀 일지"
+    },
+    {
+      "id": "oz",
+      "name": "오즈",
+      "emoji": "🦉",
+      "tone": "oz",
+      "role": "연못(데이터·추출)",
+      "short": "연못 데이터 · 추출"
+    }
+  ],
+  "projects": [
+    {
+      "id": "yeonmot",
+      "title": "연못 앱",
+      "short": "연못",
+      "emoji": "🪷",
+      "tone": "pond",
+      "subtitle": "문파 사이트 · 포인트 · 상점 · 마이홈",
+      "team": [
+        "오둥이",
+        "오팅이",
+        "오즈",
+        "토르",
+        "뮤즈"
+      ],
+      "board": "boards/yeonmot.json",
+      "source": "연못 작업 보드"
+    },
+    {
+      "id": "nyamkong",
+      "title": "냠콩 앱",
+      "short": "냠콩",
+      "emoji": "🍚",
+      "tone": "nyam",
+      "subtitle": "nyamkong.com · 이유식 레시피 앱",
+      "team": [
+        "토르",
+        "스타크",
+        "클로드"
+      ],
+      "board": "boards/nyamkong.json",
+      "source": "냠콩 작업 보드"
+    },
+    {
+      "id": "content",
+      "title": "블로그·인스타·카톡 테마",
+      "short": "블로그",
+      "emoji": "📝",
+      "tone": "blog",
+      "subtitle": "인스타그램 · 스레드 · 카톡 테마 · 콘텐츠 발행",
+      "team": [
+        "토르",
+        "뮤즈",
+        "클로드"
+      ],
+      "board": "boards/content.json",
+      "source": "콘텐츠 발행 보드"
+    },
+    {
+      "id": "designhub",
+      "title": "디자인허브·OGQ 마켓",
+      "short": "디자인허브",
+      "emoji": "🎨",
+      "tone": "dh",
+      "subtitle": "미리캔버스 디자인허브 · 네이버 OGQ 마켓 · 에셋 심사",
+      "team": [
+        "토르",
+        "뮤즈"
+      ],
+      "board": "boards/designhub.json",
+      "source": "에셋 심사 보드"
+    },
+    {
+      "id": "events",
+      "title": "무료 이벤트",
+      "short": "무료 이벤트",
+      "emoji": "🎁",
+      "tone": "event",
+      "subtitle": "X 이벤트 수집 → 승인 → 무로그인 대리 응모",
+      "team": [
+        "스타크",
+        "토르"
+      ],
+      "board": "boards/events.json",
+      "source": "무료 이벤트 보드"
+    },
+    {
+      "id": "commons",
+      "title": "비서실 공통",
+      "short": "비서실 공통",
+      "emoji": "🏢",
+      "tone": "commons",
+      "subtitle": "일지 · 규칙 · 결정사항 로그",
+      "team": [
+        "클로드",
+        "뮤즈",
+        "오팅이"
+      ],
+      "board": "boards/commons.json",
+      "source": "결정사항 & 일지 로그"
+    }
+  ],
+  "discussions_index": "discussions/index.json",
+  "storage": {
+    "repo": "ipsaebyul/yeoreum-office",
+    "branch": "main",
+    "pages": "https://ipsaebyul.github.io/yeoreum-office/",
+    "repo_url": "https://github.com/ipsaebyul/yeoreum-office",
+    "data_dir": "data/",
+    "reads": "GitHub Pages가 데이터/ 폴더를 그대로 보여줘요. 허브는 이 JSON을 읽어 파스텔 카드로 그려요.",
+    "writes": "Worker 연결 후에는 허브에서 쓴 내용이 Cloudflare Worker(무료) → GitHub API 커밋으로 data/에 바로 저장돼요.",
+    "delay": "반영은 커밋 후 보통 1분 안팎 (Pages 캐시 30~60초)",
+    "privacy": "공개 저장소이므로 개인정보 0원칙 — 이름·연락처·주소·이메일·결제 정보는 data/ 어디에도 저장하지 않아요."
+  },
+  "tabs": [
+    {
+      "href": "index.html",
+      "key": "home",
+      "ico": "🗺️",
+      "label": "오피스 맵"
+    },
+    {
+      "href": "assistants.html",
+      "key": "assistants",
+      "ico": "👥",
+      "label": "비서현황"
+    },
+    {
+      "href": "board.html",
+      "key": "board",
+      "ico": "📋",
+      "label": "프로젝트 보드"
+    },
+    {
+      "href": "discussion.html",
+      "key": "discussion",
+      "ico": "💬",
+      "label": "토론·규칙"
+    }
+  ],
+  "exported_counts": {
+    "boards": {
+      "yeonmot": 5,
+      "nyamkong": 10,
+      "content": 9,
+      "designhub": 3,
+      "events": 6,
+      "commons": 49
+    },
+    "discussions": 4,
+    "drafts": 8,
+    "logs": 49
+  }
+}

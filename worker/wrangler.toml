@@ -1,0 +1,14 @@
+# 여름이네 비서실 — Cloudflare Worker 쓰기 프록시 (wrangler 로 배포할 때 쓰는 템플릿)
+# 대시보드에서 코드를 붙여넣는 방식이면 이 파일은 없어도 돼요.
+name = "yeoreum-office-hub"
+main = "index.js"
+compatibility_date = "2026-12-01"
+
+[vars]
+GITHUB_REPO = "ipsaebyul/yeoreum-office"
+GITHUB_BRANCH = "main"
+ALLOWED_ORIGIN = "https://ipsaebyul.github.io"
+
+# Secret 은 저장소에 쓰지 말고 아래 명령 또는 Cloudflare 대시보드에서만 넣어요.
+#   wrangler secret put GITHUB_TOKEN
+#   wrangler secret put FIREBASE_WEB_API_KEY

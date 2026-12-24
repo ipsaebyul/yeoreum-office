@@ -1,0 +1,52 @@
+{
+  "schema": 1,
+  "project": "designhub",
+  "title": "🎨 에셋 심사 보드",
+  "short": "디자인허브",
+  "emoji": "🎨",
+  "tone": "dh",
+  "subtitle": "미리캔버스 디자인허브 · 네이버 OGQ 마켓 · 에셋 심사",
+  "team": [
+    "토르",
+    "뮤즈"
+  ],
+  "source": "에셋 심사 보드",
+  "exported_at": "2026-12-24T17:56:38+09:00",
+  "updated": "2026-12-23",
+  "cards": [
+    {
+      "id": "dh-f26db061",
+      "title": "OGQ 마켓 겨울 간식 스티커 24종",
+      "status": "대기",
+      "summary": "12/19 심사 접수 · 결과 대기",
+      "assignees": [
+        "토르"
+      ],
+      "updated": "2026-12-23",
+      "link": null
+    },
+    {
+      "id": "dh-27562765",
+      "title": "새학기 1안·3안 로컬 대기 40종",
+      "status": "대기",
+      "summary": "빈 슬롯 열리면 타이트 크롭 후 순차 제출",
+      "assignees": [
+        "토르",
+        "뮤즈"
+      ],
+      "updated": "2026-12-23",
+      "link": null
+    },
+    {
+      "id": "dh-2e1e3f88",
+      "title": "디자인허브 심사 대기 100/100",
+      "status": "대기",
+      "summary": "ns4·cal3·cal2·cal1·emotion 각 20종 심사 중 · 밤사이 60종 승인 완료",
+      "assignees": [
+        "토르"
+      ],
+      "updated": "2026-12-23",
+      "link": null
+    }
+  ]
+}

@@ -8,7 +8,7 @@
 <meta name="apple-mobile-web-app-status-bar-style" content="default">
 <meta name="apple-mobile-web-app-title" content="여름이네 비서실">
 <title>여름이네 비서실 — 🗺️ 오피스 맵</title>
-<meta name="description" content="여름이네 비서실 — 오피스 맵 · 비서현황 · 노션 바로가기 3탭 허브">
+<meta name="description" content="여름이네 비서실 — 오피스 맵 · 비서현황 · 프로젝트 보드 · 토론·규칙 4탭 GitHub 웹 허브">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ctext y='.9em' font-size='90'%3E%F0%9F%91%91%3C/text%3E%3C/svg%3E">
 <link rel="apple-touch-icon" sizes="180x180" href="assets/apple-touch-icon.png">
 <link rel="manifest" href="manifest.webmanifest">
@@ -16,7 +16,7 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="preconnect" href="https://www.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Gowun+Dodum&family=Jua&family=Noto+Sans+KR:wght@400;700;900&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="hub.css?v=20261224a">
+<link rel="stylesheet" href="hub.css?v=20261224b">
 </head>
 <body>
 <div class="page t1">
@@ -27,11 +27,11 @@
       <div class="logo" aria-hidden="true">👑</div>
       <div>
         <h1>여름이네 비서실</h1>
-        <p><span class="live-dot"></span>혜민 님 전용 · 노션 작업실과 함께</p>
+        <p><span class="live-dot"></span>관리자 님 전용 · GitHub 작업실과 함께</p>
       </div>
     </div>
     <div class="hdr-right">
-      <span class="pill" id="whoPill">👑 혜민 님</span>
+      <span class="pill" id="whoPill">👑 관리자 님</span>
     </div>
   </header>
 
@@ -39,16 +39,29 @@
     <nav class="tabs" aria-label="비서실 메뉴">
       <a class="tab active" href="index.html" aria-current="page"><span class="ico">🗺️</span>오피스 맵</a>
       <a class="tab" href="assistants.html"><span class="ico">👥</span>비서현황</a>
-      <a class="tab" href="notion.html"><span class="ico">📒</span>노션 바로가기</a>
+      <a class="tab" href="board.html"><span class="ico">📋</span>프로젝트 보드</a>
+      <a class="tab" href="discussion.html"><span class="ico">💬</span>토론·규칙</a>
+      <span class="tabs-right"><span class="mini" id="repoPulse">📦 data/ · 불러오는 중</span></span>
     </nav>
   </div>
 
   <main class="main">
-    <div class="intro">
-      <span class="kicker">🌷 여름이네 비서실 본부</span>
-      <h2>혜민 님, 비서 <em>7명</em>이 오늘도 일하고 있어요</h2>
-      <p class="sub">🗺️ 오피스 맵 · 🚪 바로가기 2개 · 📒 노션 페이지 6개</p>
-    </div>
+    <!-- 히어로 · 빠른 현황 4칩 -->
+    <section class="hero-main">
+      <span class="hkicker">🌷 여름이네 비서실 본부</span>
+      <h2>관리자 님, 오늘도 비서 <em>7명</em>이<br>7개 보드를 같이 움직이고 있어요</h2>
+      <div class="hsub">
+        <span id="homeDate">2026.12.24 (목) 기준</span><span class="dot"></span>
+        <span>📦 data/에서 방금 불러옴</span><span class="dot"></span>
+        <span>노션 앱 열 필요 없어요</span>
+      </div>
+      <div class="stats" id="homeStats" aria-label="빠른 현황">
+        <div class="stat req"><span class="num">–</span><span class="lb"><b>요청</b><span>확인하면 진행돼요</span></span></div>
+        <div class="stat prog"><span class="num">–</span><span class="lb"><b>진행 중</b><span>잘 돌아가고 있어요</span></span></div>
+        <div class="stat block"><span class="num">–</span><span class="lb"><b>막힘</b><span>승인·도움이 필요해요</span></span></div>
+        <div class="stat done"><span class="num">–</span><span class="lb"><b>이번 주 완료</b><span>이번 주</span></span></div>
+      </div>
+    </section>
 
     <div class="grid1">
       <section class="card map-card">
@@ -95,7 +108,29 @@
       </section>
     </div>
 
-    <footer class="foot">📒 <b>모든 작업 · 결정사항 · 기록은 노션에서 관리해요</b></footer>
+    <!-- 오늘 결정할 것 · 막힌 것 -->
+    <section class="hsec" aria-labelledby="todayTitle">
+      <div class="hsec-head">
+        <h2 id="todayTitle">⚡ 오늘 결정할 것 · 막힌 것</h2>
+        <a class="see" href="discussion.html">전체 보기 →</a>
+      </div>
+      <div class="dgrid" id="todayGrid">
+        <div class="empty-card">📦 data/에서 오늘 안건을 불러오고 있어요…</div>
+      </div>
+    </section>
+
+    <!-- 프로젝트 보드 -->
+    <section class="hsec" aria-labelledby="projTitle">
+      <div class="hsec-head">
+        <h2 id="projTitle">🗂️ 프로젝트 보드</h2>
+        <span class="date">보드 6 + 토론 + 저장소</span>
+      </div>
+      <div class="pgrid" id="projectGrid">
+        <div class="empty-card">📦 프로젝트 카드를 불러오고 있어요…</div>
+      </div>
+    </section>
+
+    <footer class="foot">📦 <b>모든 작업 · 결정사항 · 기록은 GitHub data/에 커밋돼요</b><br>노션은 1주일 읽기 전용 백업으로 보관 중이에요</footer>
   </main>
 </div>
 
@@ -118,6 +153,8 @@
   </div>
 </div>
 
-<script type="module" src="js/hub-auth.js?v=20261224a"></script>
+<script src="js/hub-config.js?v=20261224b"></script>
+<script type="module" src="js/hub-auth.js?v=20261224b"></script>
+<script type="module" src="js/hub-home.js?v=20261224b"></script>
 </body>
 </html>

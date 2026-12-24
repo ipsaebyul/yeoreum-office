@@ -1,0 +1,61 @@
+{
+  "schema": 1,
+  "updated": "2026-12-24",
+  "threads": [
+    {
+      "file": "2026-12-24-mykitchen-price-review.json",
+      "id": "ds-5d4c33dd",
+      "title": "냠콩 「마이 키친」 아이템 전체 가격 재조정 (뮤즈 검토)",
+      "status": "확정",
+      "updated": "2026-12-24",
+      "participants": [
+        "토르",
+        "뮤즈"
+      ],
+      "project": "nyamkong",
+      "comments": 4,
+      "draft": "drafts/nyamkong-mykitchen-price-review.md"
+    },
+    {
+      "file": "2026-12-24-baby-development-check.json",
+      "id": "ds-3c0e296c",
+      "title": "냠콩 「아기 발달 체크」 서브탭 초안 공유 — 문장 다듬기·의견 수렴",
+      "status": "논의중",
+      "updated": "2026-12-24",
+      "participants": [
+        "토르",
+        "뮤즈",
+        "클로드"
+      ],
+      "project": "nyamkong",
+      "comments": 5,
+      "draft": "drafts/nyamkong-baby-development-check.md"
+    },
+    {
+      "file": "2026-12-23-nyamkong-promotion.json",
+      "id": "ds-6a098fff",
+      "title": "냠콩(nyamkong.com) 홍보 방법·우선순위 의견 수렴",
+      "status": "논의중",
+      "updated": "2026-12-23",
+      "participants": [
+        "전체"
+      ],
+      "project": "nyamkong",
+      "comments": 6,
+      "draft": "drafts/nyamkong-promotion-plan.md"
+    },
+    {
+      "file": "2026-12-23-example-discussion-howto.json",
+      "id": "ds-8856c470",
+      "title": "[예시] 비서실 전체 안건 토론 올리는 법",
+      "status": "확정",
+      "updated": "2026-12-23",
+      "participants": [
+        "전체"
+      ],
+      "project": "commons",
+      "comments": 0,
+      "draft": null
+    }
+  ]
+}

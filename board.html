@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#FFF8F2">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<meta name="apple-mobile-web-app-title" content="여름이네 비서실">
+<title>여름이네 비서실 — 📋 프로젝트 보드</title>
+<meta name="description" content="여름이네 비서실 — 프로젝트별 작업 보드 (칸반 · 표) · GitHub data/ 저장소">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ctext y='.9em' font-size='90'%3E%F0%9F%91%91%3C/text%3E%3C/svg%3E">
+<link rel="apple-touch-icon" sizes="180x180" href="assets/apple-touch-icon.png">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="preconnect" href="https://www.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Gowun+Dodum&family=Jua&family=Noto+Sans+KR:wght@400;700;900&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="hub.css?v=20261224b">
+</head>
+<body>
+<div class="page t3 wide">
+  <span class="blob blob-1"></span><span class="blob blob-2"></span><span class="blob blob-3"></span><span class="blob blob-4"></span>
+
+  <header class="hdr">
+    <div class="brand">
+      <div class="logo" aria-hidden="true">👑</div>
+      <div>
+        <h1>여름이네 비서실</h1>
+        <p><span class="live-dot"></span>관리자 님 전용 · GitHub 작업실과 함께</p>
+      </div>
+    </div>
+    <div class="hdr-right">
+      <span class="pill" id="whoPill">👑 관리자 님</span>
+    </div>
+  </header>
+
+  <div class="tabsbar">
+    <nav class="tabs" aria-label="비서실 메뉴">
+      <a class="tab" href="index.html"><span class="ico">🗺️</span>오피스 맵</a>
+      <a class="tab" href="assistants.html"><span class="ico">👥</span>비서현황</a>
+      <a class="tab active" href="board.html" aria-current="page"><span class="ico">📋</span>프로젝트 보드</a>
+      <a class="tab" href="discussion.html"><span class="ico">💬</span>토론·규칙</a>
+      <span class="tabs-right"><span class="mini" id="repoPulse">📦 data/boards · 불러오는 중</span></span>
+    </nav>
+  </div>
+
+  <main class="main">
+    <div class="board-head">
+      <div>
+        <div class="crumb">📋 프로젝트 보드 <span>/</span> <b id="crumbName">…</b></div>
+        <h2 id="boardTitle">보드를 불러오고 있어요…</h2>
+        <div class="bsub" id="boardSub"></div>
+      </div>
+      <div class="board-tools">
+        <div class="seg" role="group" aria-label="보기 방식">
+          <button type="button" id="viewKanban">📋 칸반</button>
+          <button type="button" id="viewTable">☰ 표</button>
+        </div>
+        <button type="button" class="btn-ghost pri" id="btnNew">＋ 새 요청</button>
+      </div>
+    </div>
+
+    <div class="pchips" id="projectChips" aria-label="프로젝트 전환"></div>
+    <div class="filters" id="filters"></div>
+
+    <div class="kanban" id="kanban" aria-label="칸반 보드"></div>
+    <div class="btable-wrap" id="tableView" hidden></div>
+    <div class="mlist mob-only" id="listView" hidden></div>
+
+    <div class="board-note" id="boardNote"></div>
+
+    <footer class="foot">📦 <b>모든 작업 · 결정사항 · 기록은 GitHub data/에 커밋돼요</b><br>노션은 1주일 읽기 전용 백업으로 보관 중이에요</footer>
+  </main>
+</div>
+
+<!-- 카드 상세 모달 -->
+<div class="modal" id="cardModal" hidden>
+  <div class="sheet" role="dialog" aria-modal="true" aria-labelledby="cardModalTitle" id="cardSheet"></div>
+</div>
+
+<!-- 새 요청 모달 -->
+<div class="modal" id="newModal" hidden>
+  <div class="sheet" role="dialog" aria-modal="true" aria-labelledby="newModalTitle" id="newSheet"></div>
+</div>
+
+<!-- 비밀번호 로그인 게이트 (Firebase Auth) -->
+<div class="auth-gate pending" id="authGate" role="dialog" aria-modal="true" aria-labelledby="authTitle" aria-hidden="true">
+  <div class="auth-card">
+    <div class="auth-badge">🌷 여름이네 비서실</div>
+    <h2 class="auth-title" id="authTitle">비밀번호를 입력해 주세요</h2>
+    <p class="auth-sub">접속할 사람을 고르고 비밀번호를 치면 바로 들어가요.</p>
+    <form id="authForm" class="auth-form">
+      <div class="auth-who" role="radiogroup" aria-label="접속할 사람">
+        <button type="button" class="auth-who-btn active" data-auth-who="혜민 님">👑 혜민 님</button>
+        <button type="button" class="auth-who-btn" data-auth-who="준형 님">🌟 준형 님</button>
+      </div>
+      <label class="auth-pw-label" for="authPassword">비밀번호</label>
+      <input id="authPassword" class="auth-pw-input" type="password" autocomplete="current-password" placeholder="비밀번호 입력" required>
+      <p class="auth-err" id="authErr" hidden></p>
+      <button type="submit" class="auth-submit" id="authSubmit">들어가기</button>
+    </form>
+  </div>
+</div>
+
+<script src="js/hub-config.js?v=20261224b"></script>
+<script type="module" src="js/hub-auth.js?v=20261224b"></script>
+<script type="module" src="js/hub-board.js?v=20261224b"></script>
+</body>
+</html>
