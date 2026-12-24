@@ -28,7 +28,7 @@ function rememberAuthor(v) {
   } catch (e) { /* 저장소를 못 쓰는 브라우저는 기억하지 않아요 */ }
 }
 const state = {
-  rules: null, projects: [], projectId: params.get("p") || "nyamkong", board: null,
+  rules: null, projects: [], projectId: params.get("p") || params.get("project") || "nyamkong", board: null,
   mode: window.matchMedia("(max-width: 899px)").matches ? "table" : "kanban",
   who: "전체", status: "전체", expanded: new Set(), card: null, newDraft: null,
   cmtAuthor: savedAuthor(CMT_OPTIONS), cmtText: "", cmtCardId: null,
@@ -51,7 +51,7 @@ async function load() {
     if (!state.projects.some((p) => p.id === state.projectId)) state.projectId = state.projects[0]?.id || "nyamkong";
     await reloadBoard();
     render();
-    const c = params.get("c");
+    const c = params.get("c") || params.get("card");
     if (c) {
       const card = (state.board.cards || []).find((x) => x.id === c);
       if (card) openCard(card);
@@ -482,6 +482,7 @@ async function submitComment(card) {
       card.updated = res.comment.ts ? String(res.comment.ts).slice(0, 10) : dateStr(new Date());
       updateCardLocal(card);
     }
+    resetSearchIndex();
     state.cmtText = "";
     render();
     if (state.card) renderCardModal();
@@ -526,6 +527,7 @@ async function changeStatus(card, next) {
   try {
     const res = await apiWrite("PATCH", "/api/board/card", { project: state.projectId, id: card.id, patch: { status: next } });
     updateCardLocal(res.card);
+    resetSearchIndex();
     if (res.sha) state.board.sha = res.sha;
     toast(`'${next}'(으)로 저장했어요`, "ok");
     render();
@@ -605,6 +607,7 @@ async function submitNew() {
     };
     const res = await apiWrite("POST", "/api/board/card", payload);
     if (res.card) state.board.cards.unshift(res.card);
+    resetSearchIndex();
     state.newDraft = null;
     closeModals();
     render();
@@ -625,6 +628,33 @@ function openNew() {
   document.body.style.overflow = "hidden";
   $("#newTitle")?.focus();
 }
+
+/* 데이터가 바뀌면(새 카드·댓글·상태) 전역 검색 색인을 다음 검색 때 다시 만들게 해요 */
+function resetSearchIndex() {
+  try { if (typeof window.__yeoreumSearchReset === "function") window.__yeoreumSearchReset(); } catch (e) { /* ignore */ }
+}
+
+/* ───────────── 전역 검색 결과에서 같은 페이지 안에서 바로 카드 열기 ───────────── */
+window.__yeoreumBoardNav = async (projectId, cardId) => {
+  try {
+    if (!projectId || !cardId) return false;
+    if (!state.projects.some((p) => p.id === projectId)) return false;
+    if (state.projectId !== projectId) {
+      state.projectId = projectId;
+      await reloadBoard();
+    }
+    const card = (state.board.cards || []).find((x) => x.id === cardId);
+    if (!card) return false;
+    $("#newModal").hidden = true;
+    render();
+    history.replaceState(null, "", `board.html?p=${encodeURIComponent(projectId)}&c=${encodeURIComponent(cardId)}`);
+    openCard(card);
+    return true;
+  } catch (e) {
+    console.error(e);
+    return false;
+  }
+};
 
 /* ───────────── events ───────────── */
 function bindChrome() {

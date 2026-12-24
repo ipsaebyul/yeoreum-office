@@ -26,7 +26,7 @@ function rememberAuthor(v) {
   } catch (e) { /* 저장소를 못 쓰는 브라우저는 기억하지 않아요 */ }
 }
 const state = {
-  rules: null, threads: [], threadId: params.get("d") || null,
+  rules: null, threads: [], threadId: params.get("d") || null, fileParam: params.get("file") || null,
   busy: false, cmtAuthor: savedAuthor(NICK_OPTIONS), conclStatus: null, newThread: null,
 };
 const DISC_PROJECT = { nyamkong: "🍚 냠콩 앱", commons: "🏢 비서실 공통", yeonmot: "🪷 연못 앱", content: "📝 블로그·콘텐츠", designhub: "🎨 디자인허브·OGQ", events: "🎁 무료 이벤트" };
@@ -50,6 +50,10 @@ async function load() {
     state.rules = rules;
     const disc = await loadDiscussions();
     state.threads = (disc.threads || []).slice().sort((a, b) => String(b.updated).localeCompare(String(a.updated)));
+    if (!state.threadId && state.fileParam) {
+      const byFile = state.threads.find((t) => t.file === state.fileParam || t.id === state.fileParam);
+      if (byFile) state.threadId = byFile.id;
+    }
     if (!state.threads.some((t) => t.id === state.threadId)) state.threadId = state.threads[0]?.id || null;
     render();
     if (location.hash === "#rules") document.getElementById("rulesSec")?.scrollIntoView();
@@ -306,6 +310,7 @@ async function submitComment(t) {
       const i = state.threads.findIndex((x) => x.id === t.id);
       state.threads[i] = Object.assign({}, state.threads[i], res.discussion);
     }
+    resetSearchIndex();
     render();
     toast("댓글을 저장했어요", "ok");
   } catch (e) {
@@ -334,6 +339,7 @@ async function submitConclusion(t) {
       state.threads[i] = Object.assign({}, state.threads[i], res.discussion);
       state.conclStatus = null;
     }
+    resetSearchIndex();
     render();
     toast("안건을 저장했어요", "ok");
   } catch (e) {
@@ -416,6 +422,7 @@ async function submitNewThread() {
       state.threadId = th.id;
     }
     closeModal();
+    resetSearchIndex();
     history.replaceState(null, "", `discussion.html?d=${encodeURIComponent(state.threadId || "")}`);
     render();
     toast("새 안건을 올렸어요", "ok");
@@ -426,6 +433,25 @@ async function submitNewThread() {
     if (btn) { btn.disabled = false; btn.textContent = "안건 올리기"; }
   }
 }
+
+/* 데이터가 바뀌면 전역 검색 색인을 다음 검색 때 다시 만들게 해요 */
+function resetSearchIndex() {
+  try { if (typeof window.__yeoreumSearchReset === "function") window.__yeoreumSearchReset(); } catch (e) { /* ignore */ }
+}
+
+/* ───────────── 전역 검색 결과에서 같은 페이지 안에서 바로 안건 열기 ───────────── */
+window.__yeoreumDiscussionNav = (idOrFile) => {
+  const t = state.threads.find((x) => x.id === idOrFile || x.file === idOrFile);
+  if (!t) return false;
+  state.threadId = t.id;
+  state.conclStatus = null;
+  history.replaceState(null, "", `discussion.html?d=${encodeURIComponent(t.id)}`);
+  render();
+  const panel = $("#threadPanel");
+  if (isMobileView()) panel?.scrollIntoView({ behavior: "smooth", block: "start" });
+  return true;
+};
+function isMobileView() { return window.matchMedia("(max-width: 899px)").matches; }
 
 /* ───────────── events ───────────── */
 function bindChrome() {
