@@ -31,7 +31,7 @@ const PREFIX = { yeonmot: "ym", nyamkong: "nk", content: "ct", designhub: "dh", 
 const STATUSES = ["요청", "진행", "막힘", "대기", "완료"];
 const DISC_STATUSES = ["논의중", "요청", "보류", "확정"];
 const ASSIGNEES = ["토르", "뮤즈", "스타크", "클로드", "오둥이", "오팅이", "오즈", "관리자 님", "가족 계정"];
-const DISC_PARTICIPANTS = ["전체", "토르", "뮤즈", "스타크", "클로드", "오둥이", "오팅이", "오즈", "관리자 님", "가족 계정"];
+const DISC_PARTICIPANTS = ["전체", "토르", "뮤즈", "스타크", "클로드", "오둥이", "오팅이", "오즈", "관리자 님"];
 const MAX_BODY_BYTES = 200 * 1024;
 const MAX_COMMENT_CHARS = 2000;
 

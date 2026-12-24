@@ -1,7 +1,7 @@
 /* 프로젝트 보드 — data/boards/{project}.json 을 읽어 칸반/표/목록으로 그리고,
    Worker 연결 시 카드 추가·상태 변경을 GitHub data/에 커밋해요 */
 import {
-  CFG, STATUS_ORDER, STATUS_TONE, ASSISTANTS, esc, fmtShortDate, fmtDateKo, fmtTimeKo, assistant,
+  CFG, STATUS_ORDER, STATUS_TONE, ASSISTANTS, esc, fmtShortDate, fmtDateKo, fmtTimeKo, assistant, canonName,
   loadRules, loadBoard, fetchText, renderMarkdown, renderComment, avatarChip, statusChip,
   isWriteEnabled, apiWrite, toast, dateStr,
 } from "./hub-core.js";
@@ -105,7 +105,7 @@ function renderChips() {
 
 function whoList() {
   const b = state.board;
-  const seen = new Set([...(b.team || []), ...b.cards.flatMap((c) => c.assignees || [])]);
+  const seen = new Set([...(b.team || []), ...b.cards.flatMap((c) => c.assignees || [])].map(canonName));
   const order = ASSISTANTS.map((a) => a.name);
   return order.filter((n) => seen.has(n));
 }
@@ -135,7 +135,7 @@ function renderFilters() {
 
 function filteredCards() {
   return (state.board.cards || []).filter((c) => {
-    if (state.who !== "전체" && !(c.assignees || []).includes(state.who)) return false;
+    if (state.who !== "전체" && !(c.assignees || []).some((a) => canonName(a) === state.who)) return false;
     if (state.status !== "전체" && c.status !== state.status) return false;
     return true;
   });
@@ -341,7 +341,7 @@ function commentsHtml(c) {
     return `<div class="cmt ${tone}">
       ${cmtAvatarHtml(cm.author)}
       <div class="cb">
-        <div class="ch"><span class="nm">${esc(cm.author)}</span><span class="tm">${esc(fmtTimeKo(cm.ts))}</span></div>
+        <div class="ch"><span class="nm">${esc(canonName(cm.author))}</span><span class="tm">${esc(fmtTimeKo(cm.ts))}</span></div>
         <div class="bub">${renderComment(cm.text)}</div>
       </div>
     </div>`;

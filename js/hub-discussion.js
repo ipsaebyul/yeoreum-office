@@ -1,6 +1,6 @@
 /* 토론·규칙 — data/discussions/*.json + data/drafts/*.md + data/rules.json */
 import {
-  CFG, DISC_STATUS_ORDER, DISC_TONE, ASSISTANTS, esc, fmtShortDate, fmtDateKo, fmtTimeKo,
+  CFG, DISC_STATUS_ORDER, DISC_TONE, ASSISTANTS, esc, fmtShortDate, fmtDateKo, fmtTimeKo, canonName,
   assistant, loadRules, loadDiscussions, fetchText, renderMarkdown, renderComment,
   avatarChip, statusChip, isWriteEnabled, apiWrite, toast, dateStr,
 } from "./hub-core.js";
@@ -73,7 +73,7 @@ function renderList() {
       <span class="tdot s-${DISC_TONE[t.status] || "talk"}"></span>
       <span style="min-width:0;flex:1">
         <span class="tt" style="display:block">${esc(t.title)}</span>
-        <span class="tm">${esc((t.participants || []).join(" · ") || "참여 미정")} · 댓글 ${(t.comments || []).length} · ${esc(fmtShortDate(t.updated))}</span>
+        <span class="tm">${esc((t.participants || []).map(canonName).join(" · ") || "참여 미정")} · 댓글 ${(t.comments || []).length} · ${esc(fmtShortDate(t.updated))}</span>
       </span>
       <span class="tr">${statusChip(t.status, "disc")}</span>
     </button>`;
@@ -116,7 +116,7 @@ function commentsHtml(t) {
     return `<div class="cmt ${tone}">
       ${avatarHtml(c.author, true)}
       <div class="cb">
-        <div class="ch"><span class="nm">${esc(c.author)}</span><span class="tm">${esc(fmtTimeKo(c.time))}</span></div>
+        <div class="ch"><span class="nm">${esc(canonName(c.author))}</span><span class="tm">${esc(fmtTimeKo(c.time))}</span></div>
         <div class="bub">${renderComment(c.text)}</div>
       </div>
     </div>`;

@@ -25,14 +25,23 @@ export const ASSISTANTS = [
   { name: "오둥이", tone: "odung", img: "assets/chars/odung.png" },
   { name: "오팅이", tone: "oting", img: "assets/chars/oting.png" },
   { name: "오즈", tone: "oz", img: "assets/chars/oz.png" },
-  { name: "관리자 님", tone: "admin", emoji: "👑" },
-  { name: "가족 계정", tone: "family", emoji: "🌟" },
+  { name: "혜민님", tone: "admin", emoji: "👑" },
+  { name: "준형님", tone: "family", emoji: "🌟" },
   { name: "전체", tone: "all", emoji: "👥" },
 ];
+/* 예전 data/*.json에 남은 표기 → 화면 표기 (데이터는 그대로 두고 화면에서만 이어 보여요) */
+const NAME_ALIASES = { "관리자 님": "혜민님", "가족 계정": "준형님" };
+export function canonName(name) {
+  return NAME_ALIASES[name] || name;
+}
 const AMAP = Object.fromEntries(ASSISTANTS.map((a) => [a.name, a]));
 
+for (const [oldName, newName] of Object.entries(NAME_ALIASES)) {
+  if (AMAP[newName] && !AMAP[oldName]) AMAP[oldName] = AMAP[newName];
+}
+
 export function assistant(name) {
-  return AMAP[name] || { name, tone: "all", emoji: "🙂" };
+  return AMAP[canonName(name)] || AMAP[name] || { name, tone: "all", emoji: "🙂" };
 }
 
 export function esc(s) {
@@ -143,11 +152,12 @@ export async function apiWrite(method, path, body) {
 /* ───────────── UI helpers ───────────── */
 export function avatarChip(name, opts = {}) {
   const a = assistant(name);
+  const shown = canonName(name);
   const cls = `who ${a.tone}${opts.small ? " sm" : ""}`;
   const img = a.img
     ? `<span class="av ac-${a.tone}"><img src="${a.img}" alt="" loading="lazy"></span>`
     : `<span class="av ac-${a.tone} emoji">${a.emoji || "🙂"}</span>`;
-  return `<span class="${cls}">${img}${esc(name)}</span>`;
+  return `<span class="${cls}">${img}${esc(shown)}</span>`;
 }
 
 export function statusChip(status, kind = "card") {

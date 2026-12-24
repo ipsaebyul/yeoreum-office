@@ -1,7 +1,7 @@
 /* 메인 홈 (오피스 맵 탭) — data/boards·discussions 를 읽어 빠른 현황·결정 카드·프로젝트 카드를 그려요 */
 import {
   CFG, esc, fmtShortDate, fmtDateKo, weekStart, dateStr, weekLabel,
-  loadRules, loadAllBoards, loadDiscussions, avatarChip, statusChip, isWriteEnabled, assistant,
+  loadRules, loadAllBoards, loadDiscussions, avatarChip, statusChip, isWriteEnabled, assistant, canonName,
 } from "./hub-core.js";
 
 const $ = (s) => document.querySelector(s);
@@ -115,7 +115,7 @@ function renderProjects(boards, threads, rules, draftsCount) {
   // 토론 카드
   const talkN = threads.filter((t) => t.status === "논의중").length;
   const talkAll = threads.length;
-  const talkWho = Array.from(new Set(threads.flatMap((t) => t.participants || []).filter((x) => x !== "전체"))).slice(0, 3)
+  const talkWho = Array.from(new Set(threads.flatMap((t) => t.participants || []).map(canonName).filter((x) => x !== "전체"))).slice(0, 3)
     .map((n) => avatarChip(n, { small: true })).join("");
   const lastTalk = threads.map((t) => t.updated || "").sort().pop() || "";
   parts.push(`<a class="pcard tone-lilac" href="discussion.html">
