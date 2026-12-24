@@ -8,17 +8,32 @@ import {
 
 const $ = (s) => document.querySelector(s);
 const params = new URLSearchParams(location.search);
-const state = {
-  rules: null, projects: [], projectId: params.get("p") || "nyamkong", board: null,
-  mode: window.matchMedia("(max-width: 899px)").matches ? "table" : "kanban",
-  who: "전체", status: "전체", expanded: new Set(), card: null, newDraft: null,
-  cmtAuthor: "관리자 님", cmtText: "", cmtCardId: null,
-  busy: false,
-};
 const draftCache = new Map();
 const DRAFT_LIMIT = 4500;
 const CMT_LIMIT = 2000;
 const CMT_OPTIONS = ASSISTANTS.filter((a) => a.name !== "가족 계정" && a.name !== "전체").map((a) => a.name);
+
+/* 작성자 기억 — 마지막으로 고른 작성자를 localStorage에 저장하고, 선택 전에는 저장을 막아요 */
+const AUTHOR_KEY = "yeoreum_hub_author";
+function savedAuthor(options) {
+  try {
+    const v = (localStorage.getItem(AUTHOR_KEY) || "").trim();
+    return options.includes(v) ? v : "";
+  } catch (e) { return ""; }
+}
+function rememberAuthor(v) {
+  try {
+    if (v) localStorage.setItem(AUTHOR_KEY, v);
+    else localStorage.removeItem(AUTHOR_KEY);
+  } catch (e) { /* 저장소를 못 쓰는 브라우저는 기억하지 않아요 */ }
+}
+const state = {
+  rules: null, projects: [], projectId: params.get("p") || "nyamkong", board: null,
+  mode: window.matchMedia("(max-width: 899px)").matches ? "table" : "kanban",
+  who: "전체", status: "전체", expanded: new Set(), card: null, newDraft: null,
+  cmtAuthor: savedAuthor(CMT_OPTIONS), cmtText: "", cmtCardId: null,
+  busy: false,
+};
 
 function isMobile() { return window.matchMedia("(max-width: 899px)").matches; }
 function writeBadge() {
@@ -333,8 +348,13 @@ function commentsHtml(c) {
   }).join("");
 }
 
+function authorOptionsHtml(options, selected) {
+  const head = `<option value=""${selected ? "" : " selected"}>작성자 선택…</option>`;
+  return head + options.map((n) => `<option value="${esc(n)}"${n === selected ? " selected" : ""}>${esc(n)}</option>`).join("");
+}
+
 function commentComposerHtml(c) {
-  const authorOpts = CMT_OPTIONS.map((n) => `<option value="${esc(n)}"${n === state.cmtAuthor ? " selected" : ""}>${esc(n)}</option>`).join("");
+  const authorOpts = authorOptionsHtml(CMT_OPTIONS, state.cmtAuthor);
   return `<div class="composer b-composer">
     <div class="c-head">✍️ 새 댓글
       <select id="cmtAuthor" aria-label="작성자">${authorOpts}</select>
@@ -392,7 +412,7 @@ function renderCardModal(focusStatus) {
     btn.onclick = () => changeStatus(c, btn.dataset.setStatus);
   });
   const sel = sheet.querySelector("#cmtAuthor");
-  if (sel) sel.onchange = () => { state.cmtAuthor = sel.value; };
+  if (sel) sel.onchange = () => { state.cmtAuthor = sel.value; rememberAuthor(sel.value); };
   const ta = sheet.querySelector("#cmtText");
   if (ta) {
     ta.oninput = () => { state.cmtCardId = c.id; state.cmtText = ta.value; };
@@ -430,6 +450,15 @@ function closeModals() {
 
 async function submitComment(card) {
   if (state.busy) return;
+  const authorSel = document.getElementById("cmtAuthor");
+  const author = String(authorSel ? authorSel.value : state.cmtAuthor || "").trim();
+  if (!author || !CMT_OPTIONS.includes(author)) {
+    toast("작성자를 먼저 선택해 주세요", "warn");
+    authorSel?.focus();
+    return;
+  }
+  state.cmtAuthor = author;
+  rememberAuthor(author);
   const ta = document.getElementById("cmtText");
   const text = (ta?.value || "").trim();
   if (!text) { toast("댓글 내용을 적어 주세요", "warn"); ta?.focus(); return; }
@@ -443,7 +472,7 @@ async function submitComment(card) {
   if (btn) { btn.disabled = true; btn.textContent = "저장 중…"; }
   try {
     const res = await apiWrite("POST", "/api/board/comment", {
-      project: state.projectId, id: card.id, author: state.cmtAuthor || "관리자 님", text,
+      project: state.projectId, id: card.id, author, text,
     });
     if (res.card) {
       updateCardLocal(res.card);

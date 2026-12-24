@@ -7,13 +7,28 @@ import {
 
 const $ = (s) => document.querySelector(s);
 const params = new URLSearchParams(location.search);
-const state = {
-  rules: null, threads: [], threadId: params.get("d") || null,
-  busy: false, cmtAuthor: "관리자 님", conclStatus: null, newThread: null,
-};
 const draftCache = new Map();
 const DRAFT_LIMIT = 5000;
 const NICK_OPTIONS = ASSISTANTS.filter((a) => a.name !== "가족 계정" && a.name !== "전체").map((a) => a.name);
+
+/* 작성자 기억 — 마지막으로 고른 작성자를 localStorage에 저장하고, 선택 전에는 저장을 막아요 */
+const AUTHOR_KEY = "yeoreum_hub_author";
+function savedAuthor(options) {
+  try {
+    const v = (localStorage.getItem(AUTHOR_KEY) || "").trim();
+    return options.includes(v) ? v : "";
+  } catch (e) { return ""; }
+}
+function rememberAuthor(v) {
+  try {
+    if (v) localStorage.setItem(AUTHOR_KEY, v);
+    else localStorage.removeItem(AUTHOR_KEY);
+  } catch (e) { /* 저장소를 못 쓰는 브라우저는 기억하지 않아요 */ }
+}
+const state = {
+  rules: null, threads: [], threadId: params.get("d") || null,
+  busy: false, cmtAuthor: savedAuthor(NICK_OPTIONS), conclStatus: null, newThread: null,
+};
 const DISC_PROJECT = { nyamkong: "🍚 냠콩 앱", commons: "🏢 비서실 공통", yeonmot: "🪷 연못 앱", content: "📝 블로그·콘텐츠", designhub: "🎨 디자인허브·OGQ", events: "🎁 무료 이벤트" };
 
 function current() {
@@ -113,7 +128,7 @@ function renderThread() {
   const panel = $("#threadPanel");
   if (!t) { panel.innerHTML = `<div class="thread"><div class="empty-card">안건을 선택해 주세요.</div></div>`; return; }
   const who = (t.participants || []).map((p) => avatarChip(p, { small: true })).join("");
-  const authorOpts = NICK_OPTIONS.map((n) => `<option value="${esc(n)}"${n === state.cmtAuthor ? " selected" : ""}>${esc(n)}</option>`).join("");
+  const authorOpts = `<option value=""${state.cmtAuthor ? "" : " selected"}>작성자 선택…</option>` + NICK_OPTIONS.map((n) => `<option value="${esc(n)}"${n === state.cmtAuthor ? " selected" : ""}>${esc(n)}</option>`).join("");
   const cs = state.conclStatus || t.status;
   const conclStatusBtns = DISC_STATUS_ORDER.map((s) => `<button type="button" class="chipbtn${cs === s ? " on" : ""}" data-concl-status="${esc(s)}">${esc(s)}</button>`).join("");
   const conclText = (t.conclusion_lines || []).join("\n");
@@ -153,7 +168,7 @@ function renderThread() {
   </div>`;
 
   const sel = $("#cmtAuthor");
-  if (sel) sel.onchange = () => { state.cmtAuthor = sel.value; };
+  if (sel) sel.onchange = () => { state.cmtAuthor = sel.value; rememberAuthor(sel.value); };
   $("#cmtSend").onclick = () => submitComment(t);
   panel.querySelectorAll("[data-concl-status]").forEach((b) => {
     b.onclick = () => { state.conclStatus = b.dataset.conclStatus; renderThread(); };
@@ -231,6 +246,8 @@ function renderRules() {
     <div class="roles">${(r.assistants || []).map((a) => `<div class="role-row">${avatarChip(a.name, { small: true })}<p>${esc(a.role)}</p></div>`).join("")}</div>
     <div class="sect-t" style="margin-top:12px;font-family:var(--f-ui);font-weight:700;font-size:11.5px;color:#8A7266">💬 비동기 토론 규칙</div>
     <div class="rules-3" style="flex-direction:column">${(r.async_discussion || []).map((x) => `<div>${esc(x)}</div>`).join("")}</div>
+    ${(r.direct_commit_rules || []).length ? `<div class="sect-t" style="margin-top:12px;font-family:var(--f-ui);font-weight:700;font-size:11.5px;color:#8A7266">🛠 GitHub 직접 커밋 규칙</div>
+    <div class="rules-3" style="flex-direction:column">${r.direct_commit_rules.map((x) => `<div>${esc(x)}</div>`).join("")}</div>` : ""}
     <div class="rules-foot">
       📋 ${esc(r.log_rule || "")}<br>
       📦 ${esc(r.storage?.reads || "")} ${esc(r.storage?.writes || "")}<br>
@@ -258,6 +275,15 @@ async function saveThreadLocal(res, threadId) {
 
 async function submitComment(t) {
   if (state.busy) return;
+  const authorSel = $("#cmtAuthor");
+  const author = String(authorSel ? authorSel.value : state.cmtAuthor || "").trim();
+  if (!author || !NICK_OPTIONS.includes(author)) {
+    toast("작성자를 먼저 선택해 주세요", "warn");
+    authorSel?.focus();
+    return;
+  }
+  state.cmtAuthor = author;
+  rememberAuthor(author);
   const ta = $("#cmtText");
   const text = (ta?.value || "").trim();
   if (!text) { toast("댓글 내용을 적어 주세요", "warn"); ta?.focus(); return; }
@@ -266,7 +292,7 @@ async function submitComment(t) {
   const btn = $("#cmtSend");
   if (btn) { btn.disabled = true; btn.textContent = "저장 중…"; }
   try {
-    const res = await apiWrite("POST", "/api/discussion/comment", { file: t.file, author: state.cmtAuthor, text });
+    const res = await apiWrite("POST", "/api/discussion/comment", { file: t.file, author, text });
     if (res.comment) {
       t.comments = t.comments || [];
       t.comments.push(res.comment);
@@ -391,7 +417,6 @@ async function submitNewThread() {
     }
     closeModal();
     history.replaceState(null, "", `discussion.html?d=${encodeURIComponent(state.threadId || "")}`);
-    state.cmtAuthor = "관리자 님";
     render();
     toast(`새 안건을 올렸어요${res.commit?.short ? " · 커밋 " + res.commit.short : ""}`, "ok");
   } catch (e) {
