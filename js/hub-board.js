@@ -1,8 +1,8 @@
 /* 프로젝트 보드 — data/boards/{project}.json 을 읽어 칸반/표/목록으로 그리고,
    Worker 연결 시 카드 추가·상태 변경을 GitHub data/에 커밋해요 */
 import {
-  CFG, STATUS_ORDER, STATUS_TONE, ASSISTANTS, esc, fmtShortDate, fmtDateKo, assistant,
-  loadRules, loadBoard, fetchText, renderMarkdown, avatarChip, statusChip,
+  CFG, STATUS_ORDER, STATUS_TONE, ASSISTANTS, esc, fmtShortDate, fmtDateKo, fmtTimeKo, assistant,
+  loadRules, loadBoard, fetchText, renderMarkdown, renderComment, avatarChip, statusChip,
   isWriteEnabled, apiWrite, toast, dateStr,
 } from "./hub-core.js";
 
@@ -12,10 +12,13 @@ const state = {
   rules: null, projects: [], projectId: params.get("p") || "nyamkong", board: null,
   mode: window.matchMedia("(max-width: 899px)").matches ? "table" : "kanban",
   who: "전체", status: "전체", expanded: new Set(), card: null, newDraft: null,
+  cmtAuthor: "관리자 님", cmtText: "", cmtCardId: null,
   busy: false,
 };
 const draftCache = new Map();
 const DRAFT_LIMIT = 4500;
+const CMT_LIMIT = 2000;
+const CMT_OPTIONS = ASSISTANTS.filter((a) => a.name !== "가족 계정" && a.name !== "전체").map((a) => a.name);
 
 function isMobile() { return window.matchMedia("(max-width: 899px)").matches; }
 function writeBadge() {
@@ -130,6 +133,15 @@ function flagFor(c) {
   return "";
 }
 
+function cmtCount(c) {
+  return Array.isArray(c.comments) ? c.comments.length : 0;
+}
+
+function cmtBadge(c) {
+  const n = cmtCount(c);
+  return n > 0 ? `<span class="kcmt" title="댓글 ${n}개">💬 ${n}</span>` : "";
+}
+
 function kcardHtml(c) {
   const draft = c.draft ? `<div class="klink"><span class="mono-path">📄 ${esc(c.draft)}</span></div>` : "";
   const flag = flagFor(c);
@@ -139,7 +151,7 @@ function kcardHtml(c) {
     <div class="kt">${esc(c.title)}</div>
     ${c.summary ? `<div class="kd">${esc(c.summary)}</div>` : ""}
     ${draft}${flag}
-    <div class="kf">${tick}${who}<span class="date">${esc(fmtShortDate(c.updated))}</span></div>
+    <div class="kf">${tick}${who}${cmtBadge(c)}<span class="date">${esc(fmtShortDate(c.updated))}</span></div>
   </button>`;
 }
 
@@ -150,7 +162,7 @@ function mcardHtml(c) {
     <div class="mt">${esc(c.title)}</div>
     ${c.summary ? `<div class="md">${esc(c.summary)}</div>` : ""}
     ${draft}${flagFor(c)}
-    <div class="mf">${who}<span class="date">${esc(fmtShortDate(c.updated))}</span></div>
+    <div class="mf">${who}${cmtBadge(c)}<span class="date">${esc(fmtShortDate(c.updated))}</span></div>
   </button>`;
 }
 
@@ -297,12 +309,51 @@ async function loadDraftInto(path, targetId, btnId, expanded) {
   }
 }
 
+function cmtAvatarHtml(name) {
+  const a = assistant(name);
+  const img = a.img ? `<img src="${a.img}" alt="" loading="lazy">` : (a.emoji || "🙂");
+  return `<span class="av ac-${a.tone}${a.img ? "" : " emoji"}">${img}</span>`;
+}
+
+/* 카드 댓글 — 토론 탭과 같은 [닉네임] 말풍선 모양, URL은 새 탭으로 안전하게 링크 */
+function commentsHtml(c) {
+  const cs = Array.isArray(c.comments) ? c.comments : [];
+  if (!cs.length) {
+    return `<div class="draft-empty">아직 댓글이 없어요 — 완료한 글 주소나 메모를 첫 댓글로 남겨 보세요.</div>`;
+  }
+  return cs.map((cm) => {
+    const tone = assistant(cm.author).tone;
+    return `<div class="cmt ${tone}">
+      ${cmtAvatarHtml(cm.author)}
+      <div class="cb">
+        <div class="ch"><span class="nm">${esc(cm.author)}</span><span class="tm">${esc(fmtTimeKo(cm.ts))}</span></div>
+        <div class="bub">${renderComment(cm.text)}</div>
+      </div>
+    </div>`;
+  }).join("");
+}
+
+function commentComposerHtml(c) {
+  const authorOpts = CMT_OPTIONS.map((n) => `<option value="${esc(n)}"${n === state.cmtAuthor ? " selected" : ""}>${esc(n)}</option>`).join("");
+  return `<div class="composer b-composer">
+    <div class="c-head">✍️ 새 댓글
+      <select id="cmtAuthor" aria-label="작성자">${authorOpts}</select>
+    </div>
+    <textarea class="textarea" id="cmtText" maxlength="${CMT_LIMIT}" placeholder="완료 주소나 메모를 남겨 보세요 (예: https://blog.naver.com/...)">${esc(state.cmtCardId === c.id ? state.cmtText : "")}</textarea>
+    <div class="c-actions">
+      <span class="hint">${isWriteEnabled() ? "저장하면 GitHub data/boards에 커밋돼요 · 주소는 눌러서 바로 열려요" : "🔒 쓰기 연동 전 — 보기 전용 (Worker 연결 후 바로 저장돼요)"}</span>
+      <button type="button" class="btn-ghost pri" id="cmtSend">댓글 남기기</button>
+    </div>
+  </div>`;
+}
+
 function renderCardModal(focusStatus) {
   const c = state.card;
   if (!c) return;
   const b = state.board;
   const p = projectMeta();
   const sheet = $("#cardSheet");
+  const nCmt = cmtCount(c);
   const statusBtns = STATUS_ORDER.map((s) => `<button type="button" class="stbtn ${STATUS_TONE[s]}${c.status === s ? " on" : ""}" data-set-status="${esc(s)}" aria-pressed="${c.status === s}"><i></i>${esc(s)}</button>`).join("");
   const whoBtns = whoList().map((n) => avatarChip(n, { small: true })).join("");
   sheet.innerHTML = `
@@ -328,6 +379,9 @@ function renderCardModal(focusStatus) {
       <div class="db-body"><div class="md" id="modalDraftBody">초안을 불러오는 중…</div></div>
       <div class="db-foot"><span>GitHub에서 원문 보기</span><button type="button" class="expand-btn" id="modalDraftMore" hidden></button></div>
     </div>` : ""}
+    <div class="sect-t" id="cardCommentsTitle">💬 댓글 <span class="more">${nCmt ? nCmt + "개 · 완료 주소는 눌러서 바로 열려요" : "완료한 글 주소를 남겨 보세요"}</span></div>
+    <div class="cmts" id="cardComments">${commentsHtml(c)}</div>
+    ${commentComposerHtml(c)}
     <div class="sheet-actions">
       <span class="left">${esc(b.title || "")} · ${esc(c.id)}</span>
       <button type="button" class="btn-ghost" data-close>닫기</button>
@@ -337,6 +391,17 @@ function renderCardModal(focusStatus) {
   sheet.querySelectorAll("[data-set-status]").forEach((btn) => {
     btn.onclick = () => changeStatus(c, btn.dataset.setStatus);
   });
+  const sel = sheet.querySelector("#cmtAuthor");
+  if (sel) sel.onchange = () => { state.cmtAuthor = sel.value; };
+  const ta = sheet.querySelector("#cmtText");
+  if (ta) {
+    ta.oninput = () => { state.cmtCardId = c.id; state.cmtText = ta.value; };
+    ta.onkeydown = (e) => {
+      if ((e.metaKey || e.ctrlKey) && e.key === "Enter") { e.preventDefault(); submitComment(c); }
+    };
+  }
+  const send = sheet.querySelector("#cmtSend");
+  if (send) send.onclick = () => submitComment(c);
   if (c.draft) loadDraftInto(c.draft, "modalDraftBody", "modalDraftMore", false);
   if (focusStatus) {
     const el = sheet.querySelector(`[data-set-status="${focusStatus}"]`);
@@ -346,6 +411,7 @@ function renderCardModal(focusStatus) {
 
 function openCard(card) {
   state.card = card;
+  if (state.cmtCardId !== card.id) { state.cmtCardId = card.id; state.cmtText = ""; }
   renderCardModal();
   const m = $("#cardModal");
   m.hidden = false;
@@ -358,6 +424,53 @@ function closeModals() {
   $("#newModal").hidden = true;
   document.body.style.overflow = "";
   state.newDraft = null;
+  state.cmtText = "";
+  state.cmtCardId = null;
+}
+
+async function submitComment(card) {
+  if (state.busy) return;
+  const ta = document.getElementById("cmtText");
+  const text = (ta?.value || "").trim();
+  if (!text) { toast("댓글 내용을 적어 주세요", "warn"); ta?.focus(); return; }
+  if (text.length > CMT_LIMIT) { toast(`댓글은 ${CMT_LIMIT}자까지 쓸 수 있어요`, "warn"); ta?.focus(); return; }
+  if (!isWriteEnabled()) {
+    toast("쓰기 연동 전 — 보기 전용 (Worker 연결 후 바로 저장돼요)", "warn");
+    return;
+  }
+  state.busy = true;
+  const btn = document.getElementById("cmtSend");
+  if (btn) { btn.disabled = true; btn.textContent = "저장 중…"; }
+  try {
+    const res = await apiWrite("POST", "/api/board/comment", {
+      project: state.projectId, id: card.id, author: state.cmtAuthor || "관리자 님", text,
+    });
+    if (res.card) {
+      updateCardLocal(res.card);
+    } else if (res.comment) {
+      card.comments = Array.isArray(card.comments) ? card.comments.slice() : [];
+      card.comments.push(res.comment);
+      card.updated = res.comment.ts ? String(res.comment.ts).slice(0, 10) : dateStr(new Date());
+      updateCardLocal(card);
+    }
+    state.cmtText = "";
+    render();
+    if (state.card) renderCardModal();
+    document.getElementById("cmtText")?.focus();
+    toast(`댓글을 남겼어요${res.commit?.short ? " · 커밋 " + res.commit.short : ""}`, "ok");
+  } catch (e) {
+    const oldWorker = e.status === 404 && (e.code === "not_found" || /없는 API|not.?found/i.test(e.message || ""));
+    if (oldWorker) {
+      toast("Worker 코드 업데이트가 필요해요 — 새 worker/index.js를 붙여넣고 Deploy 해 주세요", "warn");
+    } else if (e.code === "card_not_found") {
+      toast("카드를 찾지 못했어요 — ↻ 새로고침 후 다시 시도해 주세요", "err");
+    } else {
+      toast("댓글을 저장하지 못했어요: " + (e.message || e), "err");
+    }
+    if (btn && document.body.contains(btn)) { btn.disabled = false; btn.textContent = "댓글 남기기"; }
+  } finally {
+    state.busy = false;
+  }
 }
 
 function updateCardLocal(updated) {

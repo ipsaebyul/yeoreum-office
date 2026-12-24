@@ -440,6 +440,8 @@ a.mini.home-link:hover{filter:brightness(.99);}
 .kcard .kflag{display:inline-flex;align-items:center;gap:4px;margin-top:6px;font-family:var(--f-ui);font-weight:700;font-size:10px;color:#B45364;background:#FDE4E7;border:1px solid #F3BEC7;border-radius:999px;padding:2px 7px;white-space:nowrap;}
 .kcard .kflag.warn{color:#8E6C1F;background:#FFF4D4;border-color:#EFDFAC;}
 .kcard .kflag.go{color:#557D4C;background:#E9F3E7;border-color:#CFE2CA;}
+.kcmt{display:inline-flex;align-items:center;gap:2px;height:20px;padding:0 7px;border-radius:999px;background:#F1ECFB;border:1px solid #DCD0F1;font-family:var(--f-ui);font-weight:700;font-size:10px;color:#6E56A3;white-space:nowrap;line-height:1;}
+.mcard .kcmt{margin-left:2px;}
 .cmore{display:block;width:100%;border:1px dashed #E2D2C4;background:#FFFDFB;border-radius:10px;padding:7px;font-family:var(--f-ui);font-weight:700;font-size:10.5px;color:#8A7266;cursor:pointer;}
 
 .btable-wrap{display:none;margin-top:6px;background:#FFFDFB;border:1.5px solid var(--line);border-radius:18px;overflow:hidden;box-shadow:var(--shadow-sm);}
@@ -591,6 +593,12 @@ a.mini.home-link:hover{filter:brightness(.99);}
 .composer .c-head select{margin-left:auto;border:1.5px solid #EAD9CB;border-radius:9px;background:#FFFDFB;padding:5px 7px;font-family:var(--f-ui);font-weight:700;font-size:11px;color:#6E564B;}
 .composer .c-actions{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-top:8px;flex-wrap:wrap;}
 .composer .c-actions .hint{font-family:var(--f-ui);font-size:10px;color:#A08A7E;line-height:1.4;}
+/* 카드 상세 모달의 댓글 — 토론 탭 말풍선(.cmt) 스타일을 그대로 쓰고 모달 안 간격만 다듬어요 */
+.sheet .cmts{padding-top:2px;}
+.sheet .cmt{padding:10px 0 9px;}
+.sheet .b-composer{margin-top:8px;background:#FFFDFB;}
+.sheet .b-composer .textarea{min-height:78px;}
+.sheet .cmt .bub a{text-decoration:underline;text-underline-offset:2px;overflow-wrap:anywhere;}
 .concl-form{margin-top:9px;border-top:1px dashed #EEDFD2;padding-top:9px;}
 .concl-form summary{font-family:var(--f-ui);font-weight:700;font-size:11px;color:#7E6220;cursor:pointer;outline:none;}
 .concl-form .cf-body{margin-top:8px;display:flex;flex-direction:column;gap:7px;}

@@ -16,6 +16,7 @@
      GET   /api/health
      POST  /api/board/card            { project, card:{ title, summary, status, assignees, link } }
      PATCH /api/board/card            { project, id, patch:{ status, title, summary, assignees, note, link, draft } }
+     POST  /api/board/comment         { project, id, author, text }      — 카드 댓글 추가 (완료 주소·메모)
      POST  /api/discussion            { title, body, participants, link, status }
      POST  /api/discussion/comment    { file, author, text }            — 댓글 추가
                                        { file, status, conclusion_lines, conclusion_short }  — 결론·상태 갱신
@@ -32,6 +33,7 @@ const DISC_STATUSES = ["논의중", "요청", "보류", "확정"];
 const ASSIGNEES = ["토르", "뮤즈", "스타크", "클로드", "오둥이", "오팅이", "오즈", "관리자 님", "가족 계정"];
 const DISC_PARTICIPANTS = ["전체", "토르", "뮤즈", "스타크", "클로드", "오둥이", "오팅이", "오즈", "관리자 님"];
 const MAX_BODY_BYTES = 200 * 1024;
+const MAX_COMMENT_CHARS = 2000;
 
 /* ───────────────────────── entry ───────────────────────── */
 export default {
@@ -75,6 +77,9 @@ export default {
       }
       if (request.method === "PATCH" && url.pathname === "/api/board/card") {
         return await handlePatchCard(env, body, auth, cors);
+      }
+      if (request.method === "POST" && url.pathname === "/api/board/comment") {
+        return await handleBoardComment(env, body, auth, cors);
       }
       if (request.method === "POST" && url.pathname === "/api/discussion") {
         return await handleNewDiscussion(env, body, auth, cors);
@@ -367,6 +372,50 @@ async function handlePatchCard(env, body, auth, cors) {
     return fail(e.status || 500, e.status === 404 ? "not_found" : "github_error", e.message || "저장하지 못했어요.", cors);
   }
   return json({ ok: true, card: updatedCard, commit: result.commit, updated: result.obj.updated }, 200, cors);
+}
+
+/* ───────────────────────── POST /api/board/comment ───────────────────────── */
+async function handleBoardComment(env, body, auth, cors) {
+  const project = String(body.project || "");
+  if (!PROJECTS.includes(project)) return fail(400, "bad_project", "알 수 없는 프로젝트예요.", cors);
+  const id = cleanText(body.id, 40);
+  if (!id) return fail(400, "missing_id", "카드 id가 필요해요.", cors);
+
+  if (typeof body.text !== "string" || !body.text.trim()) {
+    return fail(400, "empty_text", "댓글 내용을 비울 수 없어요.", cors);
+  }
+  // cleanText 는 앞뒤 공백·제어문자를 정리하고 max 길이로 자르므로, 한 글자 더 읽어 초과를 판별해요.
+  const text = cleanText(body.text, MAX_COMMENT_CHARS + 1);
+  if (!text) return fail(400, "empty_text", "댓글 내용을 비울 수 없어요.", cors);
+  if (text.length > MAX_COMMENT_CHARS) {
+    return fail(400, "too_long", `댓글은 ${MAX_COMMENT_CHARS}자까지 쓸 수 있어요.`, cors);
+  }
+
+  const author = cleanText(body.author, 20) || "관리자 님";
+  const comment = { id: "bc-" + randomId(8), author, text, ts: nowKST() };
+  const filePath = `data/boards/${project}.json`;
+  let updatedCard = null;
+  let result;
+  try {
+    result = await updateJsonFile(env, filePath, (board) => {
+      const cards = Array.isArray(board.cards) ? board.cards : [];
+      const idx = cards.findIndex((c) => c && c.id === id);
+      if (idx < 0) throw new HttpError(404, "카드를 찾지 못했어요.");
+      const target = Object.assign({}, cards[idx]);
+      target.comments = Array.isArray(target.comments) ? target.comments.slice() : [];
+      target.comments.push(comment);
+      target.updated = todayKST();
+      cards[idx] = target;
+      updatedCard = target;
+      board.cards = cards;
+      board.updated = todayKST();
+      board.exported_at = nowKST();
+      return board;
+    }, () => `feat(board): ${project} 카드 댓글 — ${updatedCard ? updatedCard.title : id} [${author}]`);
+  } catch (e) {
+    return fail(e.status || 500, e.status === 404 ? "card_not_found" : "github_error", e.message || "저장하지 못했어요.", cors);
+  }
+  return json({ ok: true, comment, card: updatedCard, commit: result.commit, updated: result.obj.updated }, 200, cors);
 }
 
 /* ───────────────────────── POST /api/discussion ───────────────────────── */

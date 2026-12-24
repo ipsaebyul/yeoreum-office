@@ -134,6 +134,7 @@ export async function apiWrite(method, path, body) {
     const msg = (data && data.error && data.error.message) || (data && data.message) || `요청에 실패했어요 (${res.status})`;
     const err = new Error(msg);
     err.status = res.status;
+    err.code = (data && data.error && data.error.code) || null;
     throw err;
   }
   return data;
