@@ -545,7 +545,8 @@ async function changeStatus(card, next) {
 /* ───────────── new request modal ───────────── */
 function renderNewModal() {
   const sheet = $("#newSheet");
-  const d = state.newDraft || (state.newDraft = { title: "", summary: "", status: "요청", assignees: [], link: "" });
+  const d = state.newDraft || (state.newDraft = { title: "", summary: "", note: "", status: "요청", assignees: [], link: "" });
+  if (typeof d.note !== "string") d.note = "";
   const stBtns = STATUS_ORDER.map((s) => `<button type="button" class="stbtn ${STATUS_TONE[s]}${d.status === s ? " on" : ""}" data-new-status="${esc(s)}"><i></i>${esc(s)}</button>`).join("");
   const whoOpts = ASSISTANTS.filter((a) => a.name !== "전체").map((a) => `<button type="button" class="chipbtn${d.assignees.includes(a.name) ? " on" : ""}" data-new-who="${esc(a.name)}">${esc(a.name)}</button>`).join("");
   sheet.innerHTML = `
@@ -556,6 +557,7 @@ function renderNewModal() {
     ${isWriteEnabled() ? "" : `<div class="wnote">🔒 쓰기 연동 전 — 보기 전용 (Worker 연결 후 바로 저장돼요)</div>`}
     <div class="field"><label for="newTitle">작업 제목 *</label><input id="newTitle" class="input" maxlength="120" placeholder="예: 냠콩 새 레시피 카드뉴스 6장" value="${esc(d.title)}"></div>
     <div class="field"><label for="newSummary">배경 한 줄</label><textarea id="newSummary" class="textarea" style="min-height:64px" maxlength="300" placeholder="왜 하는 일인지 한 줄로 적어요">${esc(d.summary)}</textarea></div>
+    <div class="field"><label for="newNote">상세 내용 · 본문 <span class="opt">(선택)</span></label><textarea id="newNote" class="textarea new-note" maxlength="20000" placeholder="여러 줄로 자세히 적어 주세요. 줄바꿈·링크(https://…)·목록(- )·**굵게**도 그대로 보여요."></textarea><div class="field-hint"><span>최대 20,000자 · 여러 줄·링크 자유 입력</span><span id="newNoteCount">0자</span></div></div>
     <div class="field"><label>상태</label><div class="chiprow">${stBtns}</div></div>
     <div class="field"><label>담당</label><div class="chiprow">${whoOpts}</div></div>
     <div class="field"><label for="newLink">관련 링크 (선택)</label><input id="newLink" class="input" type="url" placeholder="https://…" value="${esc(d.link)}"></div>
@@ -577,6 +579,16 @@ function renderNewModal() {
   });
   sheet.querySelector("#newTitle").oninput = (e) => { d.title = e.target.value; };
   sheet.querySelector("#newSummary").oninput = (e) => { d.summary = e.target.value; };
+  const noteEl = sheet.querySelector("#newNote");
+  const noteCount = sheet.querySelector("#newNoteCount");
+  if (noteEl) {
+    noteEl.value = d.note || "";
+    if (noteCount) noteCount.textContent = `${(d.note || "").length.toLocaleString()}자`;
+    noteEl.oninput = (e) => {
+      d.note = e.target.value;
+      if (noteCount) noteCount.textContent = `${d.note.length.toLocaleString()}자`;
+    };
+  }
   sheet.querySelector("#newLink").oninput = (e) => { d.link = e.target.value; };
   sheet.querySelector("#newSave").onclick = submitNew;
 }
@@ -595,6 +607,7 @@ async function submitNew() {
   const saveBtn = $("#newSave");
   if (saveBtn) { saveBtn.disabled = true; saveBtn.textContent = "저장 중…"; }
   try {
+    const note = (d.note || "").trim();
     const payload = {
       project: state.projectId,
       card: {
@@ -606,12 +619,26 @@ async function submitNew() {
       },
     };
     const res = await apiWrite("POST", "/api/board/card", payload);
-    if (res.card) state.board.cards.unshift(res.card);
+    let created = res.card || null;
+    let noteFailed = null;
+    if (created && note) {
+      // Worker 재배포 없이 본문 저장: PATCH /api/board/card 의 patch.note(최대 20,000자)를 이어서 보내요
+      try {
+        const patched = await apiWrite("PATCH", "/api/board/card", { project: state.projectId, id: created.id, patch: { note } });
+        if (patched && patched.card) created = patched.card;
+        else created = Object.assign({}, created, { note });
+      } catch (e2) {
+        noteFailed = e2;
+        created = Object.assign({}, created, { note: "" });
+      }
+    }
+    if (created) state.board.cards.unshift(created);
     resetSearchIndex();
     state.newDraft = null;
     closeModals();
     render();
-    toast("새 요청을 저장했어요", "ok");
+    if (noteFailed) toast("카드는 만들었지만 본문 저장에 실패했어요 — 카드만 저장됐어요: " + (noteFailed.message || noteFailed), "warn");
+    else toast("새 요청을 저장했어요", "ok");
   } catch (e) {
     toast("저장하지 못했어요: " + (e.message || e), "err");
   } finally {
@@ -621,7 +648,7 @@ async function submitNew() {
 }
 
 function openNew() {
-  state.newDraft = { title: "", summary: "", status: "요청", assignees: [], link: "" };
+  state.newDraft = { title: "", summary: "", note: "", status: "요청", assignees: [], link: "" };
   renderNewModal();
   const m = $("#newModal");
   m.hidden = false;
