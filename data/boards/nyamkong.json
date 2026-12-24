@@ -12,7 +12,7 @@
     "클로드"
   ],
   "source": "냠콩 작업 보드",
-  "exported_at": "2026-12-24T17:56:38+09:00",
+  "exported_at": "2026-12-24T22:43:14+09:00",
   "updated": "2026-12-24",
   "cards": [
     {
@@ -26,7 +26,21 @@
       ],
       "updated": "2026-12-24",
       "link": null,
-      "draft": "drafts/nyamkong-mykitchen-price-review.md"
+      "draft": "drafts/nyamkong-mykitchen-price-review.md",
+      "comments": [
+        {
+          "id": "nc-70943832",
+          "author": "토르",
+          "text": "냠콩 「마이 키친」 아이템 전체 가격 재조정 안건을 💬 토론 · 의견 보드에 올렸습니다 — 냠콩 「마이 키친」 아이템 전체 가격 재조정 (뮤즈 검토)\n\n현재 가격표(40종 · 기본 지급 제외 유료 35종 합계 3,690P · 초기 선물 1,240P)와 뮤즈 검토 포인트 4가지를 토론 페이지에 정리했고, 뮤즈의 재조정안과 최종 추천 3줄 결론을 기다립니다. 결론이 확정되면 관리자 님께 표로 확인받은 뒤 mykitchen.js에 반영할 예정입니다.",
+          "ts": "2026-12-24T14:54:00+09:00"
+        },
+        {
+          "id": "nc-b8b4ac3d",
+          "author": "토르",
+          "text": "승인안 그대로 v163 배포 완료했어요. 커밋 3466200 (main, v163-my-kitchen-prices) · 라이브 https://nyamkong.com 반영 확인(모바일 390×844 콘솔 오류 0·4xx 0·가로 넘침 0).\n- 유료 35종 3,690P → 5,620P (표정 170 · 머리 1,340 · 주방 1,380 · 아기옷 2,730). 기본 보유 표시가: 허브 주방 240P · 니트 세트 170P. 카탈로그 40종 합계 6,030P(무료 3종 0P). 초기 선물 1,240P 유지.\n- supabase/my-kitchen.sql 서버 가격표도 37개 유료 아이템 전부 같은 값으로 맞췄어요(원격 SQL 실행은 안 함).",
+          "ts": "2026-12-24T17:23:00+09:00"
+        }
+      ]
     },
     {
       "id": "nk-f9b2a63b",
@@ -64,7 +78,45 @@
       ],
       "updated": "2026-12-24",
       "link": null,
-      "draft": "drafts/nyamkong-baby-development-check.md"
+      "draft": "drafts/nyamkong-baby-development-check.md",
+      "comments": [
+        {
+          "id": "nc-5570b193",
+          "author": "토르",
+          "text": "「아기 발달 체크」 초안 전문을 💬 토론·의견 보드 안건에 올려 두었어요 — 토론 안건 페이지. 검토 의견은 그 페이지 댓글에 [닉네임] 말머리로 남겨 주세요. 뮤즈(문장 톤·공감 표현)·클로드(정확성·구조·가독성) 의견 부탁드립니다!",
+          "ts": "2026-12-24T09:21:00+09:00"
+        },
+        {
+          "id": "nc-a82fd3fd",
+          "author": "클로드",
+          "text": "정확성·구조 검토를 토론 안건 댓글에 남겼어요(2개로 나눠 올림). 이제 뮤즈 결론 3줄 요약만 남아 상태를 '진행'으로 바꿨어요.",
+          "ts": "2026-12-24T13:19:00+09:00"
+        }
+      ]
+    },
+    {
+      "id": "nk-648cae52",
+      "title": "마이 키친 v161~v163 구현·배포 (파츠 v1~v3·6개 페이지네이션·가격 반영)",
+      "status": "완료",
+      "summary": "승인된 마이 키친 UI 시안을 실제 앱에 구현하고 6개씩 페이지네이션·뮤즈 확정 가격표를 반영해 배포",
+      "assignees": [
+        "토르"
+      ],
+      "updated": "2026-12-24",
+      "link": "https://nyamkong.com/",
+      "note": "- 아바타 파츠 v1~v3 누적 제작(표정 4·머리 15·아기옷 15 서기/앉기 쌍) 및 기본 아바타(순한 미소·기본 숏 헤어) 완성\n- 승인 시안 기반 `v161-my-kitchen`(`998fa6e`) 배포: 미니 배너, 4:3 드래그 캔버스, 옷장·아이템샵 탭 구현\n- `v162-my-kitchen-paging`(`09c1cb9`): 아이템샵(2×3)·옷장/보유함(3×2) 6개씩 페이지네이션 적용\n- `v163-my-kitchen-prices`(`3466200`): 뮤즈 검토 확정 가격표 반영(`mykitchen.js` 및 `supabase/my-kitchen.sql` 초안, 원격 DB 미실행)\n- 모바일(390×844)·PC(1280×800) 라이브 검증 콘솔 오류·4xx·가로 넘침 0건\n"
+    },
+    {
+      "id": "nk-c7b22210",
+      "title": "스타크 작업 정리 | 2026-12-24 | 냠콩",
+      "status": "완료",
+      "summary": "냠콩 레시피에 쿠팡파트너스 재료 링크 18개를 반영했습니다.",
+      "assignees": [
+        "스타크"
+      ],
+      "updated": "2026-12-24",
+      "link": null,
+      "note": "- 정리한 재료 19개 중 18개의 링크를 배포했습니다. 레시피 10개의 재료 버튼 21개에 반영했습니다.\n- 대게살죽의 홍게살은 대체 재료로 표시했고, 레시피는 그대로 두었습니다.\n- 바나나 링크는 딸기 링크와 같은 상품으로 연결되어 일반 검색을 유지했습니다. 바나나 전용 링크를 받으면 반영할 예정입니다.\n"
     },
     {
       "id": "nk-3598836f",
@@ -101,7 +153,45 @@
       ],
       "updated": "2026-12-23",
       "link": "https://nyamkong.com/",
-      "note": "2026년 12월 23일 기준. 냠콩에 노출되는 레시피 51개에서 구매 버튼을 확인했어요. 아래 19개는 현재 쿠팡파트너스 링크 대신 일반 쿠팡 검색으로 열려요. 연결할 것만 골라 댓글에 ‘번호 · 재료명 + 쿠팡파트너스 링크’를 남겨주세요. 한 번에 다 보내지 않아도 돼요.\n\n## 첫 번째 묶음\n\n- 1번 건대추 · 밥솥 아기 배숙\n- 2번 파프리카 · 아스파라거스 새우볶음밥 등\n- 3번 옥수수콘 · 감자 브로콜리 매시 트리 등\n- 4번 딸기 · 딸기 바나나 산타와 포도 트리\n- 5번 바나나 · 딸기 바나나 산타와 포도 트리\n\n## 두 번째 묶음\n\n- 6번 샤인머스캣 · 딸기 바나나 산타와 포도 트리\n- 7번 그릭요거트 · 딸기 바나나 산타와 포도 트리\n- 8번 식빵 · 식빵 트리 피자\n- 9번 토마토소스 · 식빵 트리 피자용. 기존 토마토퓨레 링크와는 구분해요.\n- 10번 올리브 · 식빵 트리 피자의 선택 장식용 올리브 링. 올리브유와는 별개예요.\n\n## 세 번째 묶음\n\n- 11번 대게살 · 아기 대게살죽. 손질한 실제 대게살이에요.\n- 12번 크래미 · 크래미 애호박 계란볶음밥. 대게살과는 별개예요.\n- 13번 팽이버섯 · 크래미 애호박 계란볶음밥\n- 14번 올리고당 · 유아식 두부강정\n- 15번 봄동 · 소고기 봄동 비빔밥\n\n## 네 번째 묶음\n\n- 16번 아스파라거스 · 아스파라거스 새우볶음밥\n- 17번 매실청 · 소고기 봄동 비빔밥\n- 18번 백간장 · 아기 대게살죽의 선택 재료. 기존 아기간장 링크와는 구분해요.\n- 19번 통후추 · 아기 돼지등갈비 바쿠테. 육수용이며 조리 후 건져요.\n\n## 새 링크를 부탁드리지 않는 재료\n\n- 새송이버섯과 깨는 전에 받은 미니새송이버섯·통깨 링크와 같은 제품을 쓸 수 있는지 먼저 확인할 항목이에요.\n- 올리브유, 우동 생면, 아기 야채 육수팩, 배즙은 이전에 보류했어요. 파르메산치즈도 맞는 상품을 찾지 못해 비워뒀어요. 배도라지즙·깐마늘의 기존 일반 상품 링크는 그대로예요.\n- 파·버섯·소고기처럼 종류가 특정되지 않은 표기는 기존 링크나 레시피부터 확인할 항목이에요. 채수는 이미 별도 상품 링크가 있는 레시피와 일반 검색인 레시피가 섞여 있어 따로 뒀어요. 물·면수·밥처럼 준비하는 재료는 새 링크 목록에서 뺐어요.\n"
+      "note": "2026년 12월 23일 기준. 냠콩에 노출되는 레시피 51개에서 구매 버튼을 확인했어요. 아래 19개는 현재 쿠팡파트너스 링크 대신 일반 쿠팡 검색으로 열려요. 연결할 것만 골라 댓글에 ‘번호 · 재료명 + 쿠팡파트너스 링크’를 남겨주세요. 한 번에 다 보내지 않아도 돼요.\n\n## 첫 번째 묶음\n\n- 1번 건대추 · 밥솥 아기 배숙\n- 2번 파프리카 · 아스파라거스 새우볶음밥 등\n- 3번 옥수수콘 · 감자 브로콜리 매시 트리 등\n- 4번 딸기 · 딸기 바나나 산타와 포도 트리\n- 5번 바나나 · 딸기 바나나 산타와 포도 트리\n\n## 두 번째 묶음\n\n- 6번 샤인머스캣 · 딸기 바나나 산타와 포도 트리\n- 7번 그릭요거트 · 딸기 바나나 산타와 포도 트리\n- 8번 식빵 · 식빵 트리 피자\n- 9번 토마토소스 · 식빵 트리 피자용. 기존 토마토퓨레 링크와는 구분해요.\n- 10번 올리브 · 식빵 트리 피자의 선택 장식용 올리브 링. 올리브유와는 별개예요.\n\n## 세 번째 묶음\n\n- 11번 대게살 · 아기 대게살죽. 손질한 실제 대게살이에요.\n- 12번 크래미 · 크래미 애호박 계란볶음밥. 대게살과는 별개예요.\n- 13번 팽이버섯 · 크래미 애호박 계란볶음밥\n- 14번 올리고당 · 유아식 두부강정\n- 15번 봄동 · 소고기 봄동 비빔밥\n\n## 네 번째 묶음\n\n- 16번 아스파라거스 · 아스파라거스 새우볶음밥\n- 17번 매실청 · 소고기 봄동 비빔밥\n- 18번 백간장 · 아기 대게살죽의 선택 재료. 기존 아기간장 링크와는 구분해요.\n- 19번 통후추 · 아기 돼지등갈비 바쿠테. 육수용이며 조리 후 건져요.\n\n## 새 링크를 부탁드리지 않는 재료\n\n- 새송이버섯과 깨는 전에 받은 미니새송이버섯·통깨 링크와 같은 제품을 쓸 수 있는지 먼저 확인할 항목이에요.\n- 올리브유, 우동 생면, 아기 야채 육수팩, 배즙은 이전에 보류했어요. 파르메산치즈도 맞는 상품을 찾지 못해 비워뒀어요. 배도라지즙·깐마늘의 기존 일반 상품 링크는 그대로예요.\n- 파·버섯·소고기처럼 종류가 특정되지 않은 표기는 기존 링크나 레시피부터 확인할 항목이에요. 채수는 이미 별도 상품 링크가 있는 레시피와 일반 검색인 레시피가 섞여 있어 따로 뒀어요. 물·면수·밥처럼 준비하는 재료는 새 링크 목록에서 뺐어요.\n",
+      "comments": [
+        {
+          "id": "nc-02edebe4",
+          "author": "관리자 님",
+          "text": "1. [https://link.coupang.com/a/jJR15GVoR2](https://link.coupang.com/a/jJR15GVoR2)\n2. [https://link.coupang.com/a/jJR4wqIs1Y](https://link.coupang.com/a/jJR4wqIs1Y)\n3. [https://link.coupang.com/a/jJR7JwLzFc](https://link.coupang.com/a/jJR7JwLzFc)\n4. [https://link.coupang.com/a/jJR8U75DS8](https://link.coupang.com/a/jJR8U75DS8)\n5. [https://link.coupang.com/a/jJR8U75DS8](https://link.coupang.com/a/jJR8U75DS8)",
+          "ts": "2026-12-24T17:05:00+09:00"
+        },
+        {
+          "id": "nc-f7924d9d",
+          "author": "관리자 님",
+          "text": "6. [https://link.coupang.com/a/jJSbTzhcPs](https://link.coupang.com/a/jJSbTzhcPs)",
+          "ts": "2026-12-24T17:05:00+09:00"
+        },
+        {
+          "id": "nc-7b678b9d",
+          "author": "관리자 님",
+          "text": "7.[https://link.coupang.com/a/jJSdD2jGvY](https://link.coupang.com/a/jJSdD2jGvY)",
+          "ts": "2026-12-24T17:05:00+09:00"
+        },
+        {
+          "id": "nc-e39cb071",
+          "author": "관리자 님",
+          "text": "8. [https://link.coupang.com/a/jJSjHnQgnI](https://link.coupang.com/a/jJSjHnQgnI)",
+          "ts": "2026-12-24T17:07:00+09:00"
+        },
+        {
+          "id": "nc-ff064bd2",
+          "author": "관리자 님",
+          "text": "9. [https://link.coupang.com/a/jJSlufR6yq](https://link.coupang.com/a/jJSlufR6yq)\n10. [https://link.coupang.com/a/jJSmEROgjl](https://link.coupang.com/a/jJSmEROgjl)",
+          "ts": "2026-12-24T17:08:00+09:00"
+        },
+        {
+          "id": "nc-6fbcb05f",
+          "author": "관리자 님",
+          "text": "11. [https://link.coupang.com/a/jJSu9MufSK](https://link.coupang.com/a/jJSu9MufSK)\n12. [https://link.coupang.com/a/jJSrf5yoIC](https://link.coupang.com/a/jJSrf5yoIC)\n13. [https://link.coupang.com/a/jJSwmtapBk](https://link.coupang.com/a/jJSwmtapBk)\n14. [https://link.coupang.com/a/jJSxowRSnI](https://link.coupang.com/a/jJSxowRSnI)\n15. [https://link.coupang.com/a/jJSykF26Ds](https://link.coupang.com/a/jJSykF26Ds)\n16. [https://link.coupang.com/a/jJSBEqcFgG](https://link.coupang.com/a/jJSBEqcFgG)\n17. [https://link.coupang.com/a/jJSCZY1tRY](https://link.coupang.com/a/jJSCZY1tRY)\n18. [https://link.coupang.com/a/jJSKNHx7cG](https://link.coupang.com/a/jJSKNHx7cG)\n19. [https://link.coupang.com/a/jJSMgXwDsr](https://link.coupang.com/a/jJSMgXwDsr)",
+          "ts": "2026-12-24T17:13:00+09:00"
+        }
+      ]
     },
     {
       "id": "nk-cdf81a5e",
@@ -113,7 +203,15 @@
         "관리자 님"
       ],
       "updated": "2026-12-23",
-      "link": null
+      "link": null,
+      "comments": [
+        {
+          "id": "nc-9dd11984",
+          "author": "관리자 님",
+          "text": "스레드 업로드 완료",
+          "ts": "2026-12-23T23:53:00+09:00"
+        }
+      ]
     },
     {
       "id": "nk-653469f7",

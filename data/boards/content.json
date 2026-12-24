@@ -12,7 +12,7 @@
     "클로드"
   ],
   "source": "콘텐츠 발행 보드",
-  "exported_at": "2026-12-24T17:56:38+09:00",
+  "exported_at": "2026-12-24T22:43:14+09:00",
   "updated": "2026-12-24",
   "cards": [
     {
@@ -25,7 +25,15 @@
       ],
       "updated": "2026-12-24",
       "link": "https://drive.google.com/drive/folders/1K7A7dRTDesGwqPMLyZlNS9_tTMlrkYpv",
-      "draft": "drafts/blog-turtle-island-cafe-picnic.md"
+      "draft": "drafts/blog-turtle-island-cafe-picnic.md",
+      "comments": [
+        {
+          "id": "nc-8151fc9e",
+          "author": "관리자 님",
+          "text": "[https://blog.naver.com/tiamo_mybebe/224529516691](https://blog.naver.com/tiamo_mybebe/224529516691) 완료",
+          "ts": "2026-12-24T16:51:00+09:00"
+        }
+      ]
     },
     {
       "id": "ct-76d61ba7",
@@ -76,6 +84,30 @@
       "draft": "drafts/blog-disney-mobile.md"
     },
     {
+      "id": "ct-16947c3a",
+      "title": "아이엔젤 아기띠-블로그 초안",
+      "status": "대기",
+      "summary": "드라이브 '아이엔젤 아기띠' 폴더의 사진 5장(2025년 8월 20일 저녁 촬영)으로 쓴 아기띠 사용 후기 초안이에요. 관리자 님 검토 대기.",
+      "assignees": [
+        "클로드"
+      ],
+      "updated": "2026-12-24",
+      "link": "https://drive.google.com/drive/folders/1ctvJ87MtDnhFJ_gmceOpqaiF_yzCd_mZ",
+      "draft": "drafts/blog-i-angel-baby-carrier.md"
+    },
+    {
+      "id": "ct-928263d1",
+      "title": "영종도 지금이곳 카페-블로그 초안",
+      "status": "대기",
+      "summary": "드라이브 '영종도 지금이곳 카페' 폴더의 사진 13장·움직이는 사진 3개(2025년 12월 25일 오후 촬영)로 쓴 크리스마스 트리 카페 나들이 초안이에요. 관리자 님 검토 대기.",
+      "assignees": [
+        "클로드"
+      ],
+      "updated": "2026-12-24",
+      "link": "https://drive.google.com/drive/folders/1PkCIfMgmJ9z6pDZ-SGfc4tNzztZSrPr3",
+      "draft": "drafts/blog-yeongjongdo-jigeumigot-cafe.md"
+    },
+    {
       "id": "ct-1fbfbc68",
       "title": "시흥 프리미엄 아울렛 / 기저귀 똥샘 주의보-블로그 초안",
       "status": "완료",
@@ -86,7 +118,15 @@
       "updated": "2026-12-23",
       "link": "https://drive.google.com/drive/folders/1spDdyoK3e0rH0m4la4FlN4Jm433MAjsh",
       "edited": "2026-12-24",
-      "draft": "drafts/blog-siheung-outlet-diaper.md"
+      "draft": "drafts/blog-siheung-outlet-diaper.md",
+      "comments": [
+        {
+          "id": "nc-8796219c",
+          "author": "관리자 님",
+          "text": "업로드 완료 [https://blog.naver.com/tiamo_mybebe/224528935073](https://blog.naver.com/tiamo_mybebe/224528935073)",
+          "ts": "2026-12-24T09:46:00+09:00"
+        }
+      ]
     },
     {
       "id": "ct-bdf06a5d",
@@ -110,7 +150,15 @@
         "뮤즈"
       ],
       "updated": "2026-12-23",
-      "link": null
+      "link": null,
+      "comments": [
+        {
+          "id": "nc-c6941346",
+          "author": "관리자 님",
+          "text": "스레드 작성 완료",
+          "ts": "2026-12-23T13:39:00+09:00"
+        }
+      ]
     },
     {
       "id": "ct-75c004e6",
@@ -123,7 +171,21 @@
         "관리자 님"
       ],
       "updated": "2026-12-23",
-      "link": null
+      "link": null,
+      "comments": [
+        {
+          "id": "nc-d940bfea",
+          "author": "관리자 님",
+          "text": "[https://blog.naver.com/tiamo_mybebe/224527883806](https://blog.naver.com/tiamo_mybebe/224527883806)",
+          "ts": "2026-12-23T13:52:00+09:00"
+        },
+        {
+          "id": "nc-b490864a",
+          "author": "관리자 님",
+          "text": "배포 완료",
+          "ts": "2026-12-23T13:52:00+09:00"
+        }
+      ]
     }
   ]
 }
