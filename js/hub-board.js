@@ -11,7 +11,7 @@ const params = new URLSearchParams(location.search);
 const draftCache = new Map();
 const DRAFT_LIMIT = 4500;
 const CMT_LIMIT = 2000;
-const CMT_OPTIONS = ASSISTANTS.filter((a) => a.name !== "가족 계정" && a.name !== "전체").map((a) => a.name);
+const CMT_OPTIONS = ASSISTANTS.filter((a) => a.name !== "전체").map((a) => a.name);
 
 /* 작성자 기억 — 마지막으로 고른 작성자를 localStorage에 저장하고, 선택 전에는 저장을 막아요 */
 const AUTHOR_KEY = "yeoreum_hub_author";
@@ -545,7 +545,7 @@ function renderNewModal() {
   const sheet = $("#newSheet");
   const d = state.newDraft || (state.newDraft = { title: "", summary: "", status: "요청", assignees: [], link: "" });
   const stBtns = STATUS_ORDER.map((s) => `<button type="button" class="stbtn ${STATUS_TONE[s]}${d.status === s ? " on" : ""}" data-new-status="${esc(s)}"><i></i>${esc(s)}</button>`).join("");
-  const whoOpts = ASSISTANTS.filter((a) => a.name !== "가족 계정" && a.name !== "전체").map((a) => `<button type="button" class="chipbtn${d.assignees.includes(a.name) ? " on" : ""}" data-new-who="${esc(a.name)}">${esc(a.name)}</button>`).join("");
+  const whoOpts = ASSISTANTS.filter((a) => a.name !== "전체").map((a) => `<button type="button" class="chipbtn${d.assignees.includes(a.name) ? " on" : ""}" data-new-who="${esc(a.name)}">${esc(a.name)}</button>`).join("");
   sheet.innerHTML = `
     <div class="sheet-head">
       <h3 id="newModalTitle">＋ 새 요청 — ${esc(projectMeta().short || "")}</h3>

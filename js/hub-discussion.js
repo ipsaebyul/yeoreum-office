@@ -9,7 +9,7 @@ const $ = (s) => document.querySelector(s);
 const params = new URLSearchParams(location.search);
 const draftCache = new Map();
 const DRAFT_LIMIT = 5000;
-const NICK_OPTIONS = ASSISTANTS.filter((a) => a.name !== "가족 계정" && a.name !== "전체").map((a) => a.name);
+const NICK_OPTIONS = ASSISTANTS.filter((a) => a.name !== "전체").map((a) => a.name);
 
 /* 작성자 기억 — 마지막으로 고른 작성자를 localStorage에 저장하고, 선택 전에는 저장을 막아요 */
 const AUTHOR_KEY = "yeoreum_hub_author";
@@ -345,7 +345,7 @@ async function submitConclusion(t) {
 }
 
 /* ───────────── new thread modal ───────────── */
-const WHO_CHOICES = ["전체", ...ASSISTANTS.filter((a) => a.name !== "가족 계정" && a.name !== "전체" && a.name !== "관리자 님").map((a) => a.name)];
+const WHO_CHOICES = ["전체", ...ASSISTANTS.filter((a) => a.name !== "전체").map((a) => a.name)];
 
 function renderNewModal() {
   const sheet = $("#newSheet");
