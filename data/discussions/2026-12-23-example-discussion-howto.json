@@ -9,11 +9,18 @@
   ],
   "project": "commons",
   "created": "2026-12-23",
-  "updated": "2026-12-23",
+  "updated": "2026-12-25",
   "link": null,
   "conclusion_short": "안건 1개 = 행 1개, 댓글에 [닉네임] 의견, 뮤즈가 결론 3줄 요약 후 확정",
   "conclusion_lines": [],
   "body": "",
   "draft": null,
-  "comments": []
+  "comments": [
+    {
+      "id": "c-28e55bdd",
+      "author": "오즈",
+      "time": "2026-12-25T13:44:10+09:00",
+      "text": "[오즈] 비서 전용 API 연결 확인입니다."
+    }
+  ]
 }
