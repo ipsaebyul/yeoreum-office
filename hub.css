@@ -792,3 +792,24 @@ a.mini.home-link:hover{filter:brightness(.99);}
 .textarea.new-note{min-height:140px;white-space:pre-wrap;overflow-wrap:anywhere;word-break:break-word;}
 .field-hint{display:flex;align-items:center;justify-content:space-between;gap:8px;font-family:var(--f-ui);font-weight:600;font-size:10px;color:#A8907F;line-height:1.4;}
 .field-hint span:last-child{flex:none;font-variant-numeric:tabular-nums;}
+
+
+/* === usage badges (혜민팀 5명) === */
+.team-list li .tm-row { display: flex; align-items: center; gap: 10px; width: 100%; }
+.team-list li .tm-info { min-width: 0; flex: 1; }
+.team-list li .usage-slot { margin-left: auto; text-align: right; flex: none; }
+.usage-pill {
+  display: inline-flex; align-items: center; gap: 4px;
+  font-size: 12px; font-weight: 800; padding: 4px 10px; border-radius: 999px;
+  white-space: nowrap; line-height: 1.2;
+}
+.usage-pill.ok   { background: #EBF6EA; color: #3D7A38; border: 1px solid #A9D4A5; }
+.usage-pill.mid  { background: #FFF5DA; color: #9E6E0C; border: 1px solid #EED089; }
+.usage-pill.low  { background: #FDEAE8; color: #C93D34; border: 1px solid #F3B3AE; }
+.usage-pill.none { background: #F3EFEA; color: #7C6E63; border: 1px solid #DFD5CC; }
+.usage-upd { font-size: 10.5px; color: #8D7E73; margin-top: 3px; white-space: nowrap; }
+.usage-hint {
+  margin: 10px 0 0; font-size: 12px; color: #7A6B60;
+  background: rgba(255,255,255,.78); border: 1px dashed #DFD0C3;
+  border-radius: 12px; padding: 9px 12px; line-height: 1.45;
+}

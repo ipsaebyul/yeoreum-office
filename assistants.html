@@ -16,7 +16,7 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="preconnect" href="https://www.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Gowun+Dodum&family=Jua&family=Noto+Sans+KR:wght@400;700;900&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="hub.css?v=20261225d">
+<link rel="stylesheet" href="hub.css?v=20261225e">
 </head>
 <body>
 <div class="page t2">
@@ -55,28 +55,28 @@
     </div>
 
     <ul class="team-list">
-      <li class="tor">
+      <li class="tor" data-usage-member="토르">
         <span class="av tor"><img src="assets/chars/tor.png" alt="토르"></span>
         <div class="tm">
           <div class="tm-name">토르</div>
           <div class="tm-role">냠콩 · 블로그 · 디자인허브 · 무료 이벤트 · 연못 에셋</div>
         </div>
       </li>
-      <li class="muse">
+      <li class="muse" data-usage-member="뮤즈">
         <span class="av muse"><img src="assets/chars/muse.png" alt="뮤즈"></span>
         <div class="tm">
           <div class="tm-name">뮤즈</div>
           <div class="tm-role">블로그 · 디자인허브 · 연못 네이밍/포인트 · 결정사항 총괄</div>
         </div>
       </li>
-      <li class="stark">
+      <li class="stark" data-usage-member="스타크">
         <span class="av stark"><img src="assets/chars/stark.png" alt="스타크"></span>
         <div class="tm">
           <div class="tm-name">스타크</div>
           <div class="tm-role">냠콩 코드 보조 · 무료 이벤트 수집</div>
         </div>
       </li>
-      <li class="claude">
+      <li class="claude" data-usage-member="클로드">
         <span class="av claude"><img src="assets/chars/claude.svg" alt="클로드"></span>
         <div class="tm">
           <div class="tm-name">클로드 <span class="new-badge">NEW</span></div>
@@ -104,7 +104,7 @@
           <div class="tm-role">연못 데이터 · 추출</div>
         </div>
       </li>
-      <li class="vision">
+      <li class="vision" data-usage-member="비전">
         <span class="av vision emoji">💎</span>
         <div class="tm">
           <div class="tm-name">비전 <span class="new-badge">NEW</span></div>
@@ -113,6 +113,8 @@
       </li>
     </ul>
 
+
+    <p class="usage-hint">🚦 <b>혜민팀 5명</b>은 <code>data/usage.json</code>을 통해 반자동으로 <b>여유 · 보통 · 소진</b> 상태와 갱신 시각을 표시해요. (준형팀 3명은 기존 그대로)</p>
     <footer class="foot">📦 <b>모든 작업 · 결정사항 · 기록은 GitHub data/에 커밋돼요</b><br>노션은 1주일 읽기 전용 백업으로 보관 중이에요</footer>
   </main>
 </div>
@@ -139,5 +141,46 @@
 <script src="js/hub-config.js?v=20261224i"></script>
 <script type="module" src="js/hub-auth.js?v=20261224i"></script>
 <script type="module" src="js/hub-search.js?v=20261225d"></script>
+
+<script>
+(async () => {
+  try {
+    const res = await fetch("data/usage.json", { cache: "no-store" });
+    if (!res.ok) return;
+    const data = await res.json();
+    const members = data.members || {};
+    const levels = data.status_levels || {};
+    document.querySelectorAll("li[data-usage-member]").forEach((li) => {
+      const name = li.getAttribute("data-usage-member");
+      const info = members[name];
+      if (!info) return;
+      const lv = levels[info.status] || { emoji: "⚪", tone: "none" };
+      const tm = li.querySelector(".tm");
+      if (!tm) return;
+      const row = document.createElement("div");
+      row.className = "tm-row";
+      const left = document.createElement("div");
+      left.className = "tm-info";
+      while (tm.firstChild) left.appendChild(tm.firstChild);
+      const slot = document.createElement("div");
+      slot.className = "usage-slot";
+      slot.title = info.memo || "";
+      const pill = document.createElement("span");
+      pill.className = "usage-pill " + lv.tone;
+      pill.textContent = lv.emoji + " " + (info.status || "미기록");
+      slot.appendChild(pill);
+      const upd = document.createElement("div");
+      upd.className = "usage-upd";
+      upd.textContent = info.updated || "갱신 전";
+      slot.appendChild(upd);
+      row.appendChild(left);
+      row.appendChild(slot);
+      tm.appendChild(row);
+    });
+  } catch (e) {
+    console.warn("usage.json load skipped", e);
+  }
+})();
+</script>
 </body>
 </html>
