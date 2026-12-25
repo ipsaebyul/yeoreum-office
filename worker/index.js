@@ -11,6 +11,7 @@
      GITHUB_BRANCH        (Var,   선택)  기본 "main"
      ALLOWED_ORIGIN       (Var,   선택)  기본 "https://ipsaebyul.github.io" (쉼표로 여러 개 가능)
      ALLOWED_EMAILS       (Var,   선택)  비우면 Firebase 프로젝트의 로그인된 모든 사용자 허용
+     BOT_API_KEY          (Secret, 선택)  비서 전용 댓글 API(POST /api/bot/comment)의 X-Bot-Key 값 · 미설정이면 이 API만 503
 
    API
      GET   /api/health
@@ -20,6 +21,8 @@
      POST  /api/discussion            { title, body, participants, link, status }
      POST  /api/discussion/comment    { file, author, text }            — 댓글 추가
                                        { file, status, conclusion_lines, conclusion_short }  — 결론·상태 갱신
+     POST  /api/bot/comment           { target:"discussion"|"board", id, board, author, text }  — 비서 전용 댓글
+                                       (X-Bot-Key 헤더 = env.BOT_API_KEY · Firebase 로그인 불필요)
    ========================================================== */
 
 const DEFAULT_REPO = "ipsaebyul/yeoreum-office";
@@ -34,6 +37,8 @@ const ASSIGNEES = ["토르", "뮤즈", "스타크", "클로드", "오둥이", "�
 const DISC_PARTICIPANTS = ["전체", "토르", "뮤즈", "스타크", "클로드", "오둥이", "오팅이", "오즈", "관리자 님"];
 const MAX_BODY_BYTES = 200 * 1024;
 const MAX_COMMENT_CHARS = 2000;
+const BOT_AUTHORS = ["토르", "뮤즈", "스타크", "클로드", "오둥이", "오팅이", "오즈"];
+const MAX_BOT_COMMENT_CHARS = 5000;
 
 /* ───────────────────────── entry ───────────────────────── */
 export default {
@@ -51,12 +56,19 @@ export default {
           repo: env.GITHUB_REPO || DEFAULT_REPO,
           branch: env.GITHUB_BRANCH || DEFAULT_BRANCH,
           writeReady: !!(env.GITHUB_TOKEN && env.FIREBASE_WEB_API_KEY),
+          botCommentReady: Boolean(env.BOT_API_KEY),
           time: new Date().toISOString(),
         }, 200, cors);
       }
 
       if (!url.pathname.startsWith("/api/")) {
         return fail(404, "not_found", "없는 주소예요.", cors);
+      }
+
+      // ── 비서 전용 댓글 API: Firebase 로그인 대신 X-Bot-Key 헤더로 확인 ──
+      if (url.pathname === "/api/bot/comment") {
+        if (request.method !== "POST") return fail(405, "method_not_allowed", "POST로만 보낼 수 있어요.", cors);
+        return await handleBotComment(request, env, cors);
       }
 
       // ── 인증: Firebase ID 토큰 검증 ──
@@ -151,6 +163,16 @@ async function verifyFirebase(request, env) {
     return { ok: false, message: "이 계정은 쓰기 권한이 없어요." };
   }
   return { ok: true, uid: u.localId, email };
+}
+
+/* 상수 시간 문자열 비교 — 비서 API 키(X-Bot-Key) 확인용 */
+function safeEqual(a, b) {
+  const x = new TextEncoder().encode(String(a == null ? "" : a));
+  const y = new TextEncoder().encode(String(b == null ? "" : b));
+  let diff = x.length ^ y.length;
+  const n = Math.max(x.length, y.length);
+  for (let i = 0; i < n; i++) diff |= (x[i] || 0) ^ (y[i] || 0);
+  return diff === 0;
 }
 
 /* ───────────────────────── GitHub contents API ───────────────────────── */
@@ -375,6 +397,29 @@ async function handlePatchCard(env, body, auth, cors) {
 }
 
 /* ───────────────────────── POST /api/board/comment ───────────────────────── */
+/* 보드 카드에 댓글을 추가하고 커밋해요 — Firebase 라우트와 비서 API가 함께 써요. */
+async function saveBoardComment(env, project, id, author, text) {
+  const comment = { id: "bc-" + randomId(8), author, text, ts: nowKST() };
+  const filePath = `data/boards/${project}.json`;
+  let updatedCard = null;
+  const result = await updateJsonFile(env, filePath, (board) => {
+    const cards = Array.isArray(board.cards) ? board.cards : [];
+    const idx = cards.findIndex((c) => c && c.id === id);
+    if (idx < 0) throw new HttpError(404, "카드를 찾지 못했어요.");
+    const target = Object.assign({}, cards[idx]);
+    target.comments = Array.isArray(target.comments) ? target.comments.slice() : [];
+    target.comments.push(comment);
+    target.updated = todayKST();
+    cards[idx] = target;
+    updatedCard = target;
+    board.cards = cards;
+    board.updated = todayKST();
+    board.exported_at = nowKST();
+    return board;
+  }, () => `feat(board): ${project} 카드 댓글 — ${updatedCard ? updatedCard.title : id} [${author}]`);
+  return { comment, card: updatedCard, commit: result.commit, updated: result.obj.updated };
+}
+
 async function handleBoardComment(env, body, auth, cors) {
   const project = String(body.project || "");
   if (!PROJECTS.includes(project)) return fail(400, "bad_project", "알 수 없는 프로젝트예요.", cors);
@@ -392,30 +437,13 @@ async function handleBoardComment(env, body, auth, cors) {
   }
 
   const author = cleanText(body.author, 20) || "관리자 님";
-  const comment = { id: "bc-" + randomId(8), author, text, ts: nowKST() };
-  const filePath = `data/boards/${project}.json`;
-  let updatedCard = null;
-  let result;
+  let saved;
   try {
-    result = await updateJsonFile(env, filePath, (board) => {
-      const cards = Array.isArray(board.cards) ? board.cards : [];
-      const idx = cards.findIndex((c) => c && c.id === id);
-      if (idx < 0) throw new HttpError(404, "카드를 찾지 못했어요.");
-      const target = Object.assign({}, cards[idx]);
-      target.comments = Array.isArray(target.comments) ? target.comments.slice() : [];
-      target.comments.push(comment);
-      target.updated = todayKST();
-      cards[idx] = target;
-      updatedCard = target;
-      board.cards = cards;
-      board.updated = todayKST();
-      board.exported_at = nowKST();
-      return board;
-    }, () => `feat(board): ${project} 카드 댓글 — ${updatedCard ? updatedCard.title : id} [${author}]`);
+    saved = await saveBoardComment(env, project, id, author, text);
   } catch (e) {
     return fail(e.status || 500, e.status === 404 ? "card_not_found" : "github_error", e.message || "저장하지 못했어요.", cors);
   }
-  return json({ ok: true, comment, card: updatedCard, commit: result.commit, updated: result.obj.updated }, 200, cors);
+  return json({ ok: true, comment: saved.comment, card: saved.card, commit: saved.commit, updated: saved.updated }, 200, cors);
 }
 
 /* ───────────────────────── POST /api/discussion ───────────────────────── */
@@ -527,5 +555,153 @@ async function handleDiscussionComment(env, body, auth, cors) {
   } catch (e) {
     return fail(e.status || 500, e.status === 404 ? "not_found" : "github_error", e.message || "저장하지 못했어요.", cors);
   }
-  return json({ ok: true, comment, discussion: updated, commit: result.commit }, 200, cors);
+  let indexWarning = null;
+  try {
+    await syncDiscussionIndex(env, file, updated);
+  } catch (e) {
+    indexWarning = "댓글은 저장됐지만 index.json 갱신이 늦어졌어요: " + (e.message || e);
+  }
+  const out = { ok: true, comment, discussion: updated, commit: result.commit };
+  if (indexWarning) out.warning = indexWarning;
+  return json(out, 200, cors);
+}
+
+/* 토론 파일을 바꾼 뒤 discussions/index.json 의 comments 수·상태·날짜를 맞춰요. */
+async function syncDiscussionIndex(env, file, thread) {
+  const date = todayKST();
+  const count = Array.isArray(thread.comments) ? thread.comments.length : 0;
+  return await updateJsonFile(env, "data/discussions/index.json", (idx) => {
+    const list = Array.isArray(idx.threads) ? idx.threads : [];
+    const hit = list.findIndex((t) => t && (t.file === file || (thread.id && t.id === thread.id)));
+    if (hit >= 0) {
+      list[hit] = Object.assign({}, list[hit], { comments: count, status: thread.status, updated: date });
+    }
+    idx.threads = list;
+    idx.updated = date;
+    return idx;
+  }, `chore(discussion): index 갱신 — ${thread.title || file} (댓글 ${count})`, 3);
+}
+
+/* 비서 API용 — discussions/index.json 에서 id(ds-…) → 파일 이름을 찾고, 없으면 폴더를 직접 훑어요. */
+async function resolveDiscussionFile(env, id) {
+  const idxFile = await ghGetFile(env, "data/discussions/index.json");
+  if (idxFile) {
+    let idx = null;
+    try { idx = JSON.parse(idxFile.text); } catch (e) { idx = null; }
+    const list = (idx && Array.isArray(idx.threads)) ? idx.threads : [];
+    const hit = list.find((t) => t && t.id === id && typeof t.file === "string");
+    if (hit && /^[0-9A-Za-z가-힣._-]+\.json$/.test(hit.file)) return hit.file;
+  }
+  const branch = env.GITHUB_BRANCH || DEFAULT_BRANCH;
+  const res = await ghFetch(env, `contents/${encodePath("data/discussions")}?ref=${encodeURIComponent(branch)}`);
+  if (!res.ok) return null;
+  let entries = [];
+  try { entries = await res.json(); } catch (e) { entries = []; }
+  if (!Array.isArray(entries)) return null;
+  const names = entries
+    .filter((e) => e && e.type === "file" && typeof e.name === "string" && e.name.endsWith(".json") && e.name !== "index.json")
+    .map((e) => e.name)
+    .slice(0, 40);
+  for (const name of names) {
+    const f = await ghGetFile(env, `data/discussions/${name}`);
+    if (!f) continue;
+    try {
+      const t = JSON.parse(f.text);
+      if (t && t.id === id) return name;
+    } catch (e) { /* skip */ }
+  }
+  return null;
+}
+
+/* 비서 API용 — 토론 파일에 댓글을 추가하고 index.json 댓글 수도 맞춰요. */
+async function saveDiscussionComment(env, file, threadId, author, text) {
+  const comment = { id: "c-" + randomId(8), author, time: nowKST(), text };
+  const filePath = `data/discussions/${file}`;
+  let updated = null;
+  const result = await updateJsonFile(env, filePath, (thread) => {
+    if (threadId && thread.id && thread.id !== threadId) throw new HttpError(404, "토론 id가 파일과 달라요.");
+    thread.comments = Array.isArray(thread.comments) ? thread.comments : [];
+    thread.comments.push(comment);
+    thread.updated = todayKST();
+    updated = thread;
+    return thread;
+  }, () => `feat(discussion): ${updated ? updated.title : file} — 새 댓글 [${author}]`);
+  let indexWarning = null;
+  try {
+    await syncDiscussionIndex(env, file, updated);
+  } catch (e) {
+    indexWarning = "댓글은 저장됐지만 index.json 갱신이 늦어졌어요: " + (e.message || e);
+  }
+  return { comment, discussion: updated, commit: result.commit, indexWarning };
+}
+
+/* ───────────────────────── POST /api/bot/comment (비서 전용) ───────────────────────── */
+async function handleBotComment(request, env, cors) {
+  if (!env.BOT_API_KEY) return fail(503, "bot_api_not_configured", "서버에 BOT_API_KEY 설정이 없어요.", cors);
+  const provided = request.headers.get("X-Bot-Key");
+  if (!provided || !safeEqual(provided, env.BOT_API_KEY)) {
+    return fail(401, "invalid_bot_key", "비서 API 키가 없거나 올바르지 않아요.", cors);
+  }
+
+  const raw = await request.text();
+  if (raw.length > MAX_BODY_BYTES) return fail(413, "too_large", "보내는 내용이 너무 커요.", cors);
+  let body = {};
+  if (raw) {
+    try { body = JSON.parse(raw); } catch (e) { return fail(400, "bad_json", "JSON 형식이 아니에요.", cors); }
+  }
+  if (!body || typeof body !== "object" || Array.isArray(body)) {
+    return fail(400, "bad_json", "JSON 객체로 보내 주세요.", cors);
+  }
+
+  const target = String(body.target || "");
+  if (target !== "discussion" && target !== "board") {
+    return fail(400, "bad_target", "target은 discussion 또는 board 중 하나여야 해요.", cors);
+  }
+  const id = cleanText(body.id, 60);
+  if (!id) return fail(400, "missing_id", "토론 id 또는 카드 id가 필요해요.", cors);
+
+  const author = cleanText(body.author, 20);
+  if (!BOT_AUTHORS.includes(author)) {
+    return fail(400, "bad_author", "작성자는 토르·뮤즈·스타크·클로드·오둥이·오팅이·오즈 중 하나여야 해요.", cors);
+  }
+
+  if (typeof body.text !== "string" || !body.text.trim()) {
+    return fail(400, "empty_text", "댓글 내용을 비울 수 없어요.", cors);
+  }
+  const text = cleanText(body.text, MAX_BOT_COMMENT_CHARS + 1);
+  if (!text) return fail(400, "empty_text", "댓글 내용을 비울 수 없어요.", cors);
+  if (text.length > MAX_BOT_COMMENT_CHARS) {
+    return fail(400, "too_long", `댓글은 ${MAX_BOT_COMMENT_CHARS}자까지 쓸 수 있어요.`, cors);
+  }
+
+  if (target === "board") {
+    const board = String(body.board || "");
+    if (!PROJECTS.includes(board)) {
+      return fail(400, "bad_board", "알 수 없는 보드예요. board에 nyamkong·yeonmot·content·designhub·events·commons 중 하나를 넣어 주세요.", cors);
+    }
+    let saved;
+    try {
+      saved = await saveBoardComment(env, board, id, author, text);
+    } catch (e) {
+      return fail(e.status || 500, e.status === 404 ? "card_not_found" : "github_error", e.message || "저장하지 못했어요.", cors);
+    }
+    return json({ ok: true, id, commentId: saved.comment.id, commit: saved.commit }, 200, cors);
+  }
+
+  let file;
+  try {
+    file = await resolveDiscussionFile(env, id);
+  } catch (e) {
+    return fail(e.status || 502, "github_error", e.message || "토론을 찾지 못했어요.", cors);
+  }
+  if (!file) return fail(404, "discussion_not_found", "토론을 찾지 못했어요.", cors);
+  let saved;
+  try {
+    saved = await saveDiscussionComment(env, file, id, author, text);
+  } catch (e) {
+    return fail(e.status || 500, e.status === 404 ? "discussion_not_found" : "github_error", e.message || "저장하지 못했어요.", cors);
+  }
+  const out = { ok: true, id, commentId: saved.comment.id, commit: saved.commit };
+  if (saved.indexWarning) out.warning = saved.indexWarning;
+  return json(out, 200, cors);
 }
