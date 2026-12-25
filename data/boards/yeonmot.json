@@ -14,7 +14,7 @@
     "뮤즈"
   ],
   "source": "연못 작업 보드",
-  "exported_at": "2026-12-25T13:24:53+09:00",
+  "exported_at": "2026-12-25T13:49:36+09:00",
   "updated": "2026-12-25",
   "cards": [
     {
@@ -83,8 +83,16 @@
         "오팅이",
         "가족 계정"
       ],
-      "updated": "2026-12-23",
-      "link": "https://duck-mui1.github.io/yeonmot-munpa/wsapp/version.json"
+      "updated": "2026-12-25",
+      "link": "https://duck-mui1.github.io/yeonmot-munpa/wsapp/version.json",
+      "comments": [
+        {
+          "id": "bc-8353e982",
+          "author": "오팅이",
+          "text": "[오팅이] 앱 최신 판은 1.0.3이고, 받는 곳은 드라이브 「오팅이」 폴더입니다. 지금 화면 개편(v950)은 앱과 별개로 웹에서 바로 반영되니 앱은 다시 받지 않으셔도 됩니다.",
+          "ts": "2026-12-25T13:49:36+09:00"
+        }
+      ]
     },
     {
       "id": "ym-a063ceb0",
