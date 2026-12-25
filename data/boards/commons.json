@@ -12,7 +12,7 @@
     "오팅이"
   ],
   "source": "결정사항 & 일지 로그",
-  "exported_at": "2026-12-25T10:07:04+09:00",
+  "exported_at": "2026-12-25T18:59:24+09:00",
   "updated": "2026-12-25",
   "logs_summary": {
     "total": 53,
@@ -182,6 +182,19 @@
     ]
   },
   "cards": [
+    {
+      "id": "cm-ee5e600f",
+      "title": "2026-12-25 허브 댓글 API 연결·블로그 초안 정보 보완 규칙 확정",
+      "status": "완료",
+      "summary": "허브 토론·보드 댓글을 비서 전용 API로 달도록 연결·검증하고, 블로그 초안 정보란 보완 규칙을 정해 정기 확인에 반영했다.",
+      "assignees": [
+        "뮤즈",
+        "관리자 님"
+      ],
+      "updated": "2026-12-25",
+      "created": "2026-12-25",
+      "link": "https://ipsaebyul.github.io/yeoreum-office/"
+    },
     {
       "id": "cm-9893015f",
       "title": "GitHub 웹 허브 고도화 (Worker 연결·노션 본문/댓글 이관·전역 검색)",
