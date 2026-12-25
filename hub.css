@@ -813,3 +813,17 @@ a.mini.home-link:hover{filter:brightness(.99);}
   background: rgba(255,255,255,.78); border: 1px dashed #DFD0C3;
   border-radius: 12px; padding: 9px 12px; line-height: 1.45;
 }
+
+
+/* === team section headers === */
+.team-sec-hdr {
+  display: flex; align-items: center; gap: 8px;
+  font-size: 15px; font-weight: 900; color: #4A3A32;
+  margin: 14px 2px 9px; padding: 0 4px;
+}
+.team-sec-hdr.jh { margin-top: 22px; }
+.team-sec-hdr .cnt { font-size: 11.5px; font-weight: 800; padding: 2px 9px; border-radius: 999px; }
+.team-sec-hdr.hm .cnt { background: #FFE6E1; color: #C94A3E; }
+.team-sec-hdr.jh .cnt { background: #E4F2E7; color: #3B7B49; }
+.team-sec-hdr .sub { margin-left: auto; font-size: 11.5px; font-weight: 700; color: #968579; }
+.team-list li .av.vision img { width: 100%; height: 100%; object-fit: cover; }
