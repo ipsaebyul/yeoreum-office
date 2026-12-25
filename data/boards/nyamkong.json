@@ -12,7 +12,7 @@
     "클로드"
   ],
   "source": "냠콩 작업 보드",
-  "exported_at": "2026-12-25T09:42:41+09:00",
+  "exported_at": "2026-12-25T09:43:00+09:00",
   "updated": "2026-12-25",
   "cards": [
     {
@@ -45,7 +45,7 @@
     {
       "id": "nk-bd29c47b",
       "title": "유아식 레시피 등록",
-      "status": "요청",
+      "status": "완료",
       "summary": "중복 레시피 확인하여 중복이면 등록 안해도 됩니다.\n\n1. https://blog.naver.com/careerhyemi/224527662589\n2. https://blog.naver.com/mygrape123/224503295701\n3. https://blog.naver.com/mygrape123/224517929426\n4. https://blog.naver.com/mandu1114/224529260163\n5. https://blog.naver.com/novembro_12/224447602092",
       "assignees": [
         "스타크",
