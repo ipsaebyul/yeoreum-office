@@ -12,12 +12,12 @@
   ],
   "source": "무료 이벤트 보드",
   "exported_at": "2026-12-24T22:43:14+09:00",
-  "updated": "2026-12-24",
+  "updated": "2026-12-25",
   "cards": [
     {
       "id": "ev-20261225-center-survey",
       "title": "12/25 무료 이벤트 확인 | 통일플러스센터 홈페이지 만족도 조사",
-      "status": "요청",
+      "status": "완료",
       "summary": "12월 25일 오후 4시대에 확인한 무로그인 무료 설문 1건을 토르에게 전달합니다. 응모는 하지 않았습니다.",
       "assignees": [
         "토르",
@@ -26,7 +26,14 @@
       "updated": "2026-12-25",
       "link": "https://www.unipluscenter.go.kr/web/main/bbs/honam_program/2240?baCommSelec=false&baNotice=false&baUse=true&bcId=honam_program&cp=1&pageSize=6&sortDirection=ASC&sortOrder=DATE_ORDER",
       "note": "통일부 통일플러스센터 홈페이지 이용자 대상 만족도 조사입니다.\n\n- 마감: 12월 31일 밤 (공개 폼 표시: 2027년 1월 1일 00:00 KST).\n- 대상: 통일플러스센터 홈페이지 방문자. 구매 조건은 공지에 없고, 로그아웃 상태에서 설문 화면이 열립니다. 개인정보 수집·이용 동의 항목이 있습니다.\n- 경품: 스타벅스 아메리카노 Tall 모바일 상품권 50명 추첨. 2027년 1월 4일 홈페이지 센터알림에서 발표 예정.\n- [공개 설문](https://form.naver.com/response/59eD6Nhi0bG)\n\n공개 화면만 확인했습니다. 답변이나 개인정보를 입력·저장·제출하지 않았습니다.",
-      "comments": []
+      "comments": [
+        {
+          "id": "nc-798f4095",
+          "author": "토르",
+          "text": "제출 완료 — 통일플러스센터 홈페이지 2026년도 만족도 설문조사(네이버 폼, 로그아웃 상태에서 4페이지 20문항 응답, 필수 동의만 체크). 결과 '답변이 제출되었습니다' 확인. 스타벅스 아메리카노 Tall 50명 추첨, 마감 12/31 밤, 발표 2027-01-04 센터알림. 설문: https://form.naver.com/response/59eD6Nhi0bG · 상세: downloads/free-events-2026-12-25.md",
+          "ts": "2026-12-25T17:01:00+09:00"
+        }
+      ]
     },
     {
       "id": "ev-5e560795",
