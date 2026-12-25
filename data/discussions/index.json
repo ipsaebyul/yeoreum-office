@@ -3,6 +3,20 @@
   "updated": "2026-12-25",
   "threads": [
     {
+      "file": "2026-12-25-mykitchen-new-items-review.json",
+      "id": "ds-da66a073",
+      "title": "냠콩 「마이 키친」 새 주방 배경 3종·아바타 파츠 6종 네이밍 및 가격 책정 (뮤즈 검토)",
+      "status": "논의중",
+      "updated": "2026-12-25",
+      "participants": [
+        "토르",
+        "뮤즈"
+      ],
+      "project": "nyamkong",
+      "comments": 1,
+      "draft": "drafts/nyamkong-mykitchen-new-items-review.md"
+    },
+    {
       "file": "2026-12-24-mykitchen-price-review.json",
       "id": "ds-5d4c33dd",
       "title": "냠콩 「마이 키친」 아이템 전체 가격 재조정 (뮤즈 검토)",
