@@ -120,8 +120,8 @@ function commentsHtml(t) {
     return `<div class="cmt ${tone}">
       ${avatarHtml(c.author, true)}
       <div class="cb">
-        <div class="ch"><span class="nm">${esc(canonName(c.author))}</span><span class="tm">${esc(fmtTimeKo(c.time))}</span></div>
-        <div class="bub">${renderComment(c.text)}</div>
+        <div class="ch"><span class="nm">${esc(canonName(c.author))}</span><span class="tm">${esc(fmtTimeKo(c.time ?? c.createdAt))}</span></div>
+        <div class="bub">${renderComment(c.text ?? c.body)}</div>
       </div>
     </div>`;
   }).join("");
