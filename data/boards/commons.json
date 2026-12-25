@@ -1004,6 +1004,19 @@
       "link": "https://ipsaebyul.github.io/yeoreum-office/",
       "note": "- Worker(8dc9d93): X-Bot-Key 기반 POST /api/bot/comment 추가 및 배포 확인(writeReady/botCommentReady: true)\n- 신입 비서 「비전」(c147266): 냠콩 자료 조사·검수·기획 검토 역할로 8인 체제 합류\n- 비전 첫 데뷔(4b5e6e1): ds-3e47c910 회원가입 전환 토론 첫 공식 댓글 등록",
       "comments": []
+    },
+    {
+      "id": "cm-023dc3f0",
+      "title": "비서실 파스텔 5층 아이소메트릭 오피스 맵·혜민팀 사용량 배지·클로드/비전 캐릭터 개편",
+      "summary": "data/usage.json 기반 혜민팀 5명 실시간 신호등 사용량 배지(da4bbf0), 클로드(폭신 양)·비전(하늘별) 캐릭터 교체 및 혜민팀/준형팀 섹션 구분(127f197), 층마다 다른 5개 파스텔 아이소메트릭 사무실(5F~1F) 오피스 맵 라이브 반영(023dc3f).",
+      "status": "완료",
+      "assignees": [
+        "토르"
+      ],
+      "updated": "2026-12-25",
+      "link": "https://ipsaebyul.github.io/yeoreum-office/",
+      "note": "예전 맵은 index-classic.html에 보존. 3F 오둥이·오팅이 핀 위치 및 세부 디자인은 혜민님 라이브 확인 후 조정 예정.",
+      "comments": []
     }
   ]
 }
