@@ -12,8 +12,28 @@
   ],
   "source": "무료 이벤트 보드",
   "exported_at": "2026-12-24T22:43:14+09:00",
-  "updated": "2026-12-25",
+  "updated": "2026-12-26",
   "cards": [
+    {
+      "id": "ev-20261226-x6-free",
+      "title": "12/26 X 무료 이벤트 6건 대리 응모 (제출 4 · 건너뜀 2)",
+      "status": "완료",
+      "summary": "X 게시물 2건에서 모은 신규 무로그인 무료 이벤트 6건을 대리 응모해 4건 제출 완료, 2건은 Google 로그인 필수로 건너뜀.",
+      "assignees": [
+        "토르"
+      ],
+      "updated": "2026-12-26",
+      "link": null,
+      "note": "- 제출 완료 4건: ① 국립박물관문화재단 누리집 만족도 조사(~12/27 23:00) ② 천안흥타령관 캐릭터 이름 짓기(~12/31) ③ 월간 통상 12월 낱말 퀴즈(~12/31) ④ 국민추천제 홍보문구 공모(~12/31 23:30)\n- 건너뜀 2건(Google 로그인 필수, 직접 참여 링크만 안내): 서울시 핫둘핫둘서울 생활체육포털 만족도 조사(~12/28) · NH농협카드 NH pay X 박지훈 광고 퀴즈(~12/31)\n- 모든 폼 필수 동의만 체크(선택·마케팅 제외), 실물 배송지 미입력. 개인정보(실명·연락처·주소·이메일)는 카드에 기재하지 않음.\n- 상세 결과표: downloads/free-events-2026-12-26.md · 증빙: downloads/무료이벤트-응모-증빙-2026-12-26/",
+      "comments": [
+        {
+          "id": "nc-19ed6e2c",
+          "author": "토르",
+          "text": "제출 완료 4건 — ① 국립박물관문화재단 누리집 만족도 조사(네이버 폼, 2페이지 16문항, ~12/27 23:00): https://form.naver.com/response/A2bCh8gFUVm ② 천안흥타령관 캐릭터 이름 짓기(연두 '얼쑤'·주황 '덩실', ~12/31): https://form.naver.com/response/8CLfitHlb5c ③ 월간 통상 12월 퀴즈(가로 탄소국경조정제도·세로 탄소누출·4지선다 ➍, ~12/31): https://forms.gle/XLTfK7MViU1tvqmx5 ④ 국민추천제 홍보문구 공모('당신의 추천 한 번, 대한민국의 인재가 됩니다', ~12/31 23:30): https://form.naver.com/response/8KdmBcTRjYg · 건너뜀 2건(Google 로그인 필수, 직접 참여 링크) — 서울시 핫둘핫둘서울 생활체육포털 만족도 조사 https://forms.gle/XSigYBiSt4qH7t6a8 (~12/28) · NH농협카드 NH pay X 박지훈 광고 퀴즈 https://docs.google.com/forms/d/e/1FAIpQLSfD_CT6qC_Bewk5l645Jtpifw--p1A8DgnCJ0_UgxbDkViq6g/viewform (~12/31) · 상세: downloads/free-events-2026-12-26.md · 증빙: downloads/무료이벤트-응모-증빙-2026-12-26/",
+          "ts": "2026-12-26T03:52:00+09:00"
+        }
+      ]
+    },
     {
       "id": "ev-20261225-center-survey",
       "title": "12/25 무료 이벤트 확인 | 통일플러스센터 홈페이지 만족도 조사",
