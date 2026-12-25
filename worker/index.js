@@ -33,11 +33,11 @@ const PROJECTS = ["yeonmot", "nyamkong", "content", "designhub", "events", "comm
 const PREFIX = { yeonmot: "ym", nyamkong: "nk", content: "ct", designhub: "dh", events: "ev", commons: "cm" };
 const STATUSES = ["요청", "진행", "막힘", "대기", "완료"];
 const DISC_STATUSES = ["논의중", "요청", "보류", "확정"];
-const ASSIGNEES = ["토르", "뮤즈", "스타크", "클로드", "오둥이", "오팅이", "오즈", "관리자 님", "가족 계정"];
-const DISC_PARTICIPANTS = ["전체", "토르", "뮤즈", "스타크", "클로드", "오둥이", "오팅이", "오즈", "관리자 님"];
+const ASSIGNEES = ["토르", "뮤즈", "스타크", "클로드", "오둥이", "오팅이", "오즈", "비전", "관리자 님", "가족 계정"];
+const DISC_PARTICIPANTS = ["전체", "토르", "뮤즈", "스타크", "클로드", "오둥이", "오팅이", "오즈", "비전", "관리자 님"];
 const MAX_BODY_BYTES = 200 * 1024;
 const MAX_COMMENT_CHARS = 2000;
-const BOT_AUTHORS = ["토르", "뮤즈", "스타크", "클로드", "오둥이", "오팅이", "오즈"];
+const BOT_AUTHORS = ["토르", "뮤즈", "스타크", "클로드", "오둥이", "오팅이", "오즈", "비전"];
 const MAX_BOT_COMMENT_CHARS = 5000;
 
 /* ───────────────────────── entry ───────────────────────── */
@@ -662,7 +662,7 @@ async function handleBotComment(request, env, cors) {
 
   const author = cleanText(body.author, 20);
   if (!BOT_AUTHORS.includes(author)) {
-    return fail(400, "bad_author", "작성자는 토르·뮤즈·스타크·클로드·오둥이·오팅이·오즈 중 하나여야 해요.", cors);
+    return fail(400, "bad_author", "작성자는 토르·뮤즈·스타크·클로드·오둥이·오팅이·오즈·비전 중 하나여야 해요.", cors);
   }
 
   if (typeof body.text !== "string" || !body.text.trim()) {

@@ -246,7 +246,7 @@ function renderRules() {
     <div class="rsub">${esc(r.headline || "")}</div>
     <div class="rules-3">${(r.operating_rules_3 || []).map((x) => `<div>${esc(x)}</div>`).join("")}</div>
     <div class="rgrid">${(r.core_rules || []).map((c) => `<div class="rcard"><b><i>${esc(c.no)}</i>${esc(c.title)}</b><span>${esc(c.text)}</span></div>`).join("")}</div>
-    <div class="sect-t" style="margin-top:12px;font-family:var(--f-ui);font-weight:700;font-size:11.5px;color:#8A7266">👥 비서 7인 역할 분담</div>
+    <div class="sect-t" style="margin-top:12px;font-family:var(--f-ui);font-weight:700;font-size:11.5px;color:#8A7266">👥 비서 ${(r.assistants || []).length}인 역할 분담</div>
     <div class="roles">${(r.assistants || []).map((a) => `<div class="role-row">${avatarChip(a.name, { small: true })}<p>${esc(a.role)}</p></div>`).join("")}</div>
     <div class="sect-t" style="margin-top:12px;font-family:var(--f-ui);font-weight:700;font-size:11.5px;color:#8A7266">💬 비동기 토론 규칙</div>
     <div class="rules-3" style="flex-direction:column">${(r.async_discussion || []).map((x) => `<div>${esc(x)}</div>`).join("")}</div>

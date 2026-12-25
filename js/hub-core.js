@@ -25,6 +25,7 @@ export const ASSISTANTS = [
   { name: "오둥이", tone: "odung", img: "assets/chars/odung.png" },
   { name: "오팅이", tone: "oting", img: "assets/chars/oting.png" },
   { name: "오즈", tone: "oz", img: "assets/chars/oz.png" },
+  { name: "비전", tone: "vision", emoji: "💎" },
   { name: "혜민님", tone: "admin", emoji: "👑" },
   { name: "준형님", tone: "family", emoji: "🌟" },
   { name: "전체", tone: "all", emoji: "👥" },

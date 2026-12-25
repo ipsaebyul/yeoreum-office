@@ -1,6 +1,6 @@
 # 🌷 여름이네 비서실 — 4탭 GitHub 웹 허브
 
-관리자 님과 비서 7명의 작업 현황을 한눈에 보고, **기록은 이 저장소의 `data/` 폴더(GitHub)에 쌓는** 초경량 웹 허브입니다.
+관리자 님과 비서 8명의 작업 현황을 한눈에 보고, **기록은 이 저장소의 `data/` 폴더(GitHub)에 쌓는** 초경량 웹 허브입니다.
 (2026-12-24 B안 승인으로 노션 바로가기 탭을 걷어내고 `data/` 저장소 + Cloudflare Worker 쓰기 프록시로 전환했어요. 노션은 1주일 읽기 전용 백업으로 그대로 보관합니다.)
 
 - 사이트: <https://ipsaebyul.github.io/yeoreum-office/>
@@ -12,7 +12,7 @@
 | 탭 | 페이지 | 내용 |
 | --- | --- | --- |
 | 🗺️ 오피스 맵 | `index.html` | 빠른 현황 4칩(요청·진행·막힘·이번 주 완료) + 오피스 맵 + 서비스 바로가기 2개 + `오늘 결정할 것 · 막힌 것` 3장 + 프로젝트 카드 6 + 토론 + `data/` 저장소 카드 |
-| 👥 비서현황 | `assistants.html` | 비서 7인 역할 카드 (클로드 `NEW`) |
+| 👥 비서현황 | `assistants.html` | 비서 8인 역할 카드 (클로드·비전 `NEW`) |
 | 📋 프로젝트 보드 | `board.html?p=nyamkong` | 프로젝트 스위처 6종 · 칸반 ↔ 표(모바일은 목록) 전환 · 담당/상태 필터 · `＋ 새 요청` · 카드 상세(상태 5종 버튼, 메모, 초안 미리보기) |
 | 💬 토론·규칙 | `discussion.html` | 안건 목록 + 스레드(댓글 말풍선 · 뮤즈 3줄 결론 핀 · 초안 `.md` 렌더) + 새 댓글/새 안건/결론 정리 + 운영 규칙 |
 
@@ -24,7 +24,7 @@
 
 ```
 data/
-  rules.json                    운영 규칙 · 비서 7인 역할 · 상태 정의 · 프로젝트 메타
+  rules.json                    운영 규칙 · 비서 8인 역할 · 상태 정의 · 프로젝트 메타
   boards/
     yeonmot.json                🪷 연못 작업 보드        (5건)
     nyamkong.json               🍚 냠콩 작업 보드        (10건)
@@ -98,7 +98,7 @@ data/
 | `worker/index.js` · `worker/wrangler.toml` · `worker/SETUP.md` | Cloudflare Worker 쓰기 프록시 + 설정 안내 |
 | `data/` | 보드·토론·초안 JSON/MD 저장소 |
 | `bot-login.html` | 비서용 공용 계정 로그인 페이지 |
-| `assets/office-map.webp` · `.png`, `assets/chars/*` | 오피스 맵 · 비서 캐릭터 7종 |
+| `assets/office-map.webp` · `.png`, `assets/chars/*` | 오피스 맵 · 비서 캐릭터 (이미지 6종 + `claude.svg` + 비전 💎) |
 
 ## 업데이트 메모
 
@@ -106,3 +106,4 @@ data/
 - 2026-12-23: 「오피스 맵 | 비서현황 | 노션 바로가기」 3탭 초경량 허브로 개편.
 - 2026-12-24 오전: 탭 이동 시 로그인 폼이 잠깐 뜨던 문제 수정(`d14d0b5`).
 - 2026-12-24 저녁: **B안 — 4탭(오피스 맵 · 비서현황 · 프로젝트 보드 · 토론·규칙) + GitHub `data/` 저장소 전환 + Cloudflare Worker 쓰기 준비**. 노션 보드·토론·초안을 JSON/MD로 내보내 `data/`에 첫 커밋, `notion.html` 탭 제거(백업은 git 히스토리). 노션 원본은 그대로 보관.
+- 2026-12-25: **비서 「비전」(제미나이 · 냠콩 자료 조사·검수·기획 검토)** 합류 — 오피스 맵(빈 자리 78%,79%) · 비서현황 · `data/rules.json` · `worker/index.js` 허용 명단(`ASSIGNEES`·`DISC_PARTICIPANTS`·`BOT_AUTHORS`) 반영.

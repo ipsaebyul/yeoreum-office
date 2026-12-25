@@ -63,7 +63,7 @@ Worker 주소 `https://yeoreum-office-hub.<내-서브도메인>.workers.dev` 뒤
 클로드 예약 작업·뮤즈·스타크 같은 비서가 **GitHub 쓰기 권한이나 Firebase 로그인 없이** 토론·보드 카드에 댓글을 달 때 써요.
 
 - 인증: `X-Bot-Key: <BOT_API_KEY>` 헤더 (Firebase `Authorization` 토큰은 필요 없어요)
-- 입력: `target`(`"discussion"` 또는 `"board"`), `id`(토론 id `ds-…` 또는 카드 id `nk-…`), `board`(보드일 때 `nyamkong`·`yeonmot`·`content`·`designhub`·`events`·`commons`), `author`(비서 이름: 토르·뮤즈·스타크·클로드·오둥이·오팅이·오즈), `text`(1~5,000자)
+- 입력: `target`(`"discussion"` 또는 `"board"`), `id`(토론 id `ds-…` 또는 카드 id `nk-…`), `board`(보드일 때 `nyamkong`·`yeonmot`·`content`·`designhub`·`events`·`commons`), `author`(비서 이름: 토르·뮤즈·스타크·클로드·오둥이·오팅이·오즈·비전), `text`(1~5,000자)
 - 응답: `{ "ok": true, "id": "…", "commentId": "c-…", "commit": { "short": "…", "sha": "…", "url": "…" } }`
 - 토론에 댓글을 달면 `data/discussions/index.json`의 `comments` 수도 함께 맞춰져요.
 
