@@ -1,0 +1,162 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#FFF8F2">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<meta name="apple-mobile-web-app-title" content="여름이네 비서실">
+<title>여름이네 비서실 — 🗺️ 오피스 맵</title>
+<meta name="description" content="여름이네 비서실 — 오피스 맵 · 비서현황 · 프로젝트 보드 · 토론·규칙 4탭 GitHub 웹 허브">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ctext y='.9em' font-size='90'%3E%F0%9F%91%91%3C/text%3E%3C/svg%3E">
+<link rel="apple-touch-icon" sizes="180x180" href="assets/apple-touch-icon.png">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="preconnect" href="https://www.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Gowun+Dodum&family=Jua&family=Noto+Sans+KR:wght@400;700;900&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="hub.css?v=20261225d">
+</head>
+<body>
+<div class="page t1">
+  <span class="blob blob-1"></span><span class="blob blob-2"></span><span class="blob blob-3"></span><span class="blob blob-4"></span>
+
+  <header class="hdr">
+    <div class="brand">
+      <div class="logo" aria-hidden="true">👑</div>
+      <div>
+        <h1>여름이네 비서실</h1>
+        <p><span class="live-dot"></span>혜민님 전용 · GitHub 작업실과 함께</p>
+      </div>
+    </div>
+    <div class="hdr-right">
+      <span class="pill" id="whoPill">👑 혜민님</span>
+    </div>
+  </header>
+
+  <div class="tabsbar">
+    <nav class="tabs" aria-label="비서실 메뉴">
+      <a class="tab active" href="index.html" aria-current="page"><span class="ico">🗺️</span>오피스 맵</a>
+      <a class="tab" href="assistants.html"><span class="ico">👥</span>비서현황</a>
+      <a class="tab" href="board.html"><span class="ico">📋</span>프로젝트 보드</a>
+      <a class="tab" href="discussion.html"><span class="ico">💬</span>토론·규칙</a>
+      <span class="tabs-right"><span class="mini" id="repoPulse">📦 data/ · 불러오는 중</span></span>
+    </nav>
+  </div>
+
+  <main class="main">
+    <!-- 히어로 · 빠른 현황 4칩 -->
+    <section class="hero-main">
+      <span class="hkicker">🌷 여름이네 비서실 본부</span>
+      <h2>혜민님, 오늘도 비서 <em>8명</em>이<br>7개 보드를 같이 움직이고 있어요</h2>
+      <div class="hsub">
+        <span id="homeDate">2026.12.24 (목) 기준</span><span class="dot"></span>
+        <span>📦 data/에서 방금 불러옴</span><span class="dot"></span>
+        <span>노션 앱 열 필요 없어요</span>
+      </div>
+      <div class="stats" id="homeStats" aria-label="빠른 현황">
+        <div class="stat req"><span class="num">–</span><span class="lb"><b>요청</b><span>확인하면 진행돼요</span></span></div>
+        <div class="stat prog"><span class="num">–</span><span class="lb"><b>진행 중</b><span>잘 돌아가고 있어요</span></span></div>
+        <div class="stat block"><span class="num">–</span><span class="lb"><b>막힘</b><span>승인·도움이 필요해요</span></span></div>
+        <div class="stat done"><span class="num">–</span><span class="lb"><b>이번 주 완료</b><span>이번 주</span></span></div>
+      </div>
+    </section>
+
+    <div class="grid1">
+      <section class="card map-card">
+        <div class="card-head">
+          <div>
+            <h3>🏡 오피스 맵</h3>
+            <p>8명의 비서가 파스텔 코티지 사무실 각자의 자리에서 일해요</p>
+          </div>
+        </div>
+        <div class="map-frame">
+          <picture>
+            <source srcset="assets/office-map.webp?v=20261223a" type="image/webp">
+            <img class="map-img" src="assets/office-map.png?v=20261223a" alt="여름이네 비서실 파스텔 오피스 맵" loading="eager">
+          </picture>
+          <span class="map-chip"><i></i>지금 8명이 일하는 중</span>
+
+          <div class="mchar" style="left:21%;top:51%;--bub:#FFE0EA;--bink:#A2556E"><span class="mname"><span class="mdot"></span>토르</span><img src="assets/chars/tor.png" alt="토르"></div>
+          <div class="mchar" style="left:66%;top:56%;--bub:#ECE0FA;--bink:#7B5AA6"><span class="mname"><span class="mdot"></span>뮤즈</span><img src="assets/chars/muse.png" alt="뮤즈"></div>
+          <div class="mchar" style="left:38%;top:70%;--bub:#DCEBFB;--bink:#4C6E96"><span class="mname"><span class="mdot"></span>스타크</span><img src="assets/chars/stark.png" alt="스타크"></div>
+          <div class="mchar" style="left:57%;top:43%;--bub:#DFF0E9;--bink:#3E806A"><span class="mname"><span class="mdot"></span>클로드</span><img src="assets/chars/claude.svg" alt="클로드"></div>
+          <div class="mchar" style="left:24%;top:76%;--bub:#DDF3E6;--bink:#3F7C5B"><span class="mname"><span class="mdot"></span>오둥이</span><img src="assets/chars/odung.png" alt="오둥이"></div>
+          <div class="mchar" style="left:52%;top:65%;--bub:#FFF3CF;--bink:#9A7A35"><span class="mname"><span class="mdot"></span>오팅이</span><img src="assets/chars/oting.png" alt="오팅이"></div>
+          <div class="mchar" style="left:35%;top:48%;--bub:#FFE6D2;--bink:#A2623B"><span class="mname"><span class="mdot"></span>오즈</span><img src="assets/chars/oz.png" alt="오즈"></div>
+          <div class="mchar" style="left:78%;top:79%;--bub:#E7E9FD;--bink:#5560B0"><span class="mname"><span class="mdot"></span>비전</span><span class="memoji" role="img" aria-label="비전">💎</span></div>
+        </div>
+      </section>
+
+      <section class="svc">
+        <div class="sec-head">
+          <h3>🚪 서비스 바로가기</h3>
+          <span class="hint">2개 서비스</span>
+        </div>
+        <div class="svc-list">
+          <a class="svc-btn pond" href="https://duck-mui1.github.io/yeonmot-munpa/" target="_blank" rel="noopener noreferrer">
+            <span class="svc-ico">🪷</span>
+            <span><b>연못 문파 사이트</b><small>도깨비의 세계 · 홈 / 마이홈 / 도술 계산기</small></span>
+            <span class="arrow">열기 ↗</span>
+          </a>
+          <a class="svc-btn nyam" href="https://nyamkong.com" target="_blank" rel="noopener noreferrer">
+            <span class="svc-ico">🍚</span>
+            <span><b>냠콩 앱</b><small>nyamkong.com · 이유식 레시피 · 우리집 냉장고</small></span>
+            <span class="arrow">열기 ↗</span>
+          </a>
+        </div>
+      </section>
+    </div>
+
+    <!-- 오늘 결정할 것 · 막힌 것 -->
+    <section class="hsec" aria-labelledby="todayTitle">
+      <div class="hsec-head">
+        <h2 id="todayTitle">⚡ 오늘 결정할 것 · 막힌 것</h2>
+        <a class="see" href="discussion.html">전체 보기 →</a>
+      </div>
+      <div class="dgrid" id="todayGrid">
+        <div class="empty-card">📦 data/에서 오늘 안건을 불러오고 있어요…</div>
+      </div>
+    </section>
+
+    <!-- 프로젝트 보드 -->
+    <section class="hsec" aria-labelledby="projTitle">
+      <div class="hsec-head">
+        <h2 id="projTitle">🗂️ 프로젝트 보드</h2>
+        <span class="date">보드 6 + 토론 + 저장소</span>
+      </div>
+      <div class="pgrid" id="projectGrid">
+        <div class="empty-card">📦 프로젝트 카드를 불러오고 있어요…</div>
+      </div>
+    </section>
+
+    <footer class="foot">📦 <b>모든 작업 · 결정사항 · 기록은 GitHub data/에 커밋돼요</b><br>노션은 1주일 읽기 전용 백업으로 보관 중이에요</footer>
+  </main>
+</div>
+
+<!-- 비밀번호 로그인 게이트 (Firebase Auth) -->
+<div class="auth-gate pending" id="authGate" role="dialog" aria-modal="true" aria-labelledby="authTitle" aria-hidden="true">
+  <div class="auth-card">
+    <div class="auth-badge">🌷 여름이네 비서실</div>
+    <h2 class="auth-title" id="authTitle">비밀번호를 입력해 주세요</h2>
+    <p class="auth-sub">접속할 사람을 고르고 비밀번호를 치면 바로 들어가요.</p>
+    <form id="authForm" class="auth-form">
+      <div class="auth-who" role="radiogroup" aria-label="접속할 사람">
+        <button type="button" class="auth-who-btn active" data-auth-who="혜민님">👑 혜민님</button>
+        <button type="button" class="auth-who-btn" data-auth-who="준형님">🌟 준형님</button>
+      </div>
+      <label class="auth-pw-label" for="authPassword">비밀번호</label>
+      <input id="authPassword" class="auth-pw-input" type="password" autocomplete="current-password" placeholder="비밀번호 입력" required>
+      <p class="auth-err" id="authErr" hidden></p>
+      <button type="submit" class="auth-submit" id="authSubmit">들어가기</button>
+    </form>
+  </div>
+</div>
+
+<script src="js/hub-config.js?v=20261224i"></script>
+<script type="module" src="js/hub-auth.js?v=20261224i"></script>
+<script type="module" src="js/hub-home.js?v=20261225d"></script>
+<script type="module" src="js/hub-search.js?v=20261225d"></script>
+</body>
+</html>
