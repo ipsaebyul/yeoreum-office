@@ -13,7 +13,7 @@
     "비전"
   ],
   "source": "냠콩 작업 보드",
-  "exported_at": "2026-12-26T08:26:48+09:00",
+  "exported_at": "2026-12-26T08:27:19+09:00",
   "updated": "2026-12-26",
   "cards": [
     {
@@ -31,7 +31,15 @@
       "updated": "2026-12-26",
       "created": "2026-12-26",
       "link": null,
-      "note": "SEO, AEO, GEO  대응 확인"
+      "note": "SEO, AEO, GEO  대응 확인",
+      "comments": [
+        {
+          "id": "bc-aa2c7311",
+          "author": "스타크",
+          "text": "구글·네이버 검색 등록과 실제 색인 차단 점검은 중복 작업을 피하려고 ‘사이트 검색 최적화’ 카드(nk-7f65e739)에 모아 진행합니다: https://ipsaebyul.github.io/yeoreum-office/board.html?p=nyamkong&c=nk-7f65e739 . SEO/AEO/GEO 전체 점검은 이 카드에 그대로 두겠습니다.",
+          "ts": "2026-12-26T08:27:19+09:00"
+        }
+      ]
     },
     {
       "id": "nk-7f65e739",
