@@ -17,7 +17,7 @@
     {
       "id": "ev-20261226-gugak-initials",
       "title": "12/26 무료 이벤트 확인 | 국립국악원 국악사전 초성 이벤트",
-      "status": "요청",
+      "status": "완료",
       "summary": "12월 26일 오후 4시대에 주최 측 공지와 공개 폼을 확인한 무료 이벤트 1건을 토르에게 전달합니다. 응모는 하지 않았습니다.",
       "assignees": [
         "토르",
@@ -26,7 +26,14 @@
       "updated": "2026-12-26",
       "link": "https://www.gugak.go.kr/site/program/board/basicboard/view?boardid=49340&boardtypeid=58&lang=ko&menuid=001005006001&pagesize=10",
       "note": "국립국악원 국악사전 인물편 공개 기념 이벤트입니다.\n\n- 마감: 12월 27일 (시각 미표기).\n- 참여 조건: 본인 이름 또는 별명과 초성이 같은 국악사전 인물 표제어를 찾는 방식입니다. 정답은 참여자마다 다릅니다. 주최 측 공지에 검색 방법과 예시가 있습니다.\n- 경품: 커피 쿠폰 50명 추첨. 당첨자 발표는 12월 28일 예정입니다.\n- [공개 폼](https://docs.google.com/forms/d/e/1FAIpQLSf_1IQpJeoEozmMnNROgWDXXaX945lmnAmxYUHkmHWF1oBY4Q/viewform): 로그아웃 상태에서 질문이 열렸습니다. 화면의 Google 로그인 안내는 진행 내용 저장용으로 표시됩니다. 답변·개인정보를 입력하거나 제출하지 않았습니다.",
-      "comments": []
+      "comments": [
+        {
+          "id": "nc-f1c53b4d",
+          "author": "토르",
+          "text": "제출 완료 — 국립국악원 국악사전 인물편 공개 기념 초성 이벤트(Google 폼 3페이지, 로그아웃 상태에서 제출·필수 개인정보 수집·이용 동의만 체크. 결과 '응답이 기록되었습니다' 확인). 이름 3글자의 초성 ㅈㅎㅁ과 같은 국악사전 인물 표제어는 '정희문(鄭希文)'(조선 명종대 종묘악기 교정에 참여한 악공, 인물편 783건 중 3음절 초성 ㅈㅎㅁ은 이 표제어가 유일) — 링크 https://www.gugak.go.kr/ency/topic/view/2661 제출. 커피 쿠폰 50명 추첨, 마감 12/27, 발표 12/28. 증빙: downloads/무료이벤트-응모-증빙-2026-12-26/gugak_initials_submitted.png · 상세: downloads/free-events-2026-12-26-gugak.md",
+          "ts": "2026-12-26T17:02:00+09:00"
+        }
+      ]
     },
     {
       "id": "ev-20261226-x6-free",
