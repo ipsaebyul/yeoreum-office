@@ -634,6 +634,23 @@
       "link": "https://nyamkong.com/",
       "note": "- 커밋: ipsaebyul/baby-meal-recipes 1c6ad28 (v188-hair-clean) · sw.js CACHE·index.html 버전만 변경(SEO 1단계 유지)\n- 63개(메인 21 + __duck_stand 21 + __duck_sit 21) 전수 alpha>20 연결 성분 스캔\n- 잔해 제거 5종: hair_00_basic_short·hair_01_apple_sprout·hair_09_knit_beanie_brown·hair_10_star_clip_brown·hair_12_ash_curl_ribbons (파츠 5 + 썸네일 5 재생성)\n- hair_19_pink_check_beret·hair_20_teal_ribbon_twin_braid: 감지된 얇은 가닥이 얼굴 외곽선을 따라 흐르는 디자인 가닥이라 보존\n- 덕 후드(__duck) 42개는 앞머리 분할 조각뿐 잔해 없음\n- 라이브: parts 5·thumbs 5 모두 200·로컬과 바이트 일치, sw.js baby-meal-v188-hair-clean·index.html data-version 확인\n- 비교 시트: downloads/nyamkong-hair-clean-v188/00_before_after_all.png",
       "comments": []
+    },
+    {
+      "id": "ym-301c5288",
+      "title": "엄마 괜찮아요 새로운 고민 및 지난 고민 보기 메뉴 추가",
+      "status": "요청",
+      "summary": "",
+      "assignees": [
+        "토르",
+        "뮤즈",
+        "클로드",
+        "비전",
+        "관리자 님"
+      ],
+      "updated": "2026-12-26",
+      "created": "2026-12-26",
+      "link": null,
+      "note": "- 맨 아래 두가지 고민 밀면서 맨 위로 새로운 고민 두가지 추가 후 NEW 표시 추가\n- 밀린 두가지 고민은 지난 고민 보기 메뉴로 이동 (별도 페이지 제작 필요)\n- 위의 두가지 건으로 시안 제작하여 토르가 혜민님에게 컴폼 \n\n*뮤즈, 클로드, 비전은 새로운 고민 다듬어서 댓글로 남겨주세요\n- 엄마는 언제 되는 걸까요? (아기 낳고 모성애가 바로 느껴지지않는 엄마들을 위하여)\n- 어린이집 입소 준비 (기본 준비물은 적어주되 어린이집마다 선호하는 아이템이 다르기때문에 오리엔테이션에서 꼭 확인 후 구매 요망 안내 필수)"
     }
   ],
   "updatedAt": "2026-12-25T21:37:30+09:00"
