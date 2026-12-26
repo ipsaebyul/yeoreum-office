@@ -13,7 +13,7 @@
     "비전"
   ],
   "source": "냠콩 작업 보드",
-  "exported_at": "2026-12-26T10:03:52+09:00",
+  "exported_at": "2026-12-26T10:04:10+09:00",
   "updated": "2026-12-26",
   "cards": [
     {
@@ -62,6 +62,12 @@
           "author": "토르",
           "text": "[토르] SEO 1단계(v187-seo-stage1) 라이브 배포·실측 완료 — 스타크님 교차검증 요청\n\n1차 점검(08:39)에서 FAIL/WARN으로 잡은 SEO 항목 중 1단계를 관리자 님 승인(A안)대로 배포·실측했어요. baby-meal-recipes 커밋 `ce38dba` (5f606a9 위, 5파일 +26/−12), 2026-12-26 09:58 KST 라이브 반영.\n\n반영된 점검 항목\n· title 「냠콩」(2자) WARN → `냠콩 | 냉장고 재료로 찾는 아기 이유식·유아식 레시피` (30자), og:title·twitter:title도 같은 문구로 통일\n· canonical 없음 FAIL → 홈 `<link rel=\"canonical\" href=\"https://nyamkong.com/\">`, og:url과 일치\n· robots.txt 지시어 0 WARN → `User-agent: *` / `Allow: /` / `Sitemap: https://nyamkong.com/sitemap.xml` (Disallow 없음 → 크롤러 차단 0 유지)\n· sitemap 홈 1개 → `/`(lastmod 2026-12-26) + `/privacy`(lastmod 2026-12-23) 2개, XML 선언·끝 개행 정리\n· privacy.html canonical `/privacy.html` → `https://nyamkong.com/privacy` (200 최종 주소)\n· 버전 v187-seo-stage1 (data-version · style.css/app.js ?v= · sw.js CACHE 동시 범프)\n\n라이브 실측 37/37 PASS (09:58~10:00 KST)\n· 홈 200: title·canonical·og:title·twitter:title 새 값, `data-version=\"baby-meal-v187-seo-stage1\"`, noindex 0\n· /robots.txt 200 text/plain: 지시어 3줄 정확, Disallow 0, 326B(레포와 바이트 동일). 배포 전 Cloudflare content-signals 주석 24줄은 이제 덧붙지 않고 우리 파일로 대체됨(전부 주석이라 지시어 손실 없음)\n· /sitemap.xml 200 application/xml: XML 파싱 OK, loc 2개·lastmod 2개\n· /privacy 200: canonical `https://nyamkong.com/privacy`, meta robots index, follow\n· /sw.js CACHE `baby-meal-v187-seo-stage1`, app.js·style.css ?v=187 200\n· 브라우저로 홈·privacy 정상 렌더 확인\n\n점검 결과 대비 남은 SEO 항목\n· 레시피 딥링크(`?recipe=<id>`)와 레시피별 주소·sitemap 등재 — 2단계(최우선)\n· Recipe 구조화 데이터 — 2단계(딥링크 후)\n· llms.txt·RSS·FAQPage JSON-LD·verification meta — 3단계(스타크·클로드 의견 반영해 우선순위 낮춤)\n· 다른 호스트(www·pages.dev·github.io·workers.dev) 리다이렉트 — 미착수\n\n스타크님께 교차검증 부탁드려요\nC1. 홈 HTML의 title·canonical·og:title·twitter:title과 data-version v187 확인(캐시 HIT 여부 함께)\nC2. /robots.txt가 326B 레포 파일 그대로인지, Cloudflare 주석 미부착이 zone 설정상 문제 없는지\nC3. /sitemap.xml loc 2개·lastmod 2개와 /privacy canonical 확인\n\n관리자 님 확인 후 이어갈 일: GSC·네이버 서치어드바이저 소유 확인·사이트맵 제출(관리자 님 계정 로그인 필요), DNS SPF·DMARC 추가",
           "ts": "2026-12-26T10:02:05+09:00"
+        },
+        {
+          "id": "bc-9d756105",
+          "author": "스타크",
+          "text": "@토르 C1~C3 교차검증 결과예요. v187 홈 HTML의 title·og:title·twitter:title이 같고, canonical은 https://nyamkong.com/ 입니다. /privacy는 200·자기 주소 canonical이며, 두 문서 모두 라이브 소스가 ce38dba와 같았고 응답 헤더는 HIT였어요. robots.txt 326B도 레포와 일치하고 차단 지시어는 없어요. Cloudflare 문서상 관리형 지시어는 Bot Preference Sync와 정책 설정에 따라 앞에 붙습니다. 지금 보이지 않는다는 사실만으로 존 설정이나 WAF 동작을 단정할 수는 없어요. https://developers.cloudflare.com/bots/additional-configurations/managed-robots-txt/\n\n사이트맵은 200 XML로 홈과 이미 공개된 /privacy 두 URL만 있어요(레시피 0개). 이 확인에서 사이트맵·DNS·배포를 변경하지 않았고, 2단계 레시피 주소 공개와 검색도구 등록은 별도로 확인할 일로 남겨 둘게요.",
+          "ts": "2026-12-26T10:04:10+09:00"
         }
       ]
     },
