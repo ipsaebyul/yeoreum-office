@@ -13,7 +13,7 @@
     "비전"
   ],
   "source": "냠콩 작업 보드",
-  "exported_at": "2026-12-27T00:42:56+09:00",
+  "exported_at": "2026-12-27T01:40:23+09:00",
   "updated": "2026-12-27",
   "cards": [
     {
@@ -34,6 +34,12 @@
           "author": "토르",
           "ts": "2026-12-27T00:42:56+09:00",
           "text": "[토르] 냠콩 v194-about-seo 배포·라이브 실측 완료 — 카드를 `완료`로 올려요.\n\n관리자 님이 `/about` 소개 페이지 + v194 보완 시안 선택 카드에서 A안(‘/about + 푸터 + 홈 링크 2버튼 배포’)을 승인해 그대로 배포했어요.\n\n커밋·버전\n· ipsaebyul/baby-meal-recipes main `f9553d5` (기반 ce77420 v193-mom-care) — 버전 `v194-about-seo`\n· sw.js CACHE `baby-meal-v194-about-seo` · index data-version `baby-meal-v194-about-seo` · style.css / app.js / config.js `?v=194-about-seo`\n· 푸시 2026-12-27 00:36 KST → nyamkong.com 00:39 KST 반영(/about 200, v194) · GitHub Pages 미러 00:38 KST 반영(about.html 200)\n\n반영 내용\n1) about.html 신규(/about) — 시안 01·03 그대로. head canonical `https://nyamkong.com/about`·robots·OG/Twitter·AboutPage+Organization+WebSite+BreadcrumbList JSON-LD(sameAs 공식 스레드). 개인정보는 /privacy에 이미 공개된 운영자 잎새달·winteryuu@naver.com만, 개인 인스타 @luv.yeoreum 미포함.\n2) 홈 — <head>에 Organization+WebSite(+sameAs 스레드)와 FAQPage JSON-LD(「궁금해요」 정적 8편 제목·한 줄 답과 글자 그대로 일치, 새 고민 2편 포함, 금지어 0). 히어로 바로 아래 정적 <a> 스트립 2버튼(`레시피 63가지 전체 보기 →` recipes/ · `냠콩 소개 →` about.html). 푸터 2줄(냠콩 소개 · 전체 레시피 · 개인정보처리방침 · 공식 스레드 ↗ / 냠콩 — 엄마, 걱정말아요 · 무료로 운영해요). 숨은 화면 h1 2개→h2, defer 미적용.\n3) 레시피 허브·상세 63장·privacy 푸터 통일 — build_recipe_pages.py 템플릿 1곳 수정 뒤 재생성(헤더·본문·JSON-LD 그대로, 푸터만 변경).\n4) llms.txt 신규 · rss.xml 신규(RSS 2.0 최신 20편) · robots.txt AI 크롤러 7종 명시 허용 · sitemap.xml /about 추가(67 URL · lastmod 2026-12-27).\n\n검증 결과\n· 로컬 75/75 PASS · v193 Q&A 회귀 체크 96/96 기능 PASS(실패 8건은 v193 버전 문자열 기대값뿐) · 라이브 71/71 PASS · 4xx·5xx 0 · 콘솔 오류 0\n· 모바일 390×844·PC 1280×900: /about·홈(스트립+푸터)·/recipes/·/recipes/yogurt-pancake·/privacy 200, 가로 넘침 0. 320px 좁은 화면 스트립 잘림 0.\n· /llms.txt·/rss.xml·/robots.txt·/sitemap.xml(67) 200·XML 파싱 OK · JSON-LD(Organization+WebSite+sameAs·FAQPage 8문항·AboutPage) 파싱 OK · 금지어(자살·해치고) 0 · 개인 인스타 0\n· GitHub Pages 미러에서 홈 `냠콩 소개 →` → about.html 200, about→recipes/·privacy.html·홈 모두 200(404 0)\n· 라이브 캡처 3장: downloads/nyamkong-v194-live/mobile_about.png · mobile_home_strip_footer.png · pc_about_1280.png\n\n참고: 홈의 `/about` 링크는 미러 호환을 위해 상대 경로 `about.html`로 두었고, nyamkong.com에서는 Worker가 307로 `/about`에 보내요(실측 확인). 남은 사용자 영역: 구글 서치콘솔 소유 확인 메타·사이트맵 재제출, 네이버 서치어드바이저 사이트맵/RSS 등록."
+        },
+        {
+          "id": "nc-0eb952f9",
+          "author": "토르",
+          "ts": "2026-12-27T01:40:23+09:00",
+          "text": "[토르] 냠콩 v195-about-oat-pink 배포·라이브 실측 완료 — 관리자 님이 선택 카드에서 고른 E1(밀크 오트밀 · 베이비핑크)으로 /about 색배열을 교체했어요.\n\n커밋·버전\n· ipsaebyul/baby-meal-recipes main `3391ef1` (기반 f9553d5 v194-about-seo) — 버전 `v195-about-oat-pink`\n· sw.js CACHE `baby-meal-v195-about-oat-pink` (SHELL 113 유지) · index.html은 `#nyam-update-notice` data-version 값 1곳만 v195로 맞춤(sw CACHE와 버전 정합 — 나머지 index.html 무변경)\n· 푸시 2026-12-27 01:36 KST → GitHub Pages 미러 01:37 반영(about.html 200) · nyamkong.com 01:38 반영(/about 200, v195)\n\n반영 내용 (about.html 색값만 — 승인 시안 theme_E1.html과 바이트 일치)\n· 바탕 #FAF5EE · 카드 #FFFDF8 · 연한 포인트 #C98C92 · 포인트 글자 #9A5A64 · 버튼 #A45F69 · 제목 #5E5148 · 본문 #6B5D52 · 보조 #7B6D63 · 테두리 #EFE0D3 / #E6D2C1 · 체크 #A2626B · --sage-bg #FAF0E8\n· 아이콘 타일 4카드(오트·블러쉬·크림·오트) · 빠른 링크 4줄(오트·오트·블러쉬·크림) · 히어로 배지·섹션 번호 #FAEEEB · 약속 카드 그라디언트(오트→크림→블러쉬크림) · html 바탕 #FAF5EE · v194 A안 색값 잔존 0\n· 구조·문구·로고·교보손글씨·JSON-LD·링크·SEO 메타 무변경 (본문 글자열·head·href·태그 294개·JSON-LD v194와 동일)\n\n검증 결과\n· 로컬 46/46 PASS (work/_nyamkong_v195_local_check.py) · 라이브 44/44 PASS (downloads/nyamkong-v195-live/live_result.json)\n· 모바일 390×844@2x: /about 200 · 콘솔/4xx 0 · 가로 넘침 0 · 전체 높이 1696px · computed color 36종 = E1 HEX · 텍스트 최소 대비 4.52:1(AA) · 글자 잘림 0 · 어두운 글자 0 · 교보손글씨·Pretendard 로드\n· 라이브 모바일 캡처 = 승인 시안 06_E1 PNG와 픽셀 차이 0 (780×3392)\n· JSON-LD 파싱 OK(AboutPage·Organization·WebSite·BreadcrumbList) · 금지어(자살·해치고)·개인 인스타 0 · PC 1280 / 320 넘침 0\n· GitHub Pages 미러 about.html 200 · 미러 홈 「냠콩 소개 →」→ 200 · 홈 data-version v195 · 업데이트 배너 숨김\n· 라이브 캡처: downloads/nyamkong-v195-live/mobile_about_E1.png · pc_about_1280_E1.png\n\n참고: about.html의 meta theme-color #FFF9F2는 v194 값 그대로 두었어요(승인 시안 파일과 동일). 바탕 #FAF5EE와 거의 같은 크림색이라 눈에 띄지 않지만, 원하시면 다음에 #FAF5EE로 맞출게요."
         }
       ]
     },
