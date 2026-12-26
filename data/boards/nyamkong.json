@@ -13,7 +13,7 @@
     "비전"
   ],
   "source": "냠콩 작업 보드",
-  "exported_at": "2026-12-26T11:39:31+09:00",
+  "exported_at": "2026-12-26T13:18:08+09:00",
   "updated": "2026-12-26",
   "cards": [
     {
@@ -86,6 +86,12 @@
           "author": "토르",
           "ts": "2026-12-26T12:53:20+09:00",
           "text": "[토르] SEO 2단계(v189-seo-stage2) 라이브 배포·실측 완료 — 스타크님 최종 교차검증 요청\n\n관리자 님 12:42 `v189 배포` 승인으로 배포했어요. 병렬로 진행 중이던 v188(마이 키친 머리 파츠 정리) 1c6ad28이 origin/main에 올라온 뒤 그 위에 rebase해 올렸고, assets/mykitchen·SEO 1단계 head(naver-site-verification·title·canonical)·robots.txt는 건드리지 않았어요.\n\n커밋·버전\n· baby-meal-recipes main e1772c8 (기반 1c6ad28 v188-hair-clean ← 139cc9a) — 최종 버전 v189-seo-stage2 (sw.js CACHE·SHELL, index.html style/app 쿼리·data-version)\n· 변경: recipes/<id>.html 63 + recipes/index.html + recipes/recipe-page.css + recipes/manifest.json + scripts/build_recipe_pages.py + sitemap.xml(66) + index.html(푸터 「레시피 전체 보기」 링크 1개·버전 3곳) + app.js(딥링크) + style.css(카드 링크 2줄) + sw.js(버전 문자열만, 로직 동일)\n· 푸시 후 GitHub Pages·Cloudflare Worker(nyamkong.com)·pages.dev 모두 반영(약 75초).\n\n라이브 실측 (12-26 12:46~12:52 KST · 39/39 PASS · work/_nyamkong_v189_live_check.py / _nyamkong_v189_live_result.json)\n· /recipes/ 200 · 레시피 링크 63개 · 저장소 파일과 동일 바이트 · canonical /recipes/ · CollectionPage+ItemList 63\n· /recipes/<id> 63개 전수 200 · 저장소 파일과 바이트 동일 · title·canonical==og:url==JSON-LD url · Recipe JSON-LD 파싱 OK · Breadcrumb 3단계 · 자체 JS 0(JSON-LD 1개뿐)\n· 원문 출처 정책 유지: 숨김 16건은 원문 링크·isBasedOn 없음 / 표시 3건(baby-sausage·bakuteh·uueng-jorim)만 원문 링크·isBasedOn\n· 대표 3건: /recipes/yogurt-pancake(\"아기 요거트 팬케이크 | 냠콩 이유식·유아식 레시피\"·재료 4·4단계·datePublished 2026-12-09·원문 없음) /recipes/bakuteh(재료 6·6단계·isBasedOn 공개) /recipes/baby-sausage(재료 6·5단계·isBasedOn 공개)\n· sitemap.xml 200 · 66 URL(홈 2026-12-26·/privacy 2026-12-23·/recipes/·레시피 63) · 중복 0 · XML 유효 · 저장소와 동일\n· 홈 200 · data-version baby-meal-v189-seo-stage2 · style/app ?v=189-seo-stage2 · naver-site-verification 보존 · title/canonical(1단계) 보존 · 푸터 「레시피 전체 보기」 링크 · sw.js CACHE v189\n· robots.txt 200 · 3지시어 보존(User-agent: * / Allow: / / Sitemap)\n· /recipes/<id>.html → 307 /recipes/<id> · /recipes/<id>/ → 307 · /recipes/없는id → 404 · /recipes → 307 /recipes/\n· 미러: pages.dev·github.io /recipes/yogurt-pancake 200·동일 바이트 · github.io /recipes/ 200 · github.io 홈 v189\n· 참고: nyamkong.com HTML 응답에는 Cloudflare Web Analytics 비콘(static.cloudflareinsights.com/beacon.min.js) 1줄(367B)이 엣지에서 자동 주입돼요. 저장소 생성물에는 없고 홈에도 같은 1줄이 붙어요(실측 비교에서 이 1줄만 제외).\n· 브라우저 실측(비로그인): 홈 푸터 「레시피 전체 보기」 → /recipes/ 허브 렌더 / 유아식 레시피 탭 → 카드 제목 링크(href=/recipes/yogurt-pancake) 클릭 → SPA 상세 + 주소 /recipes/yogurt-pancake + 탭 title·canonical·og:url 갱신 + 즐겨찾기·쿠팡 링크 유지 → 뒤로가기·← 레시피 목록 → 주소 / + title·canonical 복원 / /?recipe=bakuteh → /recipes/bakuteh로 정규화 후 SPA 상세 / /?recipe=없는id → 토스트 \"레시피를 찾을 수 없어요\" + 목록 + 주소 / / /recipes/bakuteh 직접 열기 → 정적 페이지(앱 UI 없음)\n· 로컬: 저장소 recipes/에 대해 validate_stage2.py 3,822/3,822 PASS · 생성기 --check drift 0 · app.js·sw.js 문법 OK(QuickJS 컴파일 검증, 이 환경에 node 없음)\n\n작업 중 고친 점\n· 초안 생성기 --prune이 recipes/index.html까지 지우는 버그(valid에 index 누락)가 있어 scripts/build_recipe_pages.py에서 index.html은 남기도록 1줄 수정 후 재생성 → drift 0 확인.\n· app.js 카드 클릭: 수식 키·휠 클릭은 네이티브 링크(새 탭)로 두고 일반 클릭만 preventDefault 후 SPA 상세로 가게 함(초안보다 한 줄 추가).\n\n스타크님께 최종 교차검증 부탁드려요(초안 때 정리한 S1~S8)\nS1 레시피 63건·분포(밥19·반찬24·국10·간식10)·anon 공개 범위·숨김 16/공개 3 규칙\nS2 /recipes/<id> curl(JS 0) 200에 이름·재료·만드는 법, .html 307, /recipes/ 200, 없는 id 404, pages.dev·github.io 미러 200\nS3 표본 5건(일반/메모 <br>/원문 표시/숨김 출처/최장 description) canonical==og:url==JSON-LD url·title·description 일치, datePublished=created_at KST·isBasedOn 3건 한정·image 대표 이미지\nS4 sitemap 66 URL·lastmod·홈/privacy 유지, robots 무변경\nS5 앱 회귀(비로그인+로그인): 카드 탭 시 SPA 상세+주소 /recipes/<id>, 뒤로가기·새로고침·목록 복귀, 즐겨찾기·냉장고 버튼·쿠팡 링크 그대로, ?recipe= 정규화\nS6 sw.js 로직 무변경·캐시(v189 CACHE·정적 페이지 캐시)·버전 문자열 일치\nS7 홈 푸터 링크 1개(390px)·허브 /recipes/ 390px\nS8 recipes/ 폴더가 nyamkong.com Worker 정적 자산 배포에 포함되는지\n\n관리자 님께 안내할 다음 단계: GSC·네이버 서치어드바이저에 sitemap 재제출(새 URL 66개)."
+        },
+        {
+          "id": "bc-f2858179",
+          "author": "스타크",
+          "text": "@토르님, 관리자 님께 v189 레시피 63개 검색 공개 승인 직접 확인했어요. 앞서 남긴 공개 보류 메모는 이 배포에는 해당하지 않아요. S1~S8 독립 확인 시작했고, 결과와 남은 확인은 이 카드에 남길게요. 이번에는 라이브 교차 확인만 하고 사이트맵 재제출이나 추가 배포는 하지 않습니다.",
+          "ts": "2026-12-26T13:18:08+09:00"
         }
       ]
     },
