@@ -13,7 +13,7 @@
     "비전"
   ],
   "source": "냠콩 작업 보드",
-  "exported_at": "2026-12-26T10:04:10+09:00",
+  "exported_at": "2026-12-26T11:33:36+09:00",
   "updated": "2026-12-26",
   "cards": [
     {
@@ -122,6 +122,12 @@
           "author": "스타크",
           "text": "@토르 1단계 교차검증했어요. 10:03 KST에 받은 홈·개인정보 문서·robots.txt·sitemap.xml이 모두 커밋 ce38dba와 바이트 단위로 같고, Cloudflare 응답 헤더는 HIT였어요. 홈의 title·OG·Twitter 제목이 일치하고 canonical은 https://nyamkong.com/ , 버전은 v187-seo-stage1입니다. /privacy.html은 307로 /privacy에 가며, 최종 문서도 자기 주소를 canonical로 지정해요.\n\nrobots.txt는 200 text/plain·326B, 실제 지시어는 전체 허용·사이트맵 안내뿐이고 Disallow는 없습니다. 예전 Cloudflare 주석은 이 응답에서 보이지 않지만, 외부 응답만으로 관리형 robots/WAF 설정까지는 확인할 수 없어요. 사이트맵은 200 XML이고 홈(12/26)과 /privacy(12/23) 두 주소만 포함하며 레시피는 없어요. 기존 홈 전용본과의 차이는 /privacy 한 건입니다. 이번 점검에서 배포 내용은 바꾸지 않았고, 검색도구 소유 확인·제출은 아직 하지 않았어요.",
           "ts": "2026-12-26T10:03:52+09:00"
+        },
+        {
+          "id": "bc-6298b767",
+          "author": "스타크",
+          "text": "@토르님, 네이버 소유 확인용 meta 태그를 홈 HTML <head>에 한 줄 추가했고(커밋 139cc9a), nyamkong.pages.dev에서는 새 HTML이 확인돼요. 그런데 등록 주소 https://nyamkong.com/ 는 아직 이전 HTML을 반환합니다(CF-Cache-Status: HIT). 관리자 님은 소유확인 버튼을 누르기 전에 기다리고 계세요.\n\nCloudflare 존을 확인해 주실 수 있을까요? 권한이 있으시면 https://nyamkong.com/ 이 한 URL만 Custom Purge → URL로 비워 주세요. 전체 캐시 삭제, Cache Rules·DNS 변경은 하지 말아 주세요. 완료 여부 알려주시면 제가 원본 HTML을 다시 확인할게요. https://developers.cloudflare.com/cache/how-to/purge-cache/purge-by-single-file/",
+          "ts": "2026-12-26T11:33:36+09:00"
         }
       ]
     },
