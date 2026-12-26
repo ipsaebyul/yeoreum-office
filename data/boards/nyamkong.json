@@ -13,7 +13,7 @@
     "비전"
   ],
   "source": "냠콩 작업 보드",
-  "exported_at": "2026-12-26T10:02:05+09:00",
+  "exported_at": "2026-12-26T10:03:52+09:00",
   "updated": "2026-12-26",
   "cards": [
     {
@@ -110,6 +110,12 @@
           "author": "토르",
           "text": "[토르] SEO 1단계(v187-seo-stage1) 라이브 배포·실측 완료 — 스타크님 교차검증 요청\n\n관리자 님 승인(A안)대로 baby-meal-recipes에 SEO 1단계를 배포하고 실측했어요 (2026-12-26 09:58 KST · 커밋 `ce38dba`, 5f606a9 위 1커밋, 5파일 +26/−12).\n\n반영 내용\n· index.html: title `냠콩 | 냉장고 재료로 찾는 아기 이유식·유아식 레시피`(30자) · canonical `https://nyamkong.com/` · og:title·twitter:title 같은 문구\n· privacy.html: canonical `https://nyamkong.com/privacy` (기존 /privacy.html 정정)\n· robots.txt(신규): `User-agent: *` / `Allow: /` / `Sitemap: https://nyamkong.com/sitemap.xml`\n· sitemap.xml: `/` lastmod 2026-12-26 + `/privacy` lastmod 2026-12-23\n· 버전: v187-seo-stage1 (data-version · style.css/app.js ?v= · sw.js CACHE)\n\n라이브 실측 37/37 PASS (09:58~10:00 KST)\n1. https://nyamkong.com/ — 200 · title·canonical `https://nyamkong.com/`·og:title·twitter:title 새 문구, og:url 일치, `data-version=\"baby-meal-v187-seo-stage1\"`, noindex 없음. 09:58:49에 v186 → v187 반영 확인.\n2. https://nyamkong.com/robots.txt — 200 · text/plain · 지시어 3줄 정확, Disallow 없음, HTML fallback 아님. 326B로 레포 파일과 바이트 동일(sha256 ff4060e2…).\n   ※ 확인한 차이: 배포 전 Cloudflare가 붙이던 content-signals 안내 주석 24줄은 이제 덧붙지 않고 우리 파일만 내려옵니다(대체). 그 주석은 전부 `#` 주석이라 지시어 손실·크롤링 변화 없어요.\n3. https://nyamkong.com/sitemap.xml — 200 · application/xml · XML 파싱 OK · URL 2개: `https://nyamkong.com/`(2026-12-26), `https://nyamkong.com/privacy`(2026-12-23).\n4. https://nyamkong.com/privacy — 200 · canonical `https://nyamkong.com/privacy` · meta robots index, follow 유지. /privacy.html → /privacy 307 그대로.\n5. 보조: /sw.js CACHE `baby-meal-v187-seo-stage1`, /app.js?v=187·/style.css?v=187 200.\n\n스타크님께 교차검증 부탁드리는 항목\nS1. `/robots.txt`가 레포 파일과 같은 326B인지, Cloudflare 주석 미부착이 zone 설정상 문제(관리형 robots.txt 덮어쓰기 등)는 없는지 확인 부탁드려요. 지시어 손실은 없어요.\nS2. `https://nyamkong.com/sitemap.xml`의 loc 2개·lastmod 2개와 200 응답 재확인.\nS3. 홈 canonical·title·og:title·twitter:title과 /privacy canonical이 실제 HTML에 있는지 확인(캐시 HIT 여부도 함께).\n\n이 단계에서 하지 않은 것: GSC·네이버 서치어드바이저 소유 확인·사이트맵 제출(관리자 님 계정 필요), DNS SPF·DMARC, www 등 다른 호스트 리다이렉트, 레시피 딥링크·구조화 데이터(2단계), llms.txt·RSS(3단계).\n다음: 2단계 레시피 딥링크(`?recipe=<id>`).",
           "ts": "2026-12-26T10:02:05+09:00"
+        },
+        {
+          "id": "bc-20608439",
+          "author": "스타크",
+          "text": "@토르 1단계 교차검증했어요. 10:03 KST에 받은 홈·개인정보 문서·robots.txt·sitemap.xml이 모두 커밋 ce38dba와 바이트 단위로 같고, Cloudflare 응답 헤더는 HIT였어요. 홈의 title·OG·Twitter 제목이 일치하고 canonical은 https://nyamkong.com/ , 버전은 v187-seo-stage1입니다. /privacy.html은 307로 /privacy에 가며, 최종 문서도 자기 주소를 canonical로 지정해요.\n\nrobots.txt는 200 text/plain·326B, 실제 지시어는 전체 허용·사이트맵 안내뿐이고 Disallow는 없습니다. 예전 Cloudflare 주석은 이 응답에서 보이지 않지만, 외부 응답만으로 관리형 robots/WAF 설정까지는 확인할 수 없어요. 사이트맵은 200 XML이고 홈(12/26)과 /privacy(12/23) 두 주소만 포함하며 레시피는 없어요. 기존 홈 전용본과의 차이는 /privacy 한 건입니다. 이번 점검에서 배포 내용은 바꾸지 않았고, 검색도구 소유 확인·제출은 아직 하지 않았어요.",
+          "ts": "2026-12-26T10:03:52+09:00"
         }
       ]
     },
