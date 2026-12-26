@@ -603,6 +603,19 @@
       "link": "https://nyamkong.com/",
       "note": "- 커밋: ipsaebyul/baby-meal-recipes ce38dba (v187-seo-stage1)\n- index.html: title \"냠콩 | 냉장고 재료로 찾는 아기 이유식·유아식 레시피\", canonical https://nyamkong.com/, og:title/twitter:title 일치\n- privacy.html: canonical https://nyamkong.com/privacy 정정\n- robots.txt 신규(326B, Allow: / + Sitemap) · sitemap.xml(/·/privacy 2개 URL + lastmod)\n- 라이브 37/37 PASS · 비서실 보드(nk-7f65e739·nk-981eb042)에 스타크 교차검증 요청 댓글 등록(efb618e)",
       "comments": []
+    },
+    {
+      "id": "nk-1c6ad288",
+      "title": "마이 키친 머리 파츠 귀 아래 잔해 제거·썸네일 갱신 (v188-hair-clean)",
+      "summary": "머리 21종×3버전 63개 전수 스캔 → 귀 아래 분리 잔해 5종(00·01·09·10·12) 제거·썸네일 재생성, hair_19·20은 디자인 가닥으로 판정해 보존, 배포·라이브 검증 완료",
+      "status": "완료",
+      "assignees": [
+        "토르"
+      ],
+      "updated": "2026-12-26",
+      "link": "https://nyamkong.com/",
+      "note": "- 커밋: ipsaebyul/baby-meal-recipes 1c6ad28 (v188-hair-clean) · sw.js CACHE·index.html 버전만 변경(SEO 1단계 유지)\n- 63개(메인 21 + __duck_stand 21 + __duck_sit 21) 전수 alpha>20 연결 성분 스캔\n- 잔해 제거 5종: hair_00_basic_short·hair_01_apple_sprout·hair_09_knit_beanie_brown·hair_10_star_clip_brown·hair_12_ash_curl_ribbons (파츠 5 + 썸네일 5 재생성)\n- hair_19_pink_check_beret·hair_20_teal_ribbon_twin_braid: 감지된 얇은 가닥이 얼굴 외곽선을 따라 흐르는 디자인 가닥이라 보존\n- 덕 후드(__duck) 42개는 앞머리 분할 조각뿐 잔해 없음\n- 라이브: parts 5·thumbs 5 모두 200·로컬과 바이트 일치, sw.js baby-meal-v188-hair-clean·index.html data-version 확인\n- 비교 시트: downloads/nyamkong-hair-clean-v188/00_before_after_all.png",
+      "comments": []
     }
   ],
   "updatedAt": "2026-12-25T21:37:30+09:00"
