@@ -15,7 +15,7 @@
   ],
   "source": "연못 작업 보드",
   "exported_at": "2026-12-25T18:59:18+09:00",
-  "updated": "2026-12-25",
+  "updated": "2026-12-26",
   "cards": [
     {
       "id": "ym-187fcbd2",
@@ -154,6 +154,19 @@
       "updated": "2026-12-25",
       "link": "",
       "note": "- v951 읽기 전용 점검: html.ui2 이중 DOM, 도감 8종, 계산기 6모드+2D 시뮬, 실제 미니게임 8종, 시뮬 권한 분기 정리\n- 이미지 2종 제작: 전·후 비교 시안 및 그린·손그림 오리 디자인 보드 완성\n- 상대 측 공유 결과: 큰 방향은 손그림 한지 오리 + 5탭 구조 선호, 당장 고정하지 않고 여러 시도 열어 둔 상태",
+      "comments": []
+    },
+    {
+      "id": "ym-962cakef",
+      "title": "연못 v962 포인트 샵 비매품 0P 케이크 노출 버그 원인 규명 및 수정 전달 (v963)",
+      "summary": "js/myhome.js renderShop() active 필터 누락 규명·오둥이 전달 후 v963 배포 확인",
+      "status": "완료",
+      "assignees": [
+        "토르"
+      ],
+      "updated": "2026-12-26",
+      "link": "",
+      "note": "- v962 포인트 샵에 비매품 크리스마스 케이크(0P)가 노출되는 현상 코드 점검\n- DB·shop-items-data.js는 active: false 정상, js/myhome.js 1160행 renderShop()의 필터 누락 확인\n- 오둥이에게 M.catalog 유지 + items 필터링 수정안 전달 → v963(커밋 c2edd44) 배포·17/17 검증 통과 확인",
       "comments": []
     }
   ]

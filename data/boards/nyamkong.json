@@ -560,6 +560,19 @@
       "link": "https://nyamkong.com/?utm_source=office",
       "note": "- v184(aaddcd5): A안 정면 아치 현관 슬림 배너(모바일 108px, PC 136px) 반영\n- 비전 검토(5ef02e8/eb3e289): ds-3e47c910에 v184 기획 검토 의견 기록 및 스키마 통일\n- v185(17c744e): 7~8개월 포함 사이 시기 안내 카드 + 궁금해요 1개 이상 시 '검진 때 여쭤볼 노트' 자동 모아보기 및 질문 복사하기 추가",
       "comments": []
+    },
+    {
+      "id": "nk-ce38dba1",
+      "title": "냠콩 SEO 1단계(v187-seo-stage1) 배포 및 라이브 검증(37/37 PASS)",
+      "summary": "canonical·title·robots.txt·sitemap.xml·privacy canonical 정리 배포(ce38dba) 및 실측 검증 완료",
+      "status": "완료",
+      "assignees": [
+        "토르"
+      ],
+      "updated": "2026-12-26",
+      "link": "https://nyamkong.com/",
+      "note": "- 커밋: ipsaebyul/baby-meal-recipes ce38dba (v187-seo-stage1)\n- index.html: title \"냠콩 | 냉장고 재료로 찾는 아기 이유식·유아식 레시피\", canonical https://nyamkong.com/, og:title/twitter:title 일치\n- privacy.html: canonical https://nyamkong.com/privacy 정정\n- robots.txt 신규(326B, Allow: / + Sitemap) · sitemap.xml(/·/privacy 2개 URL + lastmod)\n- 라이브 37/37 PASS · 비서실 보드(nk-7f65e739·nk-981eb042)에 스타크 교차검증 요청 댓글 등록(efb618e)",
+      "comments": []
     }
   ],
   "updatedAt": "2026-12-25T21:37:30+09:00"
