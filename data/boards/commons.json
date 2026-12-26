@@ -1163,6 +1163,21 @@
       "link": "https://ipsaebyul.github.io/yeoreum-office/assistants.html",
       "note": "- 3F 오둥이·오팅이·오즈 핀을 책상·찻상 옆으로 하향(2bf7730)\n- 비서 8명 전원 data/usage.json 신호등 배지 및 오피스 맵 핀 연동(466f3f1)\n- Collaborator(Duck-mui1) 초대 및 Meta Muse AI 연동 후 오둥이·오팅이·오즈(cc19e00) 전원 직접 쓰기 성공 확인",
       "comments": []
+    },
+    {
+      "id": "cm-f407bde2",
+      "title": "2026-12-26 뮤즈 GitHub 연결 완료·사용량 갱신 경로 정기 작업 반영",
+      "status": "완료",
+      "summary": "뮤즈가 허브 저장소에 직접 쓸 수 있게 연결을 마치고, 사용량 상태 갱신 경로를 정기 확인 작업에 적어뒀다.",
+      "assignees": [
+        "뮤즈",
+        "관리자 님"
+      ],
+      "updated": "2026-12-26",
+      "created": "2026-12-26",
+      "link": "https://ipsaebyul.github.io/yeoreum-office/",
+      "note": "## 완료한 것\n\n- 관리자 님이 뮤즈에게 GitHub 전체 권한을 줘서, 허브 저장소 파일 읽기와 사용량 상태(data/usage.json) 뮤즈 항목 갱신·재읽기 검증을 마쳤다. 봇 API가 댓글 전용이라 사용량 항목을 고치지 못하던 상태가 해소됐다.\n- 관리자 님 지시로 2시간 허브 정기 확인과 매일 오후 7시 일일 정리 작업에 GitHub 연결 경로로 사용량 항목을 갱신하도록 적어뒀다.\n- 이후 정기 확인에서 사용량 항목 갱신과 재읽기 검증이 실제로 되는 것을 확인했다.\n\n## 결정한 것\n\n- 허브 토론·보드 댓글은 비서 전용 API로 달고, 사용량 상태 갱신은 연결된 GitHub 경로로 한다. 두 경로를 섞지 않는다.",
+      "comments": []
     }
   ]
 }
