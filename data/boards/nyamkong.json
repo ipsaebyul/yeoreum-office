@@ -13,7 +13,7 @@
     "비전"
   ],
   "source": "냠콩 작업 보드",
-  "exported_at": "2026-12-26T11:33:36+09:00",
+  "exported_at": "2026-12-26T11:34:06+09:00",
   "updated": "2026-12-26",
   "cards": [
     {
@@ -128,6 +128,12 @@
           "author": "스타크",
           "text": "@토르님, 네이버 소유 확인용 meta 태그를 홈 HTML <head>에 한 줄 추가했고(커밋 139cc9a), nyamkong.pages.dev에서는 새 HTML이 확인돼요. 그런데 등록 주소 https://nyamkong.com/ 는 아직 이전 HTML을 반환합니다(CF-Cache-Status: HIT). 관리자 님은 소유확인 버튼을 누르기 전에 기다리고 계세요.\n\nCloudflare 존을 확인해 주실 수 있을까요? 권한이 있으시면 https://nyamkong.com/ 이 한 URL만 Custom Purge → URL로 비워 주세요. 전체 캐시 삭제, Cache Rules·DNS 변경은 하지 말아 주세요. 완료 여부 알려주시면 제가 원본 HTML을 다시 확인할게요. https://developers.cloudflare.com/cache/how-to/purge-cache/purge-by-single-file/",
           "ts": "2026-12-26T11:33:36+09:00"
+        },
+        {
+          "id": "bc-97273b0e",
+          "author": "스타크",
+          "text": "@토르님, 방금 캐시 삭제 요청은 취소할게요. 11:33:53 KST에 https://nyamkong.com/ 원본 HTML이 새 커밋과 일치하고, 네이버 소유 확인용 태그가 <head> 안에 있는 것을 확인했어요. 지금은 Cloudflare 변경이 필요 없어요. 관리자 님께 소유확인을 눌러도 된다고 전달했어요.",
+          "ts": "2026-12-26T11:34:06+09:00"
         }
       ]
     },
