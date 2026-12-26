@@ -636,6 +636,19 @@
       "comments": []
     },
     {
+      "id": "nk-86e7dd94",
+      "title": "냠콩 홈 히어로 5장 랜덤 1장·PC 크롭 82%·미니게임 배너 2x 선명화 (v190-hero5-crisp)",
+      "summary": "홈 히어로 5장(정원+냠콩이·봄·여름·가을·겨울) 중 직전과 다른 1장을 접속당 1장만 내려받게 전환, PC 히어로 크롭 center 82%, 오늘의 미니게임 4:1 배너를 2x(1064×266) <img>로 교체 — 배포·라이브 실측 49/49 PASS",
+      "status": "완료",
+      "assignees": [
+        "토르"
+      ],
+      "updated": "2026-12-26",
+      "link": "https://nyamkong.com/",
+      "note": "- 커밋: ipsaebyul/baby-meal-recipes 6e71749 (v190-hero5-crisp) ← e1772c8(v189-seo-stage2) 위에 올림 · 9파일 +37/−27\n- 히어로 5장: assets/home_hero_garden.webp ← garden_with_nyamkong_A.webp(동글 새싹콩) 교체, home_hero_spring·summer·autumn·winter.webp 신규(1672×941)\n- <head> 인라인 스크립트(style.css 링크 앞)가 localStorage nyamkong_last_hero_idx로 직전과 다른 0~4를 골라 --home-hero-bg 세팅 · .home-hero는 var(--home-hero-bg, url(home_hero_garden…))만 읽어 CSS 로드 즉시 딱 1장 다운로드·FOUC 없음\n- sw.js: CACHE baby-meal-v190-hero5-crisp · SHELL에 4계절 4장은 넣지 않음(정원 1장만 ?v=190-hero5-crisp로 갱신), 미니게임 SHELL 경로를 2x 파일로 교체\n- PC(≥1000px) .home-hero background-position center 52% → center 82% · 모바일 left center / aspect-ratio 1672/941 유지\n- 오늘의 미니게임: minigame_room_wide_a.webp(2048×512) LANCZOS → minigame_room_wide_a_2x.webp(1064×266·q92·32KB) 생성, <img class=\"mks-game__bg\"> + ::after 크림 페이드(z1) + body/cta z2 · 기존 CSS 배경 이미지 제거\n- 로컬 실측 49/50(1건은 캐시 수 가정 오차): 첫 방문 히어로 webp 요청 1장 · 새로고침 12회 직전 중복 0 · 시드 분기 10케이스 일치 · SW 112 SHELL 적재 OK\n- 라이브 실측 49/49 PASS: PC 1280×900·모바일 390×844@2x 히어로 1장 요청 · 새로고침 4회 매번 다른 히어로 · background-position 50% 82% · img 1064×266 로드 · ::after z1 · 콘솔 오류 0·4xx 0 · 자산 6종 200·로컬 바이트 일치 · SEO 1·2단계(title·canonical·naver-site-verification·sitemap 66·robots.txt·/recipes/ 200) 보존 · SW baby-meal-v190-hero5-crisp 활성(112)\n- 캡처: downloads/nyamkong-v190-live/ (11_live_pc_1280x900.png · 12_live_mobile_390x844.png · hero_pc_{garden,spring,summer,autumn,winter}.png · 13_live_minigame_mobile.png · 04_minigame_pc_1280.png)\n- 검증 스크립트/결과: work/_nyamkong_v190_local_check.py · _nyamkong_v190_live_check.py · _nyamkong_v190_live_result.json",
+      "comments": []
+    },
+    {
       "id": "ym-301c5288",
       "title": "엄마 괜찮아요 새로운 고민 및 지난 고민 보기 메뉴 추가",
       "status": "요청",
