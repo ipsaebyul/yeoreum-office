@@ -13,9 +13,23 @@
     "비전"
   ],
   "source": "냠콩 작업 보드",
-  "exported_at": "2026-12-27T13:08:07+09:00",
+  "exported_at": "2026-12-27T15:22:20+09:00",
   "updated": "2026-12-27",
   "cards": [
+    {
+      "id": "nk-208dfe87",
+      "title": "냠콩 V2.1 에디토리얼 홈 반영·배포·실측 (v198-editorial-home)",
+      "status": "완료",
+      "summary": "승인한 V2.1 에디토리얼 홈 시안을 홈 화면에 구현해 배포하고 로컬·라이브 실측을 마쳤다. 서브화면과 기존 동작은 그대로다.",
+      "assignees": [
+        "토르"
+      ],
+      "updated": "2026-12-27",
+      "created": "2026-12-27",
+      "link": "https://nyamkong.com/",
+      "note": "[토르] 냠콩 V2.1 에디토리얼 홈 시안을 홈 화면에 구현·배포·실측 완료 — 카드 `완료`.\n\n커밋·버전\n· ipsaebyul/baby-meal-recipes main `b7eaf64` (기반 37c78a0 v197-cube-text-align) — 버전 `v198-editorial-home`\n· sw.js CACHE `baby-meal-v198-editorial-home` · index.html data-version `baby-meal-v198-editorial-home` · style.css / app.js `?v=198-editorial-home`\n· 수정: index.html · style.css · app.js · sw.js + assets/home_v21/(nyamkong_mark.png · paper_a/paper_note/paper_band.webp)\n· 푸시 2026-12-27 15:18 KST → GitHub Pages 빌드 성공 → nyamkong.com·미러 반영 확인\n\n반영 내용 (승인 시안 05_V2_1_final.png / v2_1.html)\n· A안 매거진 헤더: 오늘 KST 날짜(MM. DD. DOW) · 냠콩 명조 로고+마스코트 마크 · 계절 호(2026 겨울 · 작은 부엌 자동) · 메뉴(드로어)/검색 버튼\n· B안 사계절 엽서 프레임 히어로: v190 사계절 5장 중 접속마다 1장(직전과 다른 1장) + 종이 테두리·마스킹 테이프 + 그림에 맞춘 캡션\n· 냉장고 한 줄 바로가기(첫 화면 390×844 안 노출): 가진 재료로 오늘의 한 그릇 / 우리집 냉장고 →\n· 「엄마의 레시피 노트」: pickDailyRecipe(KST) 연동(오늘 가지라자냐 · icons/gaji-lasagna.svg) · 테라코타 체크 3줄(재료 5가지 · 4단계 · 에어프라이어 13~20분 = 실제 데이터에서 도구+시간 추출, 없으면 주재료 요약) · 손글씨 메모 첫 문장 + 보관/팁 나머지 문장 · 레시피 펼쳐보기 → 상세 직행\n· 인기 레시피 TOP 3: 조회수 상위 3개(아기 애호박 감자조림 · 아기 메추리알장조림 · 아기 감자채전) 동적 렌더 + 실제 icons/*.svg + 1px 가는 선 리스트, 클릭 → 상세\n· 「엄마밥도 잊지말아요」 밀크 오트밀 띠(#F2EAE0): 단일 버튼 `엄마 마음 잠깐 쉬기 →` → 궁금해요 › 엄마, 괜찮아요 (엄마밥 한 끼 보기 없음)\n· 2열 얇은 선 목차: 01 우리집 냉장고(냉장고 속 재료로 한 그릇) · 02 유아식 레시피 63(실제 레시피 수 동적) · 03 우리 아이 관찰 노트(관찰 노트 서브탭 직행) · 04 잠깐 쉬어가요(미니게임)\n· 컴팩트 검색 줄(이름이나 재료로 레시피 찾기, 실제 검색 연동: 제출 시 레시피 화면에 검색어·결과 표시) · 기존 풋터 4링크 · A안 라인 아이콘 4탭 하단 바(홈·유아식 레시피·미니게임·궁금해요)\n· 디자인: 종이 #FAF6EE · 밀크 오트밀 #F2EAE0 · 노트 #FCF8F0 · 가는 선 #E5DACB · 본문 #3E332C · 잔글씨 #57483F · 테라코타 #93533A/#7E422C, 순검정·둥근 그림자 카드·그라데이션 0, 최소 글자 11.5px·대비 6.05:1+\n· 격리: 홈 전용 규칙은 #screen-home / .v21 / body.v21-home 범위로만. 서브화면 기존 헤더·fbar·화면 로직 그대로. PC(≥1000) 홈은 560px 에디토리얼 컬럼 중앙 정렬, 좁은 폰(≤359) 여백 조정.\n· 웹폰트: Google Fonts(Gowun Batang·Gowun Dodum·Jost·Cormorant Garamond) + 기존 로컬 교보손글씨(NyamKyobo).\n\n검증\n· 로컬 113/113 PASS (work/nyamkong-v198/_nyamkong_v198_local_check.py · work/nyamkong-v198/local_result.json): 390×844 렌더·동적 바인딩·클릭 동선(냉장고·레시피 상세·인기 1위·엄마 마음·관찰 노트·미니게임·목차·4탭·검색·드로어) · 서브화면 회귀 0 · 360/320/1280/1440/1024 폭 넘침 0 · 콘솔/4xx 0.\n· 라이브 55/55 PASS (work/nyamkong-v198/_nyamkong_v198_live_check.py · work/nyamkong-v198/live_result.json): 2026-12-27 15:21 KST 기준 nyamkong.com 반영 확인 · 모바일 390×844 @2x·PC 1280×800 @2x 실측 · 콘솔 오류 0 · 4xx/5xx 0 · 가로 넘침 0 · 순검정 0.\n· 라이브 캡처(downloads/nyamkong-v198-live/): 01_mobile_home_v198.png(전체) · 02_mobile_fold_v198.png(첫 화면) · 03_pc_1280_home_v198.png(PC).\n· 개인정보 0건.",
+      "comments": []
+    },
     {
       "id": "nk-572fe7e8",
       "title": "[피에트로] 냠콩 전반 실사용 교차 검수 — 보완점 7건 (v195)",
@@ -832,5 +846,5 @@
       "comments": []
     }
   ],
-  "updatedAt": "2026-12-25T21:37:30+09:00"
+  "updatedAt": "2026-12-27T15:22:20+09:00"
 }
