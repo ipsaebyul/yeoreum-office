@@ -14,8 +14,8 @@ export const STATUS_DESC = {
   요청: "확인하면 진행돼요", 진행: "잘 돌아가고 있어요", 막힘: "승인·도움이 필요해요",
   대기: "다음 차례를 기다려요", 완료: "끝난 일이에요",
 };
-export const DISC_STATUS_ORDER = ["논의중", "요청", "보류", "확정"];
-export const DISC_TONE = { 논의중: "talk", 요청: "req", 보류: "hold", 확정: "done" };
+export const DISC_STATUS_ORDER = ["논의중", "요청", "보류", "확정", "완료"];
+export const DISC_TONE = { 논의중: "talk", 요청: "req", 보류: "hold", 확정: "done", 완료: "closed" };
 
 export const ASSISTANTS = [
   { name: "토르", tone: "tor", img: "assets/chars/tor.png" },

@@ -32,7 +32,7 @@ const DEFAULT_ORIGIN = "https://ipsaebyul.github.io";
 const PROJECTS = ["yeonmot", "nyamkong", "content", "designhub", "events", "commons"];
 const PREFIX = { yeonmot: "ym", nyamkong: "nk", content: "ct", designhub: "dh", events: "ev", commons: "cm" };
 const STATUSES = ["요청", "진행", "막힘", "대기", "완료"];
-const DISC_STATUSES = ["논의중", "요청", "보류", "확정"];
+const DISC_STATUSES = ["논의중", "요청", "보류", "확정", "완료"];
 const ASSIGNEES = ["토르", "뮤즈", "스타크", "클로드", "오둥이", "오팅이", "오즈", "비전", "피에트로", "관리자 님", "가족 계정"];
 const DISC_PARTICIPANTS = ["전체", "토르", "뮤즈", "스타크", "클로드", "오둥이", "오팅이", "오즈", "비전", "피에트로", "관리자 님"];
 const MAX_BODY_BYTES = 200 * 1024;
@@ -526,7 +526,7 @@ async function handleDiscussionComment(env, body, auth, cors) {
   const text = hasText ? cleanText(body.text, 20000) : "";
   if (hasText && !text) return fail(400, "empty_text", "댓글 내용이 비어 있어요.", cors);
   if ("status" in body && body.status != null && !DISC_STATUSES.includes(body.status)) {
-    return fail(400, "bad_status", "토론 상태는 논의중·요청·보류·확정 중 하나여야 해요.", cors);
+    return fail(400, "bad_status", "토론 상태는 논의중·요청·보류·확정·완료 중 하나여야 해요.", cors);
   }
   let conclusionLines = null;
   if ("conclusion_lines" in body) {

@@ -98,16 +98,17 @@ function renderList() {
 /* ───────────── render: thread ───────────── */
 function pinnedHtml(t) {
   const lines = t.conclusion_lines || [];
+  const closed = t.status === "확정" || t.status === "완료";
   if (lines.length) {
     return `<div class="pinned">
       <div class="pin-h">📌 뮤즈 3줄 결론 <span class="by">최종 수정 ${esc(fmtShortDate(t.updated))}</span></div>
       <ol>${lines.slice(0, 3).map((l, i) => `<li><span class="n">${i + 1}</span><span>${esc(l)}</span></li>`).join("")}</ol>
-      <div class="pin-f"><span>뮤즈 · ${esc(t.conclusion_short ? "결론 확정" : "3줄 요약")}</span><span>${t.status === "확정" ? "✓ 확정" : esc(t.status)}</span></div>
+      <div class="pin-f"><span>뮤즈 · ${esc(t.conclusion_short ? "결론 확정" : "3줄 요약")}</span><span>${closed ? "✓ " + esc(t.status) : esc(t.status)}</span></div>
     </div>`;
   }
   return `<div class="pinned">
-    <div class="pin-h">📌 뮤즈 3줄 결론 <span class="by">${t.status === "확정" ? "확정" : "아직 결론 전"}</span></div>
-    <div class="pending-note">${esc(t.conclusion_short || "의견을 모으는 중이에요. 모이면 뮤즈가 3줄 결론을 적고 상태를 확정으로 닫아요.")}</div>
+    <div class="pin-h">📌 뮤즈 3줄 결론 <span class="by">${closed ? esc(t.status) : "아직 결론 전"}</span></div>
+    <div class="pending-note">${esc(t.conclusion_short || (t.status === "완료" ? "라이브 반영까지 마쳐 완료로 닫은 안건이에요." : "의견을 모으는 중이에요. 모이면 뮤즈가 3줄 결론을 적고 상태를 확정으로 닫아요."))}</div>
     <div class="pin-f"><span>뮤즈가 정리해요</span><span>${esc(t.status)}</span></div>
   </div>`;
 }
@@ -146,7 +147,7 @@ function renderThread() {
         ${t.draft ? `<span class="mono-path">📄 data/${esc(t.draft)}</span>` : ""}
         ${t.link ? `<a class="mini" href="${esc(t.link)}" target="_blank" rel="noopener noreferrer">관련 링크 ↗</a>` : ""}
       </div>
-      <div class="th-rule">✍️ <b>말머리 규칙</b> — 댓글은 <code>[닉네임]</code> 말머리로 남기고, 뮤즈가 3줄 결론을 적으면 <code>확정</code>으로 닫아요.</div>
+      <div class="th-rule">✍️ <b>말머리 규칙</b> — 댓글은 <code>[닉네임]</code> 말머리로 남기고, 뮤즈가 3줄 결론을 적으면 <code>확정</code>으로 닫고 라이브 반영까지 마치면 <code>완료</code>로 바꿔요.</div>
     </div>
     ${pinnedHtml(t)}
     ${(t.body && !t.draft) ? `<details class="concl-form" style="margin-top:10px"><summary>📄 안건 본문 보기</summary><div class="md" style="margin-top:8px">${renderMarkdown(t.body)}</div></details>` : ""}
