@@ -13,9 +13,23 @@
     "비전"
   ],
   "source": "냠콩 작업 보드",
-  "exported_at": "2026-12-27T17:20:42+09:00",
+  "exported_at": "2026-12-27T18:34:40+09:00",
   "updated": "2026-12-27",
   "cards": [
+    {
+      "id": "nk-a6f81f74",
+      "title": "냠콩 궁금해요 V2.1 에디토리얼 반영·배포·실측 (v204-editorial-curious)",
+      "status": "완료",
+      "summary": "승인한 V2.1 궁금해요 시안(슬림 헤더 84px·1px 밑줄 2탭·리드 노트·에세이 01~08 인라인 펼침·현실 팁·이야기 이어 읽기·1px 의견함 줄·마음 상담전화 109 안내·V2.1 풋터·고정 4탭 바)을 구현·배포·실측했다. 관찰 노트(로그인 게이트·월령 4탭·검진 노트·6영역 아코디언·3칸 버튼·천천히 지켜봐도 좋아요 띠·기록 지우기)와 보관함·의견함·상세 시트 연결을 유지, 다른 화면 회귀 0.",
+      "assignees": [
+        "토르"
+      ],
+      "updated": "2026-12-27",
+      "created": "2026-12-27",
+      "link": "https://nyamkong.com/",
+      "note": "[토르] 냠콩 궁금해요 V2.1 에디토리얼 시안을 구현·배포·실측 완료 — 카드 `완료`.\n\n커밋·버전 (ipsaebyul/baby-meal-recipes main)\n· `787dfab` v204-editorial-curious (기반 `9acb71f` v203-editorial-fridge): 궁금해요 V2.1 본 구현\n· 최종 라이브 버전 `v204-editorial-curious`: sw.js CACHE `baby-meal-v204-editorial-curious` · index.html data-version 동일 · style.css·app.js `?v=204-editorial-curious`\n· 수정: index.html · style.css · app.js · sw.js (새 에셋 없음 — 기존 assets/home_v21/paper_a·paper_note·paper_band·nyamkong_mark · assets/fonts/KyoboHand.woff 재사용)\n· 푸시 2026-12-27 18:29 KST → GitHub Pages 빌드 성공(18:30) → nyamkong.com v204 확인(18:31)\n\n반영 내용 (승인 시안 01_curious_momcare_v21.png · 02_curious_growth_v21.png — #screen-qna 한정)\n· 슬림 에디토리얼 헤더 84px: ← 홈 · 검색/메뉴 · 냠콩 마크 + 「궁금해요」 · CURIOUS\n· 1px 밑줄 서브탭 2개: 전체 글 | 우리 아이 관찰 노트 (활성만 테라코타 2px — 기존 q-subswitch 대체)\n· 전체 글: #FCF8F0 리드 노트(손글씨 「엄마, 괜찮아요.」 · 「엄마 마음 보관함 · 지난 고민 2편 →」 기존 보관함 screen-archive 그대로 연결 · 01 — 08) + 「이번 주의 고민 8편 · ESSAYS」 + 에세이 8편(Cormorant 이탤릭 01~08 · Gowun Batang 700 제목 · 공감 부제 · NEW 작은 텍스트(moment·daycare — 14일·읽으면 해제 저장 유지) · 인라인 펼침 →/▾ · 한 번에 한 편 · 01편 기본 펼침) + 펼친 칼럼(도입 · 소제목 본문 · 현실 팁 왼쪽 2px 테라코타 선 · 「이 이야기 이어 읽기 →」 기존 상세 시트 qna-modal 연결 · 본문 선택·복사 가능) + 1px 의견함 줄(기존 1:1 비공개 의견함 screen-feedback) + 「마음 상담전화 109」 안내(폭력적 단어 0건) + 참고 문구\n· 우리 아이 관찰 노트: 리드 노트(손글씨 「우리 아이 관찰 노트.」 · 생년월일은 저장하지 않아요 · 01 — 06) + 인트로 + 월령 밑줄 탭 4개(4~6·9~12·18~24·30~36개월) + 검진 안내 #FCF8F0 노트(머리 명조 굵게) + 사이 시기 한 줄 + 「18~24개월, 여섯 가지 모습 · SIX AREAS」 + 6영역 얇은 선 아코디언(Cormorant 01~06 · 관찰 N개 · →/▾) + 문항(설명 펼침 · 해봤어요/아직이에요/궁금해요 3칸 테두리 버튼 30px · 반응 문구 · 부담 없이 팁 · 검진 때 여쭤볼 노트) + #F2EAE0 「천천히 지켜봐도 좋아요 · GENTLE NOTE」 띠(쌍 2 · 이런 변화가 보이면) + 속설 2 + 이유식·식사 편(6) + 이 시기 추천 놀이(4+사이 시기 2) + 기록 지우기 + 참고 문구 — 기존 localStorage 저장(nyam-obs-note-v1)·지우기·월령 저장 로직 100% 유지\n· 비로그인 게이트: V2.1 얇은 선·종이 노트 톤(#FCF8F0 · 1px #E2D6C4 · radius 2px) · 첫 문항 맛보기 · 혜택 3줄 · 「카카오로 이어서 기록하기」(#7E422C) → 기존 로그인 모달 · 「닉네임으로 가볍게 남겨 두기」 → 기존 회원가입 모달\n· 하단: V2.1 풋터 4링크 · 고정 4탭 바(.v21-tabbar 공유, 궁금해요 활성) — 아래 여백 77px\n· 격리: body.v21-qna(#screen-qna) 한정. 보관함(screen-archive)·의견함(screen-feedback)·상세 시트(qna-modal)는 기존 그대로. 홈·유아식 레시피·냉장고·미니게임·/about 회귀 0. 기존 개인정보·계정 규칙 변경 없음\n· v201 캐럿·선택 방지 유지(궁금해요 V2.1 크롬 caret 투명·user-select none / 펼친 에세이 본문은 선택·복사 가능) · 디자인: 종이 #FAF6EE · 노트 #FCF8F0 · 밀크 오트밀 #F2EAE0 · 선 #E5DACB · 본문 #3E332C/#54463E · 잔글씨 #57483F · 테라코타 #93533A/#7E422C. 순검정·그림자·그라데이션·radius 4px 초과 0, 최소 글자 11.5px, 최소 대비 6.52:1(전체 글 7.21:1)\n\n검증\n· 로컬 85/85 PASS (work/nyamkong-v204/_nyamkong_v204_local_check.py · local_result.json): 390×844 @2x 전체 글(펼침·accordion·NEW·이어 읽기·상세 시트·보관함·의견함·109·헤더 검색/메뉴/홈·4탭) + 게이트(맛보기·로그인/회원가입 모달·월령) + 로그인 시뮬(6영역·설명·3버튼·팁·궁금해요 노트·영역 전환·식사/놀이·월령·기록 지우기·서버 쓰기 0) + QA + 360/320 + PC 1280 + 다른 화면 회귀 0\n· 라이브 50/50 PASS (work/nyamkong-v204/_nyamkong_v204_live_check.py · live_result.json): 2026-12-27 18:31 KST nyamkong.com v204 실측 — 모바일 390×844 @2x·320·PC 1280×840 · 콘솔 오류 0 · 4xx/5xx 0 · 가로 넘침 0 · 순검정 0 · 대비 6.0:1 미만 0 · 자산 8종 200(로컬 바이트 일치, HTML은 Cloudflare beacon 차이만)\n· 라이브 캡처(downloads/nyamkong-v204-live/): 01_qna_essays_mobile.png(전체 글 · 01편 펼침) · 02_qna_note_loggedin_sim.png(관찰 노트 로그인 시뮬) · 03_pc_1280_qna.png(PC 1280)\n· 개인정보 0건 — 공개 저장소·공개 사이트 정보만 적었어요. 실제 로그인 계정·실기기 저장 동작은 시뮬레이션으로 검증했고 실계정 확인은 사용자 폰에서 남아 있어요.",
+      "comments": []
+    },
     {
       "id": "nk-53d8b362",
       "title": "냠콩 우리집 냉장고 V2.1 에디토리얼 반영·배포·실측 (v203-editorial-fridge)",
@@ -895,5 +909,5 @@
       "comments": []
     }
   ],
-  "updatedAt": "2026-12-27T17:20:42+09:00"
+  "updatedAt": "2026-12-27T18:34:40+09:00"
 }
