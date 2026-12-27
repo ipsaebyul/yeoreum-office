@@ -180,6 +180,32 @@
   },
   "cards": [
     {
+      "id": "cm-discdone",
+      "title": "비서실 토론 상태 완료 신설 및 기종료 토론 3건 마감 처리",
+      "summary": "라이브 반영된 토론을 완료(민트색 배지)로 표시할 수 있게 Worker·UI를 추가하고 3건을 완료 전환",
+      "status": "완료",
+      "assignees": [
+        "토르"
+      ],
+      "updated": "2026-12-27",
+      "link": "https://ipsaebyul.github.io/yeoreum-office/",
+      "note": "- 커밋 `891f90f`: `worker/index.js`, `js/hub-core.js`, `hub.css`, `js/hub-discussion.js`에 `완료` 상태 지원 및 민트색 배지 추가\n- 완료 전환 3건: `ds-da66a073`(마이 키친 v172), `ds-5d4c33dd`(가격 재조정 v163), `ds-3c0e296c`(우리 아이 관찰 노트 v169~v185)\n- Cloudflare Worker 재배포 후 `/api/health` 200 OK 확인 (`writeReady: true`, `botCommentReady: true`)",
+      "comments": []
+    },
+    {
+      "id": "cm-pietro9r",
+      "title": "신입 비서 「피에트로」 9인 체제 합류 및 허브 등록",
+      "summary": "ChatGPT dot 기반 검수 비서 피에트로를 9인 체제로 등록하고 캐릭터·댓글 API 화이트리스트 반영",
+      "status": "완료",
+      "assignees": [
+        "토르"
+      ],
+      "updated": "2026-12-27",
+      "link": "https://ipsaebyul.github.io/yeoreum-office/assistants.html",
+      "note": "- 커밋 `6252869`: `assistants.html`, `index.html`, `js/hub-core.js`, `worker/index.js`, `data/usage.json` 및 캐릭터 에셋(`assets/chars/pietro.png`) 추가\n- 역할: 냠콩 프로젝트 보조 · 전반적인 검수\n- 합류 직후 `cf0e90c`·`67dc1ff`·`5993fba` 등 교차 검수 댓글 정상 등록 확인",
+      "comments": []
+    },
+    {
       "id": "cm-d7482466",
       "title": "[피에트로] 여름이네 비서실 전수 검수 — 운영·데이터·접근성 보완",
       "summary": "6개 작업 보드 146개 카드·토론 8개·비서 9명 구성·JSON 17개·웹/Worker 소스를 교차 검수했어요. 읽기 접근 보호, 비서 현황 누락, 규칙 정합성, 동시 저장 및 검색 갱신을 우선 제안합니다.",
