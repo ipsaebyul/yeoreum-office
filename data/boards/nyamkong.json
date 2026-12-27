@@ -13,9 +13,23 @@
     "비전"
   ],
   "source": "냠콩 작업 보드",
-  "exported_at": "2026-12-27T18:53:39+09:00",
+  "exported_at": "2026-12-27T20:09:10+09:00",
   "updated": "2026-12-27",
   "cards": [
+    {
+      "id": "nk-d6b3ac41",
+      "title": "냠콩 보관기간 V2.1 에디토리얼 반영·배포·실측 (v205-editorial-storage)",
+      "status": "완료",
+      "summary": "승인한 보관기간 V2.1(배너 포함) 시안(슬림 헤더 84px·밑줄 3탭·hero_storage 엽서 배너·리드 노트·검색 줄·5분류 탭·21가지 우측 정렬 냉장·냉동 표·소진 순서·기준/보관 팁 띠·출처·V2.1 풋터·고정 4탭 바)을 구현·배포·실측했다. storage.json 실제 데이터 100% 바인딩(각 item에 periods 요약값 추가)·질병관리청 기준 원문 유지, 다른 화면 회귀 0.",
+      "assignees": [
+        "토르"
+      ],
+      "updated": "2026-12-27",
+      "created": "2026-12-27",
+      "link": "https://nyamkong.com/?go=storage",
+      "note": "[토르] 냠콩 보관기간 V2.1 에디토리얼 시안(배너 포함)을 구현·배포·실측 완료 — 카드 `완료`.\n\n커밋·버전 (ipsaebyul/baby-meal-recipes main)\n· `283f2f1` v205-editorial-storage (기반 `787dfab` v204-editorial-curious): 보관기간 V2.1 본 구현\n· 최종 라이브 버전 `v205-editorial-storage`: sw.js CACHE `baby-meal-v205-editorial-storage` · index.html data-version 동일 · style.css·app.js `?v=205-editorial-storage` · storage.json·hero_storage.webp `?v=205-editorial-storage`\n· 수정: index.html · style.css · app.js · storage.json · sw.js (새 에셋 없음 — 기존 assets/hero_storage.webp·assets/home_v21/paper_a·paper_note·paper_band·nyamkong_mark·icons 그룹 5종 재사용)\n· storage.json: 각 식재료 item에 시안의 우측 냉장·냉동 요약 `periods` 추가(text 원문에서 그대로 파생 · text·lifetimes·질병관리청 기준 문구 무변경)\n· 푸시 2026-12-27 20:05 KST → GitHub Pages 빌드 성공(20:06) → nyamkong.com v205 확인(20:06)\n\n반영 내용 (승인 시안 02_storage_v21_with_banner.png — #screen-storage 한정 · body.v21-storage)\n· 슬림 에디토리얼 헤더 84px: ← 홈 · 검색/메뉴 · 냠콩 마크 + 「보관기간」 · STORAGE\n· 1px 밑줄 서브탭 3개: 냉장고 · 레시피 · 보관기간(활성 테라코타 2px) — 냉장고/레시피 V2.1 화면 연결\n· 엽서 배너: hero_storage.webp 1520×520 원비율 2.9231:1(표시 332×113.58 · 크롭 0) · #FFFCF6·1px #E2D6C4·padding 8/8/9·radius 2 + 마스킹 테이프 58×16 · 캡션 「냉장고 속 재료, 오늘의 보관 순서」\n· #FCF8F0 리드 노트: 손글씨 「언제까지 먹일까요?」 · 「냉장 24시간 · 냉동 1주일 이내」 · 「질병관리청 기준 보기 →」(storage.json source_url) · 생재료 21가지 · 5분류\n· 검색 줄 「재료 이름으로 찾기 (예: 시금치)」+ 찾기 — 실시간 이름/분류/본문 검색 · 빈 결과 안내 + 전체 보기\n· 5분류 밑줄 탭(전체·잎채소류·열매채소류·꽃·줄기·나물류·뿌리·구근채소류·버섯류) — storage.json 그룹 제목 그대로\n· 21가지 식재료 우측 정렬 냉장·냉동 표: 그룹 5(5·6·3·6·1) · 아이콘 5 · 그룹 note 2 · `→`/`▾` 한 줄 펼침(시금치 기본 펼침 · 본문 + 「보관 팁」 왼쪽 2px 테라코타 선)\n· 「장 본 뒤 소진 순서」 01~04(Cormorant 이탤릭) · #F2EAE0 「기준 · 주의 · SAFETY」 6줄 + 「보관 팁 · TIPS」 3줄 · 출처 노트 + 질병관리청 링크 · V2.1 풋터 4링크\n· 고정 4탭 바(.v21-tabbar 공유, 유아식 레시피 활성) — 아래 여백 77px\n· 질병관리청 안전 기준 원문 100% 유지: 냉장 24시간 4 · 냉동 1주일 이내 5 · 냉장(0~4℃) 24시간 이내 1 · 냉동(-18℃ 이하) 1주일 이내 1 · 해동 후 재냉동 금지 1\n· 격리: body.v21-storage(#screen-storage) 한정. 홈(v198~v199)·레시피(v200~v202)·냉장고(v203)·궁금해요(v204)·미니게임·/about 회귀 0. 좁은 폰(≤359px)은 분류 탭 3열 2줄·표 행 이름/기간 2줄로 접어 넘침 0\n· v201 캐럿·선택 방지 유지(보관기간 크롬 caret 투명·user-select none / 검색 입력창·본문 선택 가능) · 디자인: 종이 #FAF6EE · 노트 #FCF8F0 · 밀크 오트밀 #F2EAE0 · 선 #E5DACB · 본문 #3E332C/#54463E · 잔글씨 #57483F · 테라코타 #93533A/#7E422C. 순검정·그림자·그라데이션·radius>4 0, 최소 글자 11.5px, 최소 대비 6.52:1\n\n검증\n· 로컬 62/62 PASS (work/nyamkong-v205/_nyamkong_v205_local_check.py · local_result.json): 390×844 @2x 전수 실측(헤더 84·3탭·배너 비율·리드 노트·검색·분류 탭·21줄 100% 바인딩·시금치 펼침·소진 순서·기준/팁 띠·출처·풋터·4탭) + 동작(행 토글·분류·검색·빈 결과·전체 보기·헤더 메뉴/검색/홈·냉장고↔보관기간↔레시피·4탭) + QA + 360/320 + PC 1280×840 + 다른 화면 회귀 0\n· 라이브 41/41 PASS (work/nyamkong-v205/_nyamkong_v205_live_check.py · live_result.json): 2026-12-27 20:06~20:07 KST nyamkong.com v205 실측 — 자산 15종 200(로컬 바이트 일치, HTML은 Cloudflare beacon 차이만) · 모바일 390×844 @2x·320·PC 1280×840 · 콘솔 오류 0 · 4xx/5xx 0 · 서버 쓰기 0 · 가로 넘침 0 · 순검정 0 · 대비 6.5:1 미만 0\n· 라이브 캡처(downloads/nyamkong-v205-live/): 01_storage_mobile_top.png(390px 상단~목록 · 780×1688) · 02_storage_mobile_full.png(390px 전체 풀캡처 · 780×5722) · 03_pc_1280_storage.png(PC 1280×840)\n· 레이아웃: 헤더 84 · 서브탭 84–117 · 배너 117–282 · 리드 노트 293–427 · 검색 439–481 · 분류 탭 481–513 · 첫 줄(시금치) 672–797 · 전체 높이 2,861px(시안 2,848 대비 +13px, 안내문이 storage.json 원문 기준)\n· 개인정보 0건 — 공개 저장소·공개 사이트 정보만 적었어요.",
+      "comments": []
+    },
     {
       "id": "nk-8aa44fc9",
       "title": "스타크 작업 정리 | 2026-12-27 | 냠콩",
@@ -963,5 +977,5 @@
       "comments": []
     }
   ],
-  "updatedAt": "2026-12-27T18:34:40+09:00"
+  "updatedAt": "2026-12-27T20:09:10+09:00"
 }
