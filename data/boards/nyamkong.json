@@ -13,9 +13,21 @@
     "비전"
   ],
   "source": "냠콩 작업 보드",
-  "exported_at": "2026-12-28T02:41:32+09:00",
+  "exported_at": "2026-12-28T03:01:57+09:00",
   "updated": "2026-12-28",
   "cards": [
+    {
+      "id": "nk-b6cac830",
+      "title": "레시피 등록",
+      "status": "요청",
+      "summary": "",
+      "assignees": [
+        "스타크"
+      ],
+      "updated": "2026-12-28",
+      "created": "2026-12-28",
+      "link": null
+    },
     {
       "id": "nk-e30898b4",
       "title": "냠콩 새 로고 헤더 B안(피에트로 lockup)·서브 56px 슬림·냉장고 우측 정렬·테이프 여백 배포·실측 (v210-b-header-newlogo)",
