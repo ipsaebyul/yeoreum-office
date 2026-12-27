@@ -13,9 +13,23 @@
     "비전"
   ],
   "source": "냠콩 작업 보드",
-  "exported_at": "2026-12-27T15:34:09+09:00",
+  "exported_at": "2026-12-27T16:26:13+09:00",
   "updated": "2026-12-27",
   "cards": [
+    {
+      "id": "nk-c1bb5384",
+      "title": "냠콩 V2.1 유아식 레시피(목록·상세) 반영·배포·실측 (v200-editorial-recipes)",
+      "status": "완료",
+      "summary": "승인한 V2.1 유아식 레시피 목록(부엌 배너 포함)·상세 에디토리얼 시안을 구현하고, 고정 4탭 바 공유·PC 캐럿 방지·종이 바탕 화면 채움을 더해 배포·실측했다. 페이지당 5개 유지, 다른 화면 회귀 0.",
+      "assignees": [
+        "토르"
+      ],
+      "updated": "2026-12-27",
+      "created": "2026-12-27",
+      "link": "https://nyamkong.com/",
+      "note": "[토르] 냠콩 V2.1 유아식 레시피(목록·상세) 시안을 구현·배포·실측 완료 — 카드 `완료`.\n\n커밋·버전 (ipsaebyul/baby-meal-recipes main)\n· `ffc509c` v200-editorial-recipes (기반 `e814f29` v199-fixed-tabbar): 목록·상세 V2.1 본 구현\n· `dad4298` v201-caret-chrome: 사용자 추가 승인 — PC 클릭 시 UI 크롬 캐럿(|)·선택 강조 방지\n· `a63829c` v202-paper-fill: 짧은 목록에서도 .v21r/.v21d 종이 바탕이 화면 높이(100dvh)를 채움\n· 최종 라이브 버전 `v202-paper-fill`: sw.js CACHE `baby-meal-v202-paper-fill` · index.html data-version 동일 · style.css·app.js·hero_kitchen `?v=202-paper-fill`\n· 수정: index.html · style.css · app.js · sw.js (새 에셋 없음 — 기존 assets/home_v21/, assets/hero_kitchen.webp, icons/*.svg 재사용)\n· 푸시 2026-12-27 16:01~16:23 KST → GitHub Pages 빌드 성공 → nyamkong.com·미러 반영 확인\n\n반영 내용 (승인 시안 03_recipes_list_v21_with_banner.png · 02_recipe_detail_v21.png)\n· 목록 `#screen-recipes`: 슬림 에디토리얼 헤더(← 홈·검색/메뉴·냠콩 마크+유아식 레시피·RECIPES) · 부엌 배너 `hero_kitchen.webp` 엽서 프레임(#FFFCF6·1px #E2D6C4·마스킹 테이프)+캡션 \"오늘도 작은 부엌에서\" · 검색 줄(\"이름이나 재료로 찾기\"+찾기 제출, 실시간 검색 유지) · 밑줄 분류 탭 5종(전체·밥·반찬·국·간식, data-cat·aria-pressed 유지) · 카운트 줄(총 N가지 · 우리집 냉장고 →) · 잡지 인덱스 행(아이콘 50px+이름+분류·재료 N가지·N단계+→) · 페이지당 5개 유지(PAGE_SIZE=5), 인덱스 `01 — 05 총 63가지` + `← 이전 페이지`/`다음 페이지 →` 동적(06 — 10 … 마지막 61 — 63) · 0건 초기화 V2.1 톤 · 풋터(홈과 동일 4링크)\n· 상세 `#screen-detail`: ← 레시피 목록 + 즐겨찾기 하트(aria-label=\"저장\", 기존 로그인·즐겨찾기 토글 연동) + 공유 링크 복사(정본 https://nyamkong.com/recipes/<id>) · 「엄마의 레시피 노트」 표지(#FCF8F0·paper_note, 아이콘·분류·이름·테라코타 체크 3줄 = 재료 N가지·N단계·단계에서 도구+시간 추출(없으면 주재료)) · 재료 체크박스 토글(점선 행·분량 테라코타 명조) · 만드는 법(Cormorant Garamond 이탤릭 01·02…·온도/시간 강조·끝 괄호 팁 분리) · 엄마의 메모(#F2EAE0 밀크 오트밀 띠·손글씨 첫 문장+테라코타 밑줄·나머지 본문·`보관 냉장 24시간 · 냉동 1주일 / 질병관리청 기준`) · 재료 사러가기(COUPANG ↗ 밑줄 링크 컴팩트 + 쿠팡 파트너스 고지 원문 100% 보존) · 하단 ← 목록으로 돌아가기\n· 고정 4탭 바: 홈 v199 `.v21-tabbar` 스타일·슬림 safe-area·PC 560px 중앙 컬럼 규칙을 홈·목록·상세 3화면 선택자로 공유. 목록·상세 아래 여백 77px+안전영역(탭바 61+16), z-index 40(모달 50·시트 60·토스트 70·드로어 80 아래) · 유아식 레시피 탭 활성 테라코타 밑줄\n· 격리: `body.v21-recipes`(#screen-recipes·#screen-detail)에서 옛 하늘 헤더(nx-head)·플로팅 바(fbar)·서브칩(tabbar nx-sub)만 숨김. 홈·미니게임·궁금해요·냉장고·보관기간·마이 키친·/about·정적 /recipes/<id>.html 회귀 0\n· v201(사용자 추가 승인): PC에서 로고·헤더·그림·탭바 등 UI 크롬을 클릭해도 캐럿(|)·선택 강조가 뜨지 않게 — body caret-color transparent + 크롬 요소 user-select none. 검색 입력창·input/textarea/contenteditable과 레시피 본문(재료 목록·조리 단계·엄마의 메모)은 선택·복사 그대로\n· 디자인: 종이 #FAF6EE · 노트 #FCF8F0 · 밀크 오트밀 #F2EAE0 · 선 #E5DACB · 본문 #3E332C/#54463E · 잔글씨 #57483F · 테라코타 #93533A/#7E422C. 순검정·그라데이션·그림자 카드 0, 최소 글자 11.5px\n\n검증\n· 로컬 108/108 PASS (work/nyamkong-v200/_nyamkong_v200_local_check.py · local_result.json): 390×844 @2x 실측(헤더·배너·검색·분류·카운트·행·페이저·고정 탭바 61px·풋터 비가림·색/대비/글자) + 동작(분류 5종·검색 요거트 2건·찾기 제출·0건 초기화·페이지 01—05→06—10→이전→61—63·상세 이동·재료 체크 토글·게스트 즐겨찾기 로그인 모달·링크 복사·하단 돌아가기·검색 아이콘 포커스·메뉴 드로어·냉장고 바로가기·4탭 전환) + 63개 전수 상세 렌더 + 360/320/1280 폭 + 캐럿 방지(크롬 투명·본문 선택 문자열>0) + 다른 화면 회귀 0\n· 라이브 71/71 PASS (work/nyamkong-v200/_nyamkong_v200_live_check.py · live_result.json): 2026-12-27 16:26 KST nyamkong.com v202 실측 — 모바일 390×844 @2x·320·PC 1280×800 @2x · 콘솔 오류 0 · 4xx/5xx 0 · 가로 넘침 0 · 순검정 0 · 대비 4.5:1 미만 0 · 63개 전수 OK\n· 라이브 캡처(downloads/nyamkong-v200-live/): 01_recipes_list.png(전체) · 02_recipes_fold.png(첫 화면) · 03_recipe_detail_gaji.png(가지라자냐 상세) · 04_pc_1280_recipes.png · 05_pc_1280_detail.png (+ 06~12 보조)\n· 개인정보 0건.",
+      "comments": []
+    },
     {
       "id": "nk-208dfe87",
       "title": "냠콩 V2.1 에디토리얼 홈 반영·배포·실측 (v198-editorial-home)",
@@ -853,5 +867,5 @@
       "comments": []
     }
   ],
-  "updatedAt": "2026-12-27T15:22:20+09:00"
+  "updatedAt": "2026-12-27T16:26:13+09:00"
 }
