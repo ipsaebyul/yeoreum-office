@@ -13,9 +13,23 @@
     "비전"
   ],
   "source": "냠콩 작업 보드",
-  "exported_at": "2026-12-27T16:26:13+09:00",
+  "exported_at": "2026-12-27T17:20:42+09:00",
   "updated": "2026-12-27",
   "cards": [
+    {
+      "id": "nk-53d8b362",
+      "title": "냠콩 우리집 냉장고 V2.1 에디토리얼 반영·배포·실측 (v203-editorial-fridge)",
+      "status": "완료",
+      "summary": "승인한 V2.1 우리집 냉장고 시안(슬림 헤더 84px·밑줄 3탭·부엌 엽서 배너·담은 재료 노트 박스·분류 체크 칩·1px 인덱스·고정 4탭 바)을 구현·배포·실측했다. 로그인 게이트·마이 키친+포인트·직접 입력·기한 임박 안내·보관기간 이동 유지, 다른 화면 회귀 0.",
+      "assignees": [
+        "토르"
+      ],
+      "updated": "2026-12-27",
+      "created": "2026-12-27",
+      "link": "https://nyamkong.com/",
+      "note": "[토르] 냠콩 우리집 냉장고 V2.1 에디토리얼 시안을 구현·배포·실측 완료 — 카드 `완료`.\n\n커밋·버전 (ipsaebyul/baby-meal-recipes main)\n· `9acb71f` v203-editorial-fridge (기반 `a63829c` v202-paper-fill): 우리집 냉장고 V2.1 본 구현\n· 최종 라이브 버전 `v203-editorial-fridge`: sw.js CACHE `baby-meal-v203-editorial-fridge` · index.html data-version 동일 · style.css·app.js·배너 `?v=203-editorial-fridge`\n· 수정: index.html · style.css · app.js · sw.js (새 에셋 없음 — 기존 assets/fridge_kitchen_banner.webp · assets/home_v21/ · icons/*.svg 재사용. sw.js SHELL에 배너 캐시 항목 추가)\n· 푸시 2026-12-27 17:14 KST → GitHub Pages 빌드 성공(17:15) → nyamkong.com(Cloudflare 캐시 갱신 후 17:15)·미러 반영 확인\n\n반영 내용 (승인 시안 01_fridge_v21.png)\n· 슬림 에디토리얼 헤더 84px: ← 홈 · 검색/메뉴 · 냠콩 마크 + 「우리집 냉장고」 · FRIDGE\n· 1px 밑줄 서브탭 3개(냉장고·레시피·보관기간, 활성 냉장고만 테라코타 2px) — 레시피 → screen-recipes, 보관기간 → 기존 screen-storage 정상 이동\n· 부엌 배너 엽서 프레임: assets/fridge_kitchen_banner.webp 1024×439 원비율(크롭 0) · 표시 332×142.33 · #FFFCF6 · 1px #E2D6C4 · 마스킹 테이프 · 캡션 「냉장고 속 재료로 오늘의 한 그릇」\n· 마이 키친 꾸미기 → + 보유 포인트(1,240 P) 얇은 선 줄(#fridge-banner 유지 → 기존 마이 키친 화면·#mk-back 복귀·mk-points 연동)\n· 담은 재료 노트 박스(#FCF8F0 · paper_note): 「지금 냉장고에 N가지」 + 얇은 선 태그(× 클릭 삭제) + 「전체 비우기」 신규(clearAllStock — fridge_items delete.eq(user_id) 후 상태 비움)\n· 직접 재료 입력 + 「넣기」: 얇은 선 검색 줄 폼(#fridge-add-form) — 기존 addStock 100% 연동(넣기 제출·Enter 모두, 중복/빈 입력 무시, 기한 자동 계산)\n· 기한 표시: 태그에 「N일 남음 / 내일까지 / 오늘까지 / 기한 지남」(+실온 표시) — 기한 없는 재료(달걀·현미유 등)는 날짜 없이 컴팩트. 임박(오늘~3일)·지남 재료는 얇은 한 줄 안내 + 결과 1번 줄 「기한 임박: ○○」 + 12/12 확정 규칙(가장 임박한 재료가 든 레시피를 맨 위로) 유지\n· 재료 고르기(INGREDIENTS): 1px 밑줄 분류 탭 4종(채소·단백질·유제품·곡물·양념) + 얇은 테두리 체크 칩 8개/탭 — 라이브 recipes 63개 실제 재료에서 분류별 빈도순 자동 산출(칩 추가/삭제 즉시 state.fridge·fridge_items 동기, 선택 표시는 같은 이름만)\n· 만들 수 있는 레시피: #F2EAE0 밀크 오트밀 띠 + 요약 한 줄(analyzeRecipe 실측 — 감자·애호박·달걀·당근·현미유 5가지에서 「바로 1가지 · 일부 겹침 37가지」로 시안과 동일) + 1px 선 인덱스 4줄(실제 icons/*.svg 50px · ✓ 바로 만들 수 있어요 / 부족: ○○ N개 · 분류·재료 N가지·N단계 · → · 클릭 시 상세 이동 · 상세 「← 냉장고로」)\n· 하단: 보관기간 안내 한 줄(보관기간 탭 링크) + 「전체 레시피 63가지 보기 →」(recipes 이동) + V2.1 풋터 4링크 + 고정 4탭 바(.v21-tabbar 공유, 유아식 레시피 활성) — 아래 여백 77px\n· 비로그인 게이트: V2.1 종이·노트 톤(#FCF8F0 · MY FRIDGE · 「로그인하고 내 냉장고를 저장해요」 · 로그인/회원가입 버튼 → 기존 로그인 모달)\n· 격리: `body.v21-fridge-page`(#screen-fridge)에서 옛 하늘 헤더·플로팅 바·서브칩만 숨김. 홈·유아식 레시피·보관기간·마이 키친·미니게임·궁금해요·/about·정적 /recipes/<id> 회귀 0. 기존 개인정보·계정 규칙 변경 없음\n· v201 캐럿·선택 방지 유지(냉장고 V2.1 크롬 caret 투명·user-select none / 입력창 글자 선택·입력 가능) · 디자인: 종이 #FAF6EE · 노트 #FCF8F0 · 밀크 오트밀 #F2EAE0 · 선 #E5DACB · 본문 #3E332C/#54463E · 잔글씨 #57483F · 테라코타 #93533A/#7E422C. 순검정·그림자·그라데이션·radius 4px 초과 0, 최소 글자 11.5px, 최소 대비 6.52:1\n\n검증\n· 로컬 74/74 PASS (work/nyamkong-v203/_nyamkong_v203_local_check.py · local_result.json): 390×844 @2x 게스트·로그인 시뮬 + 동작(칩 토글·분류 4탭·직접 입력·× 삭제·전체 비우기·기한 안내·상세 이동·서브탭·마이 키친·4탭·헤더 검색/메뉴/홈) + QA(최소 글자·대비·순검정·그림자·그라데이션·겹침·잘림 0) + 360/320 폭(칩 32개 잘림 0) + PC 1280 + 다른 화면 회귀 0\n· 라이브 43/43 PASS (work/nyamkong-v203/_nyamkong_v203_live_check.py · live_result.json): 2026-12-27 17:18 KST nyamkong.com v203 실측 — 모바일 390×844 @2x·320·PC 1280×800 @2x · 콘솔 오류 0 · 4xx/5xx 0 · 가로 넘침 0 · 순검정 0 · 대비 6.0:1 미만 0 · 칩 잘림 0 · 자산 5종 200(로컬 바이트 일치, HTML은 Cloudflare beacon 367B 차이만)\n· 라이브 캡처(downloads/nyamkong-v203-live/): 01_fridge_guest.png(비로그인 게이트) · 02_fridge_loggedin_sim.png(로그인 시뮬 — 재료 5가지·매칭 리스트·마이 키친 줄·직접 입력) · 03_pc_1280_fridge.png(PC 1280) · 04_fridge_loggedin_dates.png(기한 표시·임박 안내)\n· 개인정보 0건 — 공개 저장소·공개 사이트 정보만 적었어요. 실제 로그인 계정·실기기 저장 동작은 시뮬레이션(가짜 fridge_items 응답)으로 검증했고 실계정 확인은 사용자 폰에서 남아 있어요.",
+      "comments": []
+    },
     {
       "id": "nk-c1bb5384",
       "title": "냠콩 V2.1 유아식 레시피(목록·상세) 반영·배포·실측 (v200-editorial-recipes)",
@@ -867,5 +881,5 @@
       "comments": []
     }
   ],
-  "updatedAt": "2026-12-27T16:26:13+09:00"
+  "updatedAt": "2026-12-27T17:20:42+09:00"
 }
