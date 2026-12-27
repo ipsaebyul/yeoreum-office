@@ -16,7 +16,7 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="preconnect" href="https://www.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Gowun+Dodum&family=Jua&family=Noto+Sans+KR:wght@400;700;900&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="hub.css?v=20261225f">
+<link rel="stylesheet" href="hub.css?v=20261227a">
 <style>
   .office-shell {
     display: grid;
@@ -133,6 +133,7 @@
   .fl-pin-tag.stark { background: #E9F1FD; color: #355D96; }
   .fl-pin-tag.claude { background: #FFF1E6; color: #9C5328; }
   .fl-pin-tag.vision { background: #E6F5FF; color: #2C6791; }
+  .fl-pin-tag.pietro { background: #E5F3F9; color: #3D7289; }
   .fl-pin-tag.jh { background: #E9F6EB; color: #367343; }
   .fl-pin-av {
     width: 52px; height: 52px; border-radius: 50%;
@@ -204,13 +205,13 @@
     <div class="office-shell" id="officeShell">
       <aside class="fl-side" aria-label="층별 안내">
         <div class="fl-side-hdr">🏢 층별 안내</div>
-        <button type="button" class="fl-btn active" data-floor="5"><span class="fnum">5F</span><span>혜민님 · 비서실</span><span class="fsub">3</span></button>
-        <button type="button" class="fl-btn" data-floor="4"><span class="fnum">4F</span><span>냠콩 개발실</span><span class="fsub">3</span></button>
+        <button type="button" class="fl-btn active" data-floor="5"><span class="fnum">5F</span><span>혜민님 · 비서실</span><span class="fsub">4</span></button>
+        <button type="button" class="fl-btn" data-floor="4"><span class="fnum">4F</span><span>냠콩 개발실</span><span class="fsub">4</span></button>
         <button type="button" class="fl-btn" data-floor="3"><span class="fnum">3F</span><span>연못 제작실</span><span class="fsub">3</span></button>
         <button type="button" class="fl-btn" data-floor="2"><span class="fnum">2F</span><span>콘텐츠 · 이벤트</span><span class="fsub">상시</span></button>
         <button type="button" class="fl-btn" data-floor="1"><span class="fnum">1F</span><span>토론 · 라운지</span><span class="fsub">전체</span></button>
         <div class="fl-foot">
-          👑 혜민팀 5명 · 🪷 준형팀 3명<br>
+          👑 혜민팀 6명 · 🪷 준형팀 3명<br>
           각 층을 눌러 구경해 보세요 ✨
         </div>
       </aside>
@@ -218,7 +219,7 @@
       <section class="fl-stage" id="flStage">
         <div class="fl-stage-hdr">
           <h2 id="flTitle">5F 혜민님 · 비서실</h2>
-          <span class="fl-stage-pill" id="flPill">총괄 · 8인 체제</span>
+          <span class="fl-stage-pill" id="flPill">총괄 · 9인 체제</span>
         </div>
 
         <div class="fl-cards" id="flCards"></div>
@@ -243,11 +244,12 @@
       pins: [
         { name: "혜민님", label: "👑 혜민님", cls: "hm", emoji: "👑", x: 43, y: 45, usageKey: null, border: "#FFC7C0" },
         { name: "토르", label: "토르", cls: "tor", img: "assets/chars/tor.png", x: 60, y: 58, usageKey: "토르", border: "#C6E8D0" },
-        { name: "뮤즈", label: "뮤즈", cls: "muse", img: "assets/chars/muse.png", x: 79, y: 51, usageKey: "뮤즈", border: "#E1D4F5" }
+        { name: "뮤즈", label: "뮤즈", cls: "muse", img: "assets/chars/muse.png", x: 79, y: 51, usageKey: "뮤즈", border: "#E1D4F5" },
+        { name: "피에트로", label: "피에트로", cls: "pietro", img: "assets/chars/pietro.png?v=1", x: 64, y: 83, usageKey: "피에트로", border: "#C4DFEC" }
       ],
       cards: [
-        { tag: "done", tagLabel: "● DONE", sub: "비서실 공용", body: "클로드·비전 캐릭터 + 팀 구분 라이브", href: "assistants.html" },
-        { tag: "live", tagLabel: "● LIVE", sub: "사용량 연동", body: "혜민팀 5명 실시간 신호등 확인하기", href: "assistants.html" }
+        { tag: "done", tagLabel: "● DONE", sub: "비서실 공용", body: "클로드·비전·피에트로 캐릭터 + 팀 구분 라이브", href: "assistants.html" },
+        { tag: "live", tagLabel: "● LIVE", sub: "사용량 연동", body: "혜민팀 6명 실시간 신호등 확인하기", href: "assistants.html" }
       ]
     },
     "4": {
@@ -258,7 +260,8 @@
       pins: [
         { name: "스타크", label: "스타크", cls: "stark", img: "assets/chars/stark.png", x: 44, y: 52, usageKey: "스타크", border: "#C8DCF9" },
         { name: "클로드", label: "클로드", cls: "claude", img: "assets/chars/claude.png?v=2", x: 56, y: 45, usageKey: "클로드", border: "#F7D4BC" },
-        { name: "비전", label: "비전", cls: "vision", img: "assets/chars/vision.png?v=2", x: 73, y: 58, usageKey: "비전", border: "#BEE2F8" }
+        { name: "비전", label: "비전", cls: "vision", img: "assets/chars/vision.png?v=2", x: 73, y: 58, usageKey: "비전", border: "#BEE2F8" },
+        { name: "피에트로", label: "피에트로", cls: "pietro", img: "assets/chars/pietro.png?v=1", x: 60, y: 82, usageKey: "피에트로", border: "#C4DFEC" }
       ],
       cards: [
         { tag: "done", tagLabel: "● DONE", sub: "냠콩 보드", body: "v184·v185 관찰 노트 & 질문지 배포", href: "board.html?p=nyamkong" },
@@ -392,7 +395,7 @@
 
 <script src="js/hub-config.js?v=20261224i"></script>
 <script type="module" src="js/hub-auth.js?v=20261224i"></script>
-<script type="module" src="js/hub-floors.js?v=20261225d"></script>
-<script type="module" src="js/hub-search.js?v=20261225d"></script>
+<script type="module" src="js/hub-floors.js?v=20261227a"></script>
+<script type="module" src="js/hub-search.js?v=20261227a"></script>
 </body>
 </html>
