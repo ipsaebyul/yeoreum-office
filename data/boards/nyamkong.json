@@ -13,9 +13,23 @@
     "비전"
   ],
   "source": "냠콩 작업 보드",
-  "exported_at": "2026-12-29T01:00:29+09:00",
+  "exported_at": "2026-12-29T01:39:23+09:00",
   "updated": "2026-12-29",
   "cards": [
+    {
+      "id": "nk-9d23c7c0",
+      "title": "냠콩 궁금해요 03편 이유식 — 컬러 라인 2×2 4컷 + 4줄 확정 캡션 + skip 편 QNA_COMICS 추가 (v219-qna-ep03-colorline)",
+      "status": "완료",
+      "summary": "사용자 승인 03편 컬러 라인 4컷을 v219로 배포·실측 완료. v218이 일반화해 둔 QNA_COMICS에 skip(03편 이유식) 항목만 추가해, 03편 「이유식, 며칠 빼먹었는데 어떻게 하죠?」 상단에 2×2 컬러 라인 4컷(16:9 · 색연필 단색 획 테두리)과 확정 4줄 캡션(교보손글씨 · 연노랑 형광펜 · 4개 모두 두 줄)을 붙이고 확대 오버레이(× · Esc · 포커스 복원 · Tab 트랩)도 연결했습니다. 01·02편·04~08편·03편 원문은 회귀 0. 로컬 37/37 · 라이브 35/35 PASS, sha256 로컬=라이브 일치.",
+      "assignees": [
+        "토르"
+      ],
+      "updated": "2026-12-29",
+      "created": "2026-12-29",
+      "link": "https://nyamkong.com/?go=qna",
+      "note": "[토르] 사용자 승인 03편 컬러 라인 4컷(`downloads/nyamkong-qna-ep03-colorline-16x9/p1_skip_calendar · p2_skip_bowl_closeup · p3_skip_rest_day · p4_skip_fresh_spoon.png`)을 `v219-qna-ep03-colorline`으로 반영·커밋·배포·라이브 실측 완료 — 카드 `완료`.\n커밋·버전 (ipsaebyul/baby-meal-recipes main)\n· `5bb9e14` feat(v219): 궁금해요 03편 이유식 — 컬러 라인 2×2 4컷 + 4줄 확정 캡션 + skip 편 QNA_COMICS 추가 (기반 `0bb1823` v218 위 · `git fetch`로 origin/main 최신 확인 후)\n· 변경 8개 — 수정 app.js · index.html · style.css · sw.js / 추가 assets/qna_ep03_cl_p1~p4.webp (1000×562 WebP q88 · 52/47/60/60KB)\n· 라이브 버전 `v219-qna-ep03-colorline`: index.html data-version `baby-meal-v219-qna-ep03-colorline` · style.css·app.js·mykitchen.js `?v=219-qna-ep03-colorline` · storage.json `?v=219-qna-ep03-colorline` · sw.js CACHE `baby-meal-v219-qna-ep03-colorline` + ep03 4컷 프리캐시(ep01·ep02 8컷 유지 · 구 218 쿼리 참조 0)\n· 푸시 2026-12-29 01:34 KST → GitHub Pages 빌드 성공(run 52338055905 · 2026-12-29 01:35 KST) → nyamkong.com v219 실측 01:38 KST (자산 sha256 로컬=라이브 일치)\n1) 구현 — v218이 일반화해 둔 QNA_COMICS 구조 그대로 `skip` 항목만 추가 (01편 moment·02편 daycare 로직·CSS 무변경)\n· `QNA_COMICS.skip` — no `03` · label `03편 · 4컷 만화` · aria `03편 4컷 만화` · cuts 4(img·alt·cap·seed 101/220/330/440 — 공유 기하 QNA_CL_GEOM) · capLines 4 · capRot · breaks 4\n· 03편 이유식(skip) 원문 `QNA_DATA.skip` 13개 문자열 누락 0·순서 일치 — 제목「이유식, 며칠 빼먹었는데 어떻게 하죠?」·덱·인용구·여는 글(드롭캡 `이`, 두 문단)·01~03 소제목/본문·P.S.·`— 냠콩 매거진`·다음 이야기 04(분유는 잘 먹는데 이유식은 잘 안 먹어요)\n2) 03편 이유식 — 컬러 라인 2×2 4컷(16:9) + 4줄 캡션 + 크게 보기\n· 원본 `downloads/nyamkong-qna-ep03-colorline-16x9/p1_skip_calendar · p2_skip_bowl_closeup · p3_skip_rest_day · p4_skip_fresh_spoon.png`(1344×756) → `assets/qna_ep03_cl_p1~p4.webp`(1000×562 · q88 WebP)\n· 표지 머리 아래 2×2 그리드(342px · gap 7px · 셀 167.5×94.22 · ratio 1.778 · 16:9) · `object-fit: cover` + `mix-blend-mode: multiply` · 흔들린 둥근 사각 `clip-path: polygon(%)` · 다색 색연필 단색 획 6(코코아 #7A5A45 → 살구 #D98E72 → 세이지 #8A9A6B → 더스티 블루 #8D8FB8) + 안쪽 코코아 0.5 · 그라데이션 0 · 좌상단 1~4 태그 · `탭해서 크게 보기 ↗`\n· 바로 아래 4줄 캡션(교보손글씨 14px/21.3px #6A5445 · 번호 1.~4. #7E422C · 연노랑 형광펜 #FFE08E stroke 8 opacity .6 · 행별 회전 ±0.3°) — 확정 원문 토씨 그대로, 4개 모두 문장/쉼표 경계 두 줄(줄 나눔 [2,2,2,2] · 이어 붙이면 cap 과 글자 그대로):\n  1. `며칠 못 챙겨 준 게 자꾸 걸려서,` / `엄마 마음이 괜히 조급해졌어.`\n  2. `잠깐 쉬었다고, 우리가 함께 연습한 날들이` / `사라지는 건 아니겠지.`\n  3. `하루쯤 계획대로 안 흘러가도 괜찮아.` / `오늘 우리 둘 다 편했으니까.`\n  4. `천천히 다시 시작하면 돼.` / `너만의 속도로 가도 충분하니까.`\n· 확대 오버레이(`#qna-4cut-modal` · `.q4m`) — `03편 · 4컷 만화` · ep03 4컷(프레임 330×185 ×4 세로) · 같은 캡션 4개(4개 모두 `<br>` 줄바꿈) · 줄마다 형광펜 스와시(픽셀 실측 캡션2 0.387/0.613 · 캡션3 0.438/0.562) · `× 닫기` · `Esc` · PC 바깥 탭 · 누른 컷으로 스크롤(scrollTop 277) · 포커스 복원 · Tab 트랩\n검증 · 로컬 37/37 PASS (`work/nyamkong-v219/_v219_local_check.py` · `local_result.json`) — 정적(버전·ep03 webp 4·QNA_COMICS 3편·캡션·원문·변경 범위 8개) + 390(01편 회귀 → 02편 회귀 → 03편 4컷 167.5×94.22·캡션 [2,2,2,2]·원문 13문자열·드롭캡·QA·오버레이 열기/×/Esc/Tab·형광펜 픽셀 실측·칩 04·08·다음 카드 08→01→02→03) · 320(셀 139×78.2·오버레이 284×159.2) · 1280(앱 560·셀 252.5×142·시트 560·프레임 500×280.3·캡션 19px·배경 탭 닫기)\n· 라이브 35/35 PASS (`work/nyamkong-v219/_nyamkong_v219_live_check.py` · `live_result.json`) — nyamkong.com 실측 (Cloudflare `/cdn-cgi/rum` 비콘만 제외 · 콘솔 0 · 4xx 0 · 쓰기 0) · 자산 sha256 로컬=라이브 일치: index.html 5dbcaefa7b7a · style.css d7c05de2cf93 · app.js 8e7788f3b96b · mykitchen.js 114cc1efe9c1 · sw.js 1d69066a6bc0 · ep03 cl_p1 8e82de540ee6 · p2 543914290f28 · p3 a34d5d550aa9 · p4 3e1d6edef6e2 · ep02 cl 4컷·ep01 cl 4컷 그대로 · 픽셀 순검정 0(첫 화면 780×1688 · 전체 780×4002 · 오버레이 · 02편 회귀 · PC 1280×900) · QA(글자 ≥11.5px · 최소 대비 6.57:1 · 순검정 0 · 그림자 0 · 그라데이션 0 · radius>4 0 · 잘림 0 · 가로 넘침 0) · 첫 화면(844px)에 4번 캡션 하단 701.1 → 드롭캡 문단 738.1 시작\n· 라이브 캡처 `downloads/nyamkong-v219-live/`: `01_ep03_live_390_top.png` · `02_ep03_modal_live_390.png` · `03_ep02_regression_live_390.png` (+ `01b_ep03_live_390_full.png` · `04_ep03_live_1280.png`) (+ 로컬 미리보기 `downloads/nyamkong-v219-preview/` 01~05)\n· 개인정보 0건 — 공개 저장소·공개 사이트 정보만 적었어요.",
+      "comments": []
+    },
     {
       "id": "nk-7b9390b8",
       "title": "냠콩 궁금해요 02편 어린이집 입소 — 컬러 라인 2×2 4컷 + 4줄 확정 캡션 + QNA_COMICS 일반화 (v218-qna-ep02-colorline)",
@@ -1459,5 +1473,5 @@
       "comments": []
     }
   ],
-  "updatedAt": "2026-12-29T01:00:29+09:00"
+  "updatedAt": "2026-12-29T01:39:23+09:00"
 }
