@@ -13,9 +13,23 @@
     "비전"
   ],
   "source": "냠콩 작업 보드",
-  "exported_at": "2026-12-28T10:04:13+09:00",
+  "exported_at": "2026-12-28T10:33:08+09:00",
   "updated": "2026-12-28",
   "cards": [
+    {
+      "id": "nk-081f3081",
+      "title": "냠콩 상단 냠콩 로고 클릭 → 홈 이동(홈에서는 맨 위로) + 궁금해요 4탭 바 아이콘 순검정 채움 수정·배너 마스킹 테이프 여백 통일 (v212-logo-home-link)",
+      "status": "완료",
+      "summary": "홈 마스트 냠콩 lockup을 버튼으로, 서브 6화면 냠콩 마크 44×44는 그대로 홈으로(홈이면 부드럽게 맨 위). 궁금해요(v21q) 4탭 바 .v21-i 아이콘이 svg 기본 fill #000으로 검게 채워지던 원인을 공유 .v21-tabbar .nx-tab .v21-i 규칙으로 수정(비활성 #57483F · 활성 #3E332C · 순검정 0). 궁금해요·냉장고·보관기간 테이프 위 여백 17.79px. 로컬 55/55 · 라이브 39/39 PASS.",
+      "assignees": [
+        "토르"
+      ],
+      "updated": "2026-12-28",
+      "created": "2026-12-28",
+      "link": "https://nyamkong.com/",
+      "note": "[토르] 사용자 요청 \"상단 냠콩 누르면 홈화면 돌아가게\" + 사용자 아이폰 캡처 지적 \"하단메뉴가 까만색으로 떠 / 의도했어?\" + \"마스킹테이프도 떼어줘\"를 `v212-logo-home-link`로 반영·배포·실측 완료 — 카드 `완료`.\n\n커밋·버전 (ipsaebyul/baby-meal-recipes main)\n· `4af85c1` v212-logo-home-link (기반 `3af0384` — 스타크 신규 레시피 5개·about 문구 정리 포함 최신 main 위) — index.html · style.css · app.js · sw.js 4개 파일만 (새 에셋 0 · 레시피/에셋 무변경)\n· 라이브 버전 `v212-logo-home-link`: index.html data-version `baby-meal-v212-logo-home-link` · style.css·app.js·mykitchen.js `?v=212-logo-home-link` · storage.json `?v=212-logo-home-link` · sw.js CACHE `baby-meal-v212-logo-home-link`\n· 푸시 2026-12-28 10:26 KST → GitHub Pages 빌드 성공(run 52202252500 · built 10:27 KST) → nyamkong.com v212 확인(Cloudflare 캐시 갱신 10:28 KST · 자산 sha256 로컬=라이브 일치)\n\n1) 상단 냠콩 로고/브랜드 → 홈 이동\n· 홈 마스트: `.v21-mast__brand` 안 lockup(nyamkong_lockup_v2.png 501×216 · 42px)을 `<button type=\"button\" class=\"v21-mast__home\" id=\"v21-home-logo\" aria-label=\"냠콩 홈으로 이동\">` 버튼으로 감쌈 — 97.4×44 터치 · cursor pointer · focus-visible · 헤더 79.8px·중앙 정렬·크기 그대로(1px 변화 0).\n· 서브 슬림 헤더 6곳(유아식 레시피 · 우리집 냉장고 · 보관기간 · 궁금해요 · 미니게임 · 마이페이지)의 냠콩 마크 44×44 — 누르면 홈(기존 연결 유지) · aria-label \"냠콩 홈으로 이동\" 통일 · 레시피 화면에만 빠져 있던 cursor: pointer 보완.\n· `goHomeFromLogo` 공통 동선: 다른 화면이면 showScreen('home')(맨 위) · 이미 홈 화면이면 `window.scrollTo({top:0, behavior:'smooth'})` — 리로드·history push 없음(prefers-reduced-motion이면 auto).\n· 정적 페이지는 이미 홈 링크: about.html·privacy.html `<a class=\"brand\" href=\"./\">` · recipes/*.html 69개 `<a class=\"rp-brand\" href=\"../\">` — 변경 없음.\n\n2) 궁금해요 하단 4탭 바 아이콘이 꽉 찬 검정으로 보이던 문제 수정\n· 원인: `#screen-qna`(.v21q)만 아이콘 기본 규칙이 `.v21q-i`(헤더 아이콘)에만 있고 탭 바의 `.v21-i`가 없어, svg 기본값(fill #000 · stroke none)으로 떨어져 4탭 아이콘이 꽉 찬 검정으로 렌더됨.\n· 수정: `.v21-tabbar .nx-tab .v21-i { stroke: currentColor; fill: none; stroke-width: 1.25; stroke-linecap: round; stroke-linejoin: round; }` 공유 규칙 추가 → 홈 · 레시피 · 레시피 상세 · 냉장고 · 보관기간 · 궁금해요 · 미니게임 · 마이페이지 8개 4탭 바 모두 가는 선 아이콘.\n· 색(전 화면 통일 · V2.1 팔레트 토큰 그대로): 비활성 rgb(87,72,63) #57483F 따뜻한 갈색(--v21-muted) · 활성 rgb(62,51,44) #3E332C 따뜻한 에스프레소(--v21-ink) · 활성 밑줄 #93533A. Playwright getComputedStyle(fill·stroke·color) 전수 검사에서 rgb(0,0,0) 0건.\n\n3) 서브 배너 마스킹 테이프 위 여백 통일\n· 궁금해요 · 냉장고 · 보관기간 hero padding-top 9px → 26px: 서브탭 구분선 ↔ 테이프 실측 0.79px → 17.79px (홈 V2.1 17.79px과 같은 리듬). 레시피는 15.79px(16px) 그대로 · 헤더 높이(홈 79.8 / 서브 56) 불변.\n\n검증\n· 로컬 55/55 PASS (`work/nyamkong-v212/_nyamkong_v212_local_check.py` · `local_result.json` · `local_run.log`) — 390×844@2x 7화면 + 360/320 + PC 1280×800 · 4탭 바 아이콘 전수 · 홈 마스트 로고 버튼 · 서브 6화면 클릭/키보드(Enter·Space) → 홈 · 홈 스크롤 500 → 부드럽게 맨 위 · 테이프 여백 · QA · 넘침 0 · 콘솔/4xx 0\n· 라이브 39/39 PASS (`work/nyamkong-v212/_nyamkong_v212_live_check.py` · `live_result.json` · `live_run.log`) — 2026-12-28 10:28~10:31 KST nyamkong.com v212 실측 · 자산 sha256 로컬=라이브 일치 · 서버 쓰기 0\n· 라이브 캡처 `downloads/nyamkong-v212-live/`: `01_qna_tabbar_BEFORE_live_v211_bottom.png` · `01_qna_BEFORE_live_v211_full.png`(수정 전 v211 검은 아이콘) · `02_qna_390_top_AFTER_v212_live.png`(테이프 여백) · `03_qna_390_bottom_tabbar_AFTER_v212_live.png`(수정 후 4탭 바) · `04_qna_390_full_AFTER_v212_live.png` · `05_home_390_AFTER_v212_live.png` · `06_fridge_390_top_AFTER_v212_live.png` · `07_storage_390_top_AFTER_v212_live.png` · `08_recipes_390_top_AFTER_v212_live.png` · `09_pc1280_home_AFTER_v212_live.png` · `10_pc1280_qna_AFTER_v212_live.png`\n· 개인정보 0건 — 공개 저장소·공개 사이트 정보만 적었어요.",
+      "comments": []
+    },
     {
       "id": "nk-9f95cca4",
       "title": "쿠팡파트너스 미연결 재료 (12/28)",
@@ -1232,5 +1246,5 @@
       "comments": []
     }
   ],
-  "updatedAt": "2026-12-28T03:14:21+09:00"
+  "updatedAt": "2026-12-28T10:33:08+09:00"
 }
