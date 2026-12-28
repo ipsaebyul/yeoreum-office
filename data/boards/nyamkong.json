@@ -13,9 +13,23 @@
     "비전"
   ],
   "source": "냠콩 작업 보드",
-  "exported_at": "2026-12-28T11:19:23+09:00",
+  "exported_at": "2026-12-28T12:42:37+09:00",
   "updated": "2026-12-28",
   "cards": [
+    {
+      "id": "nk-da8930bd",
+      "title": "냠콩 궁금해요 「엄마, 괜찮아요」 냠콩 매거진 — A안 표지·목차(라인 아이콘·수채화 스팟) + D안 편지형 속지 뷰(8편 전부 원문·보관함 2편 연결) (v214-qna-magazine)",
+      "status": "완료",
+      "summary": "사용자 승인 후 v214 배포·실측 완료. 궁금해요 전체 글을 A안 표지(전면 16:9 창가 그림·매스트헤드·8편 목차+테라코타 라인 아이콘·SPREAD PREVIEW)로, 글 클릭 시 D안 편지형 속지(드롭캡·구분선 인용구·P.S. 수채화 스팟·이전/다음 편지·다른 고민 7편·Esc/목차로 포커스 복귀)로 개편했습니다. 8편과 보관함 2편까지 원문 그대로 바인딩. 로컬 74/74 · 라이브 26/26 PASS, sha256 로컬=라이브 일치.",
+      "assignees": [
+        "토르"
+      ],
+      "updated": "2026-12-28",
+      "created": "2026-12-28",
+      "link": "https://nyamkong.com/",
+      "note": "[토르] 사용자 승인(`🚀 A안 표지 + D안 속지 (아이콘 포함, 추천)`) 후 로컬 시안을 커밋·배포·라이브 실측 완료 — 카드 `완료`.\n\n커밋·버전 (ipsaebyul/baby-meal-recipes main)\n· `35db453` feat(v214): 궁금해요 「엄마, 괜찮아요」 냠콩 매거진 — A안 표지·목차 + D안 편지형 속지(아이콘·수채화 스팟) (기반 `38c1746` 위 · 원격 앞섬 0)\n· 변경 6개 — index.html · style.css · app.js · sw.js + assets/spot_mug_flower.webp(34KB · 333×440 RGBA) · assets/spot_teacup_leaf.webp(36KB · 328×420 RGBA) (승인 시안 PNG 2종을 webp로 최적화)\n· 라이브 버전 `v214-qna-magazine`: index.html data-version `baby-meal-v214-qna-magazine` · style.css·app.js·mykitchen.js `?v=214-qna-magazine` · storage.json `?v=214-qna-magazine` · sw.js CACHE `baby-meal-v214-qna-magazine` + 수채화 스팟 2종 프리캐시\n· 웹폰트 Cormorant Garamond 이탤릭 500(1,500) 추가\n· 푸시 2026-12-28 12:39 KST → GitHub Pages 빌드 성공(run 52218406623 · deployed 12:39:48 KST) → nyamkong.com v214 실측 12:41 KST (자산 sha256 로컬=라이브 일치)\n\n1) `#qna-all` A안 표지·목차 (승인 시안 01_mag_A_with_icons.png)\n· 상단 창가 그림 `home_hero_qna.webp`를 프레임·마스킹 테이프 없이 전면 16:9(390×219.5 · 크롭 0)로 배치\n· 종이 위에 바로: `냠콩 매거진 · 고민 나눔` / `Vol. 04 · 겨울밤` / 46px 명조 `엄마, 괜찮아요.` + 부제 + `엄마 마음 보관함 · 지난 고민 2편 →`(`#qna-archive-entry`) · `01 — 08`\n· `이번 주의 고민 8편 · CONTENTS` 목차: Cormorant 이탤릭 번호 01~08 + 제목 + 카테고리 + 단일 톤 `#93533A` 라인 아이콘 21px(새싹·배낭·달력·젖병/숟가락·밥그릇·별·잎사귀·주먹밥) · 01·02 NEW 배지(기존 14일/읽으면 해제 규칙 유지)\n· `SPREAD PREVIEW 01 / 08`(#FCF8F0 띠): 01편 리드 3문장 + `spot_mug_flower` 수채화 스팟 96px + `속지에서 이어 읽기 →`\n· 꼬리 유지: 1:1 비공개 의견함(`#qna-feedback-entry`) · `혼자 버티지 않아도 돼요` 앞 찻잔 아이콘 20px · `마음 상담전화 109` · 참고 문구 · 풋터 · 하단 5탭 바(궁금해요 활성 · 순검정 0)\n\n2) 글 클릭 → D안 편지형 속지 뷰 (`#qna-letter`, 승인 시안 02_mag_D_with_icons.png)\n· 목차 01~08 행이나 `속지에서 이어 읽기 →` 클릭 → 아코디언 대신 전용 속지 뷰(상단 56px 헤더·서브탭·하단 5탭 바 유지 · 부드러운 등장 · 맨 위로 스크롤 · 포커스 `← 이번 호 목차로`)\n· 구성: `01 엄마 마음 NEW` / `01 / 08` · 제목 · 한 줄 위로(교보손글씨) · 테라코타 드롭캡(리드 첫 글자 46px) · 리드 · 잎사귀·별·잎사귀 구분선 + 가운데 인용구(글별 lead 원문 핵심 문장 · 없으면 첫 문장 폴백) · 본문 포인트 전부(원문 그대로) · `P.S.` 팁 + 오른쪽 `spot_teacup_leaf` 스팟 60px · 109 도움 상자(moment) · 참고 note(raft) · `— 냠콩 매거진`\n· `← 이전 편지` / `다음 편지 →` (각 아이콘 18px · 01←08 · 08→01 순환) · `다른 고민 7편 보기`(번호·제목·아이콘 17px · 클릭 즉시 전환)\n· 8편 전부 실제 QNA_DATA 원문 바인딩(제목·deck·lead·points·tip·help·note 누락/오타 0) — deck·quote 필드 추가, quote는 10편 모두 lead 원문 부분 문자열\n· 보관함 `엄마 마음 보관함` 지난 고민 2편(spoon·play) 카드도 같은 속지 뷰(보관함 범위: `← 보관함으로` · `보관함` · 이전/다음 서로 · `보관함 다른 고민 1편 보기`)로 연결\n· 접근성: Esc·뒤로가기·`← 이번 호 목차로` 복귀 시 원래 눌렀던 목차 행(또는 미리보기 링크·보관함 카드)으로 포커스 복귀 + 표지 스크롤 위치 복원 · Tab 순서 정상(숨긴 표지로 새지 않음) · 서브탭 전환/`?go=qna-note`/홈 「엄마 마음」 동선 유지\n\n검증\n· 로컬 74/74 PASS (`work/nyamkong-v214/_v214_local_check.py` · `local_result.json` · `local_run.log`) — 정적(버전·마크업·deck/quote 원문 대조·CSS·변경 범위) + 390×844@2x 표지/속지 QA·헤더 hitbox 0px·5탭 + 8편 전수 바인딩 + 보관함 2편 + NEW 배지 + 서브탭 + 내비 회귀 + 320px + PC 1280px + 다른 화면 6종 회귀\n· 라이브 26/26 PASS (`work/nyamkong-v214/_nyamkong_v214_live_check.py` · `live_result.json` · `live_run.log`) — nyamkong.com v214 실측\n  · 자산 sha256 로컬=라이브 일치: index.html 17114e72678e · style.css d38cef8a0385 · app.js e7a2b7af8b4d · mykitchen.js 114cc1efe9c1 · sw.js c050d0eef45a · spot_mug_flower.webp ec574a03a04b · spot_teacup_leaf.webp 3b53f3ad4660\n  · 390 표지: 창가 그림 390×219.5(16:9) · 목차 8행 아이콘 21×21 rgb(147,83,58) · 미리보기 스팟 96px(333) · QA(글자 ≥11.5px · 최소 대비 7.21:1 · 순검정 rgb(0,0,0) 0건 · 그림자 0 · 그라데이션 0 · radius>4 0 · 잘림 0) · 가로 넘침 0 · 헤더 56px hitbox 겹침 0px · 5탭 궁금해요 활성\n  · 390 속지 01: 드롭캡 `낳` 46px · 인용구 · 포인트 4개 원문 일치 · P.S. · 109 상자 · 다음 02 · 이전 08 순환 · 목록 05 전환 · `← 이번 호 목차로` 복귀(포커스 moment · 스크롤 120→120) · 8편 전수 정확 · QA PASS\n  · 390 보관함 2편 archive 속지 · 관찰 노트 서브탭 정상 · 320px/PC 1280px QA·넘침 0 · 콘솔/4xx/5xx 0 · 서버 쓰기 0\n· 라이브 캡처 `downloads/nyamkong-v214-live/`: `01_qna_cover_A_live_390.png` · `02_qna_letter_D_01_live_390.png` · `03_qna_cover_A_live_390_full.png` · `04_qna_pc1280_live.png` (+ `06_qna_cover_A_live_320.png` · `07_qna_letter_D_01_live_pc1280.png`) · 로컬 미리보기 `downloads/nyamkong-v214-preview/`\n· 개인정보 0건 — 공개 저장소·공개 사이트 정보만 적었어요.",
+      "comments": []
+    },
     {
       "id": "nk-ca7a3f8d",
       "title": "냠콩 마이페이지 믹스 A(세이지 수첩·크림 3칸·피치 한 줄·접힘 아코디언) + 전 화면 하단 5탭 바(마이 활성) + 상단 헤더 중복 아이콘 제거·hitbox 겹침 0 (v213-mypage-mixA-5tab)",
@@ -1294,5 +1308,5 @@
       "comments": []
     }
   ],
-  "updatedAt": "2026-12-28T11:19:23+09:00"
+  "updatedAt": "2026-12-28T12:42:37+09:00"
 }
