@@ -13,9 +13,23 @@
     "비전"
   ],
   "source": "냠콩 작업 보드",
-  "exported_at": "2026-12-29T01:39:23+09:00",
+  "exported_at": "2026-12-29T06:57:12+09:00",
   "updated": "2026-12-29",
   "cards": [
+    {
+      "id": "nk-93709a11",
+      "title": "냠콩 궁금해요 02~04편 피에트로 정렬 v2 4컷 — 02·03편 교체 + 04편 formula 2×2 4컷 + 확정 캡션 (v220-qna-ep02-04-pietro-v2)",
+      "status": "완료",
+      "summary": "사용자 승인 피에트로 정렬 v2 원본 12컷을 v220으로 한 번에 배포·실측 완료. 02편(어린이집)·03편(이유식) 4컷을 v2로 교체하고 04편 「분유는 잘 먹는데 이유식은 잘 안 먹어요」에 새 2×2 컬러 라인 4컷(16:9 · 색연필 단색 획 테두리)과 확정 4줄 캡션(교보손글씨 · 연노랑 형광펜 · 4개 모두 두 줄)을 붙여 QNA_COMICS에 formula를 추가했습니다. 확대 오버레이(× · Esc · 포커스 복원 · Tab 트랩)도 연결. 01편은 무변경, 05~08편 4컷 없음 유지, 04편 원문 12문자열 누락 0. 로컬 40/40 · 라이브 36/36 PASS, sha256 로컬=라이브 21파일 일치.",
+      "assignees": [
+        "토르"
+      ],
+      "updated": "2026-12-29",
+      "created": "2026-12-29",
+      "link": "https://nyamkong.com/?go=qna",
+      "note": "[토르] 사용자 승인 피에트로 정렬 v2 원본 12컷을 `v220-qna-ep02-04-pietro-v2`으로 한 번에 반영·커밋·배포·라이브 실측 완료 — 카드 `완료`.\n커밋·버전 (ipsaebyul/baby-meal-recipes main)\n· `cdfdf2b` feat(v220): 궁금해요 02~04편 피에트로 정렬 v2 4컷 — 02·03편 교체 + 04편 formula 2×2 4컷 + 확정 캡션 + QNA_COMICS 추가 (기반 `5bb9e14` v219 · `git fetch`로 origin/main 일치 확인 후)\n· 변경 16개 — 수정 app.js · index.html · style.css · sw.js · assets/qna_ep02_cl_p1~p4.webp(교체) · assets/qna_ep03_cl_p1~p4.webp(교체) / 추가 assets/qna_ep04_cl_p1~p4.webp\n· 01편(moment) WebP·로직 무변경 (ep01 4컷 sha256 라이브=로컬 그대로 89b7a32645b5 · 9b94180e3479 · 3574c029b0b7 · 437c3f6bd92e)\n· 라이브 버전 `v220-qna-ep02-04-pietro-v2`: index.html data-version `baby-meal-v220-qna-ep02-04-pietro-v2` · style.css·app.js·mykitchen.js `?v=220-qna-ep02-04-pietro-v2` · storage.json `?v=220-qna-ep02-04-pietro-v2` · sw.js CACHE `baby-meal-v220-qna-ep02-04-pietro-v2` + ep04 4컷 프리캐시(ep01~03 12컷 유지 · 구 219 쿼리 참조 0)\n· 푸시 2026-12-29 06:53 KST → GitHub Pages 빌드 성공(run 52393549207 · 2026-12-29 06:54 KST) → nyamkong.com v220 실측 06:55 KST (자산 sha256 로컬=라이브 21파일 100% 일치)\n1) 구현 — v218·v219가 일반화해 둔 QNA_COMICS 구조 그대로 `formula` 항목만 추가 (01~03편 캡션·본문·줄 나눔·CSS 무변경)\n· 02편(daycare)·03편(skip) 4컷 WebP 8장을 피에트로 정렬 v2 원본(`downloads/nyamkong-qna-ep02-v2-pietro-aligned/` · `…ep03-v2-pietro-aligned/` 1344×756 PNG)으로 교체 (1000×562 WebP q88 · 63/52/56/57KB · 52/38/48/53KB)\n· v2 그림에 맞춰 02편 2컷(이름표·창가)·03편 2컷(분유병·소파)의 alt 문구만 실제 그림과 맞게 최신화 (캡션 토씨·capLines·breaks 변화 0)\n· 04편(formula) 신규 — 원본 `downloads/nyamkong-qna-ep04-v2-pietro-aligned/` p1_formula_turnaway · p2_formula_bottle_spoon_closeup · p3_formula_one_bite · p4_formula_tomorrow (1344×756) → `assets/qna_ep04_cl_p1~p4.webp` (1000×562 WebP q88 · 58/34/65/56KB)\n· `QNA_COMICS.formula` — no `04` · label `04편 · 4컷 만화` · aria `04편 4컷 만화` · cuts 4(img·alt 4개 새로 작성·cap·seed 101/220/330/440 — 공유 기하 QNA_CL_GEOM) · capLines 4 · capRot · breaks 4\n· 확정 캡션 4줄 토씨 그대로 · 4개 모두 문장/쉼표 경계 두 줄(줄 나눔 [2,2,2,2] · 이어 붙이면 cap 과 글자 그대로):\n  1. `분유는 잘 먹길래 괜찮을 줄 알았는데,` / `네가 고개를 돌리니 엄마가 조금 시무룩해졌어.`\n  2. `맛도, 느낌도, 삼키는 법도 다 낯설겠지.` / `네가 처음 만나는 세상이니까.`\n  3. `오늘 한 숟가락으로 끝나도 괜찮아.` / `처음 맛본 용기만으로 충분하니까.`\n  4. `조급해하지 않을게.` / `내일 같은 반찬, 웃으면서 다시 만나자.`\n· 확대 오버레이(`#qna-4cut-modal` · `.q4m`) — `04편 · 4컷 만화` · ep04 4컷(프레임 330×185 ×4 세로) · 같은 캡션 4개(4개 모두 `<br>` 줄바꿈) · 줄마다 형광펜 스와시(픽셀 실측 캡션2 0.400/0.600 · 캡션3 0.424/0.576) · `× 닫기` · `Esc` · PC 바깥 탭 · 누른 컷으로 스크롤(scrollTop 277) · 포커스 복원 · Tab 트랩\n2) 04편 원문 — `QNA_DATA.formula` 12개 문자열 누락 0·순서 일치: 제목「분유는 잘 먹는데 이유식은 잘 안 먹어요」·덱·인용구(두 줄)·여는 글(드롭캡 `분`·한 문단「분유는 잘 먹길래 이유식도 수월할 줄 알았는데, 입을 닫으면 내가 뭘 잘못하나 싶죠.」)·01~03 소제목/본문·P.S.·`— 냠콩 매거진`·다음 이야기 05(열심히 만드는데 아기가 너무 안 먹어요)\n검증 · 로컬 40/40 PASS (`work/nyamkong-v220/_v220_local_check.py` · `local_result.json`) — 정적(버전·v2 WebP 12장·교체 확인·QNA_COMICS 4편·캡션·원문·변경 범위 16개) + 390(01편 회귀 → 02편 v2 → 03편 v2 → 04편 신규 4컷 167.5×94.22·캡션 [2,2,2,2]·원문 12문자열·드롭캡·QA·오버레이 열기/×/Esc/Tab·형광펜 픽셀 실측·칩 05·08·다음 카드 08→01→02→03→04) · 320(셀 139×78.2·오버레이 284×159.2) · 1280(앱 560·셀 252.5×142·시트 560·프레임 500×280.3·캡션 19px·배경 탭 닫기)\n· 라이브 36/36 PASS (`work/nyamkong-v220/_nyamkong_v220_live_check.py` · `live_result.json`) — nyamkong.com 실측 (Cloudflare `/cdn-cgi/rum` 비콘만 제외 · 콘솔 0 · 4xx 0 · 쓰기 0) · 자산 sha256 로컬=라이브 21파일 일치: index.html 9bee7838e9e2 · style.css 825fc3ef3911 · app.js 4a6b8d06dcac · mykitchen.js 114cc1efe9c1 · sw.js 5e48d3371297 · ep02 cl_p1 b92f900ece81 · p2 158507d421ee · p3 6cf9f0a42d3c · p4 9b199a990f93 · ep03 cl_p1 59d520136b5f · p2 cf4784a68c0d · p3 c92449ac827e · p4 4e5bc51fae73 · ep04 cl_p1 44c3c2f6bb94 · p2 fb90f09bcf69 · p3 2514df4c7928 · p4 a83f8e304a8e · ep01 cl 4컷 그대로\n· 픽셀 순검정 0(02편 780×1688 · 03편 780×1688 · 04편 첫 화면 780×1688 · 전체 780×3818 · 오버레이 · PC 1280×900) · QA(글자 ≥11.5px · 최소 대비 6.57:1 · 순검정 0 · 그림자 0 · 그라데이션 0 · radius>4 0 · 잘림 0 · 가로 넘침 0) · 04편 첫 화면(844px)에 4번 캡션 하단 701.1 → 드롭캡 문단 738.1 시작\n· 라이브 캡처 `downloads/nyamkong-v220-live/`: `01_ep02_v2_live_390.png` · `02_ep03_v2_live_390.png` · `03_ep04_v2_live_390.png` · `04_ep04_modal_live_390.png` (+ `03b_ep04_full_live_390.png` · `05_ep04_live_1280.png`) (+ 로컬 미리보기 `downloads/nyamkong-v220-preview/` 01~06)\n· 개인정보 0건 — 공개 저장소·공개 사이트 정보만 적었어요.",
+      "comments": []
+    },
     {
       "id": "nk-9d23c7c0",
       "title": "냠콩 궁금해요 03편 이유식 — 컬러 라인 2×2 4컷 + 4줄 확정 캡션 + skip 편 QNA_COMICS 추가 (v219-qna-ep03-colorline)",
@@ -1473,5 +1487,5 @@
       "comments": []
     }
   ],
-  "updatedAt": "2026-12-29T01:39:23+09:00"
+  "updatedAt": "2026-12-29T06:57:12+09:00"
 }
