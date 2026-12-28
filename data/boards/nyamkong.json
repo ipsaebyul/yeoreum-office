@@ -13,9 +13,23 @@
     "비전"
   ],
   "source": "냠콩 작업 보드",
-  "exported_at": "2026-12-29T07:28:13+09:00",
+  "exported_at": "2026-12-29T08:04:42+09:00",
   "updated": "2026-12-29",
   "cards": [
+    {
+      "id": "nk-164e57fb",
+      "title": "냠콩 궁금해요 06편 단맛 — 컬러 라인 2×2 4컷 + 확정 캡션 + 목차 랜덤 후보 6편 (v222-qna-ep06-colorline)",
+      "status": "완료",
+      "summary": "사용자 승인 06편(sweet 「좋아하는 것만 먹고 금방 질려해요」) 컬러 라인 2×2 4컷과 확정 캡션을 v222로 배포·실측 완료. assets/qna_ep06_cl_p1~p4.webp(1000×562 WebP q88)와 QNA_COMICS.sweet을 추가해 목차 표지 랜덤 대표 후보(01~06편 6개)에 06편이 자동 포함되고, 06편 본문에 2×2 4컷·2줄 호흡 캡션 4줄·크게 보기 오버레이가 붙었습니다. 01~05편 무변경·07~08편 4컷 없음·QNA_DATA.sweet 원문 누락 0. 로컬 50/50 · 라이브 25/25 PASS, sha256 로컬=라이브 29파일 일치.",
+      "assignees": [
+        "토르"
+      ],
+      "updated": "2026-12-29",
+      "created": "2026-12-29",
+      "link": "https://nyamkong.com/?go=qna",
+      "note": "[토르] 사용자 승인 06편(sweet · 「좋아하는 것만 먹고 금방 질려해요」) 컬러 라인 2×2 4컷을 `v222-qna-ep06-colorline`으로 반영·커밋·배포·라이브 실측 완료 — 카드 `완료`.\n커밋·버전 (ipsaebyul/baby-meal-recipes main)\n· `2a01828` feat(v222): 궁금해요 06편 단맛 — 컬러 라인 2×2 4컷 + 확정 캡션 (기반 `9f524b4` v221)\n· 변경 8개 — 수정 index.html · style.css · app.js · sw.js / 추가 assets/qna_ep06_cl_p1~p4.webp (ep01~05 자산 20장 sha256 HEAD 와 바이트 동일 · 다른 화면 무변경)\n· 라이브 버전 `v222-qna-ep06-colorline`: index.html data-version `baby-meal-v222-qna-ep06-colorline` · style.css·app.js·mykitchen.js `?v=222-qna-ep06-colorline` · storage.json `?v=222-qna-ep06-colorline` · sw.js CACHE `baby-meal-v222-qna-ep06-colorline` + ep06 4컷 프리캐시(ep01~05 20컷 유지 · 구 221 쿼리 참조 0)\n· 푸시 2026-12-29 08:00 KST → GitHub Pages 빌드 성공(run 52404264351 · 2026-12-29 08:01 KST) → nyamkong.com v222 실측 08:03 KST (자산 sha256 로컬=라이브 29파일 100% 일치)\n1) 06편(sweet) 4컷 — 「좋아하는 것만 먹고 금방 질려해요」\n· 원본 `downloads/nyamkong-qna-ep06-colorline-16x9/` p1_sweet_refuse_new · p2_sweet_toy_explore · p3_sweet_cooking_closeup · p4_sweet_challenge_success (1344×756) → `assets/qna_ep06_cl_p1~p4.webp` (1000×562 WebP q88 · 56/38/53/51KB · 원본 대비 평균 오차 1.4~1.6)\n· `QNA_COMICS.sweet` — no `06` · label `06편 · 4컷 만화` · aria `06편 4컷 만화` · 공유 기하 QNA_CL_GEOM · alt 4개 실제 그림대로 새로 작성 · seed 101/220/330/440\n· 확정 캡션 4줄 토씨 그대로(줄 나눔 [2,2,2,2]):\n  1. `엄마는 너에게 새로운 세상은` / `무서운 일이 아니라는 걸 알려 주고 싶었어.`\n  2. `하지만 너에게 세상은 모든 것이 처음이니까` / `익숙해질 수 있도록 엄마가 도와줄게.`\n  3. `세상은 따뜻하고 포근하고 달달하지만` / `때로는 씁쓸해, 아가야.`\n  4. `함께 천천히 걸어가 보자,` / `엄마가 손 잡아 줄게.`\n· 크게 보기 오버레이(`#qna-4cut-modal`) — `06편 · 4컷 만화` · ep06 4컷(프레임 330×185 ×4) · 캡션 4개(네 컷 모두 `<br>` 1) · 줄마다 형광펜 스와시 · `× 닫기` · Esc · 포커스 복원 · Tab 트랩\n· 목차 표지 랜덤 대표 후보 — `qnaFeatKeys = QNA_ISSUE_KEYS.filter(k => !!QNA_COMICS[k])` 필터라 06편(sweet) 자동 포함(01~06편 6개 후보 · 직전 편 제외 · 나머지 7편 목록 정상)\n· 01~05편 WebP·캡션·본문 무변경 · 07~08편(refuse·raft) 4컷 없음 유지 · `QNA_DATA.sweet` 원문 12개 문자열 누락 0(제목·덱·인용구·여는 글 1문단·드롭캡 `고`·01~03·P.S.·`— 냠콩 매거진`·다음 07편)\n검증 · 로컬 50/50 PASS (`work/nyamkong-v222/_v222_local_check.py` · `local_result.json`) — 정적(버전·ep06 WebP 4장 1000×562·원본 픽셀 일치·ep01~05 20장 HEAD 동일·QNA_COMICS 6편·캡션·capLines·breaks·원문·CSS·변경 범위 8개) + 390(목차 표지 QA · 랜덤 재진입 탭 5회+새로고침 3회 — 9회 모두 직전과 다름 [formula→daycare→formula→moment→formula→effort→daycare→moment→sweet] · 7편 목록 중복/누락 0 · 대표 카드→본문→`← 목록` 유지 · 06편 4컷 167.5×94.22·캡션 [2,2,2,2]·원문 12문자열·모달 열기/×/Esc/Tab · 다음 카드 06→07·08→01 · 01~05 회귀 0 · 07~08 4컷 없음 · 보관함 2편 열림) · 320(표지·06편·모달 QA) · 1280(표지·본문 QA)\n· 라이브 25/25 PASS (`work/nyamkong-v222/_nyamkong_v222_live_check.py` · `live_result.json`) — nyamkong.com 실측 (Cloudflare `/cdn-cgi/rum` 비콘만 제외 · 콘솔 0 · 4xx 0 · 첫 실측에서 style.css 엣지 캐시가 구버전을 물어 1건 FAIL → 재확인 후 29파일 sha256 100% 일치) · 자산 sha256: index.html 262c865b9441 · style.css a2ebe176e81a · app.js 05d4a80e42b2 · mykitchen.js 114cc1efe9c1 · sw.js f3d7929169cb · ep06 cl_p1 531ee4312b77 · p2 87dcaedcfcf5 · p3 6132589cd949 · p4 bee20cb4b4cc · ep01~05 20컷 그대로\n· 라이브 랜덤 재진입 6회 [sweet→daycare→skip→effort→sweet→daycare] 모두 직전과 다름 · 캡처 01·02·03 순검정 0 · QA(글자 ≥11.5px · 최소 대비 6.57:1 · 순검정 0 · 그림자 0 · 그라데이션 0 · radius>4 0 · 잘림 0 · 가로 넘침 0)\n· 라이브 캡처 `downloads/nyamkong-v222-live/`: `01_ep06_live_390.png` · `02_ep06_modal_live_390.png` · `03_cover_pool6_live_390.png`(목차 표지 대표 카드 06편) (+ 로컬 미리보기 `downloads/nyamkong-v222-preview/` 01~08 · 320·1280 포함)\n· 개인정보 0건 — 공개 저장소·공개 사이트 정보만 적었어요.",
+      "comments": []
+    },
     {
       "id": "nk-20c37307",
       "title": "냠콩 궁금해요 목차 표지 첫 화면(랜덤 대표 카드) + 05편 effort 2×2 4컷 + 확정 캡션 (v221-qna-cover-random-ep05)",
@@ -1501,5 +1515,5 @@
       "comments": []
     }
   ],
-  "updatedAt": "2026-12-29T07:28:13+09:00"
+  "updatedAt": "2026-12-29T08:04:42+09:00"
 }
