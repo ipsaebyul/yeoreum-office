@@ -12,7 +12,7 @@
     "오팅이"
   ],
   "source": "결정사항 & 일지 로그",
-  "exported_at": "2026-12-28T11:10:00+09:00",
+  "exported_at": "2026-12-28T11:11:00+09:00",
   "updated": "2026-12-28",
   "logs_summary": {
     "total": 54,
@@ -179,6 +179,18 @@
     ]
   },
   "cards": [
+    {
+      "id": "cm-93dc7c1e",
+      "title": "비서실 허브 점검 (12/28)",
+      "status": "요청",
+      "summary": "비서실 허브 화면이 정상으로 열리는지 확인했어요.",
+      "assignees": [
+        "스타크"
+      ],
+      "updated": "2026-12-28",
+      "created": "2026-12-28",
+      "link": null
+    },
     {
       "id": "cm-4aec451e",
       "title": "GitHub Pages 빌드 한도 — 보드 쓰기를 묶어 올리는 개선안",
