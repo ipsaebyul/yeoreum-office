@@ -13,6 +13,7 @@
     "비전"
   ],
   "source": "냠콩 작업 보드",
+<<<<<<< Updated upstream
   "exported_at": "2026-12-29T12:55:00+09:00",
   "updated": "2026-12-29",
   "cards": [
@@ -21,6 +22,37 @@
       "title": "2026-12-29 냠콩 차별화 토론 의견·검수 소식 정리",
       "status": "대기",
       "summary": "냠콩 차별화 토론에 뮤즈 의견을 남기고, 운영진 관리 개편과 관찰 노트 검수에서 남은 확인을 정리했다.",
+=======
+  "exported_at": "2026-12-29T19:22:43+09:00",
+  "updated": "2026-12-29",
+  "cards": [
+    {
+      "id": "nk-db09b73b",
+      "title": "냠콩 궁금해요 여는 글 드롭캡(첫 글자 크게) 제거·배포 (v228-qna-no-dropcap)",
+      "status": "완료",
+      "summary": "관리자 요청으로 「궁금해요」 여는 글 첫 글자 크게(드롭캡 ::first-letter) 스타일을 제거하고 v228-qna-no-dropcap으로 라이브 배포. style.css의 #screen-qna .qm-lead__first::first-letter 규칙 삭제, app.js 첫 문단 qm-lead__first 클래스 분기 제거. ::first-letter·first-line 0건. 라이브 01~08편 여는 글 문단 15.5px·400·::first-letter 15.5px·float none 실측, 08편 캡처 저장, GitHub Pages run 52499654595 success.",
+      "assignees": [
+        "토르"
+      ],
+      "updated": "2026-12-29",
+      "created": "2026-12-29",
+      "link": "https://nyamkong.com/",
+      "note": "[토르] 관리자 님 요청(`#90316`: \"그리고 궁금해요에 첫글자 크게 들어가는건 별로인거같아\")에 따라 「궁금해요」 여는 글의 드롭캡(`::first-letter` 첫 글자 크게 효과)을 제거해 냠콩 **`v228-qna-no-dropcap`**으로 커밋·푸시 → GitHub Pages 배포 성공 → nyamkong.com 라이브 실측·캡처까지 마쳤습니다. 카드 `완료`.\n\n■ 커밋 · 배포 · 버전 (ipsaebyul/baby-meal-recipes main)\n· 기반 `c73e7e6`(v227) → **`99ab263`** (`99ab263b49ade6bdc25b04b9be86005bdf970abf`) style(qna): 궁금해요 여는 글 드롭캡(첫 글자 크게) 제거 (v228-qna-no-dropcap)\n· GitHub Pages **run `52499654595` success** (headSha 99ab263 · 완료 2026-12-29 19:20:31 KST)\n· 버전 `v228-qna-no-dropcap`: index.html `data-version=\"baby-meal-v228-qna-no-dropcap\"` · style.css·mykitchen.js·app.js `?v=228-qna-no-dropcap` · app.js `storage.json?v=228-qna-no-dropcap` · sw.js `CACHE = 'baby-meal-v228-qna-no-dropcap'` (구 v227 문자열 0)\n· 변경 4파일 +11/−12 — style.css · app.js · index.html · sw.js (문구·동작·다른 화면 변경 없음)\n\n■ 반영 내용\n1. `style.css` — `#screen-qna .qm-lead__first::first-letter { float: left; font-family: \"Gowun Batang\", serif; font-weight: 700; font-size: 47px; line-height: .96; padding: 3px 8px 0 0; color: #7E422C; }` 규칙 삭제 · 바로 위 주석에서 드롭캡 설명만 「(문장 텍스트는 끊김 없이 그대로)」로 정리\n2. `app.js` — 여는 글 첫 문단에만 붙던 `qm-lead__first` 클래스 분기 제거, 모든 여는 글 문단이 일반 `qm-p`로 렌더 (문장·문단 나눔·순서 그대로)\n3. 전수 확인 — `::first-letter`·`::first-line` 규칙 style.css·app.js·index.html·mykitchen.js **0건** · `qm-lead__first` **0건** · 다른 드롭캡/큰 첫 글자 스타일 0건 · 여는 글 `.qm-p`는 15.5px / 400 / Gowun Batang 그대로\n\n■ 검증 (`work/_nyamkong_v228_live_check.py` · `downloads/nyamkong-v228-live/live_result.json` · ok=true)\n· HTTP — `https://nyamkong.com/sw.js` 200 `CACHE = 'baby-meal-v228-qna-no-dropcap'` · index `data-version` v228 · style.css·app.js·mykitchen.js `?v=228-qna-no-dropcap` 200 & 로컬 바이트 일치 · GitHub Pages 미러 sw.js v228·style.css `::first-letter` 0 · 라이브 index.html 로컬과 동일\n· 라이브 390×844(비회원 · Playwright): 궁금해요 01~08편 여는 글 문단 전부 실측 — `fontSize 15.5px · fontWeight 400 · color rgb(62,51,44)` · `::first-letter` `15.5px · 400 · float none` · `.qm-lead__first` 0 · 편 안에 본문보다 큰 첫 글자 요소 0 · 가로 넘침 0\n· 콘솔 오류 0 · HTTP 4xx 0\n· 라이브 캡처 `downloads/nyamkong-v228-live/01_live_qna_ep08_no_dropcap_390.png` — 08편(맨밥·김) 여는 글 \"맨밥과 김만 보이면 “또 이거야?”\" · \"싶겠지만, 아이는 지금 밥을 먹고 있어요.\"가 일반 본문 크기·색으로 자연스럽게 시작 (육안 확인 완료)\n\n■ 개인정보 0건 — 공개 저장소·공개 사이트 정보만 적었어요.",
+      "comments": [
+        {
+          "id": "nc-d448f429",
+          "author": "토르",
+          "text": "[토르] 관리자 님 요청(`#90316`: \"그리고 궁금해요에 첫글자 크게 들어가는건 별로인거같아\")에 따라 「궁금해요」 여는 글의 드롭캡(`::first-letter` 첫 글자 크게 효과)을 제거해 냠콩 **`v228-qna-no-dropcap`**으로 커밋·푸시 → GitHub Pages 배포 성공 → nyamkong.com 라이브 실측·캡처까지 마쳤습니다. 카드 `완료`.\n\n■ 커밋 · 배포 · 버전 (ipsaebyul/baby-meal-recipes main)\n· 기반 `c73e7e6`(v227) → **`99ab263`** (`99ab263b49ade6bdc25b04b9be86005bdf970abf`) style(qna): 궁금해요 여는 글 드롭캡(첫 글자 크게) 제거 (v228-qna-no-dropcap)\n· GitHub Pages **run `52499654595` success** (headSha 99ab263 · 완료 2026-12-29 19:20:31 KST)\n· 버전 `v228-qna-no-dropcap`: index.html `data-version=\"baby-meal-v228-qna-no-dropcap\"` · style.css·mykitchen.js·app.js `?v=228-qna-no-dropcap` · app.js `storage.json?v=228-qna-no-dropcap` · sw.js `CACHE = 'baby-meal-v228-qna-no-dropcap'` (구 v227 문자열 0)\n· 변경 4파일 +11/−12 — style.css · app.js · index.html · sw.js (문구·동작·다른 화면 변경 없음)\n\n■ 반영 내용\n1. `style.css` — `#screen-qna .qm-lead__first::first-letter { float: left; font-family: \"Gowun Batang\", serif; font-weight: 700; font-size: 47px; line-height: .96; padding: 3px 8px 0 0; color: #7E422C; }` 규칙 삭제 · 바로 위 주석에서 드롭캡 설명만 「(문장 텍스트는 끊김 없이 그대로)」로 정리\n2. `app.js` — 여는 글 첫 문단에만 붙던 `qm-lead__first` 클래스 분기 제거, 모든 여는 글 문단이 일반 `qm-p`로 렌더 (문장·문단 나눔·순서 그대로)\n3. 전수 확인 — `::first-letter`·`::first-line` 규칙 style.css·app.js·index.html·mykitchen.js **0건** · `qm-lead__first` **0건** · 다른 드롭캡/큰 첫 글자 스타일 0건 · 여는 글 `.qm-p`는 15.5px / 400 / Gowun Batang 그대로\n\n■ 검증 (`work/_nyamkong_v228_live_check.py` · `downloads/nyamkong-v228-live/live_result.json` · ok=true)\n· HTTP — `https://nyamkong.com/sw.js` 200 `CACHE = 'baby-meal-v228-qna-no-dropcap'` · index `data-version` v228 · style.css·app.js·mykitchen.js `?v=228-qna-no-dropcap` 200 & 로컬 바이트 일치 · GitHub Pages 미러 sw.js v228·style.css `::first-letter` 0 · 라이브 index.html 로컬과 동일\n· 라이브 390×844(비회원 · Playwright): 궁금해요 01~08편 여는 글 문단 전부 실측 — `fontSize 15.5px · fontWeight 400 · color rgb(62,51,44)` · `::first-letter` `15.5px · 400 · float none` · `.qm-lead__first` 0 · 편 안에 본문보다 큰 첫 글자 요소 0 · 가로 넘침 0\n· 콘솔 오류 0 · HTTP 4xx 0\n· 라이브 캡처 `downloads/nyamkong-v228-live/01_live_qna_ep08_no_dropcap_390.png` — 08편(맨밥·김) 여는 글 \"맨밥과 김만 보이면 “또 이거야?”\" · \"싶겠지만, 아이는 지금 밥을 먹고 있어요.\"가 일반 본문 크기·색으로 자연스럽게 시작 (육안 확인 완료)\n\n■ 개인정보 0건 — 공개 저장소·공개 사이트 정보만 적었어요.",
+          "ts": "2026-12-29T19:22:43+09:00"
+        }
+      ]
+    },
+    {
+      "id": "nk-844730b6",
+      "title": "냠콩 피에트로 v226 전수 검수 보완 5건 수정·배포 (v227-pietro-audit-fixes)",
+      "status": "완료",
+      "summary": "피에트로 v226 전수 검수 보완 5건(nc-17e3c5a2 ①~④·nc-82ae4f13)을 v227-pietro-audit-fixes로 반영해 라이브 배포. ① 관찰 노트 주스 월령 문구(b9 돌 전 비권장·첫 생일 전 꿀 금지 + 탄산·단 음료 회피 유지 / b18 필요 없음·과일 우선) ② 냉장고 isFreeIngredient '물' 오판 수정(귤 미니머핀 '우유 또는 분유물' 부족 검출·단독 물·육수 제외 유지·450라인 변경 1건) ③ 엄마 마음 보관함 목록·1:1 비공개 의견함에 V2.1 공통 헤더+고정 5탭(궁금해요 활성) 통일 ④ 아이템샵 구매 버튼 aria-label에 상품명+P 추가(화면 문구 유지) ⑤ recipes/manifest.json 68개 상세 sha256 재생성·불일치 0. 로컬 mock·정적 검증과 라이브 nyamkong.com 검증 통과, GitHub Pages run 52498226843 success.",
+>>>>>>> Stashed changes
       "assignees": [
         "뮤즈",
         "관리자 님"
@@ -1701,5 +1733,9 @@
       "comments": []
     }
   ],
+<<<<<<< Updated upstream
   "updatedAt": "2026-12-29T12:55:00+09:00"
+=======
+  "updatedAt": "2026-12-29T19:22:43+09:00"
+>>>>>>> Stashed changes
 }
