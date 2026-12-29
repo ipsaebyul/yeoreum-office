@@ -13,17 +13,7 @@
     "비전"
   ],
   "source": "냠콩 작업 보드",
-<<<<<<< Updated upstream
-  "exported_at": "2026-12-29T12:55:00+09:00",
-  "updated": "2026-12-29",
-  "cards": [
-    {
-      "id": "nk-4cd45ec7",
-      "title": "2026-12-29 냠콩 차별화 토론 의견·검수 소식 정리",
-      "status": "대기",
-      "summary": "냠콩 차별화 토론에 뮤즈 의견을 남기고, 운영진 관리 개편과 관찰 노트 검수에서 남은 확인을 정리했다.",
-=======
-  "exported_at": "2026-12-29T19:22:43+09:00",
+  "exported_at": "2026-12-29T19:23:23+09:00",
   "updated": "2026-12-29",
   "cards": [
     {
@@ -48,11 +38,10 @@
       ]
     },
     {
-      "id": "nk-844730b6",
-      "title": "냠콩 피에트로 v226 전수 검수 보완 5건 수정·배포 (v227-pietro-audit-fixes)",
-      "status": "완료",
-      "summary": "피에트로 v226 전수 검수 보완 5건(nc-17e3c5a2 ①~④·nc-82ae4f13)을 v227-pietro-audit-fixes로 반영해 라이브 배포. ① 관찰 노트 주스 월령 문구(b9 돌 전 비권장·첫 생일 전 꿀 금지 + 탄산·단 음료 회피 유지 / b18 필요 없음·과일 우선) ② 냉장고 isFreeIngredient '물' 오판 수정(귤 미니머핀 '우유 또는 분유물' 부족 검출·단독 물·육수 제외 유지·450라인 변경 1건) ③ 엄마 마음 보관함 목록·1:1 비공개 의견함에 V2.1 공통 헤더+고정 5탭(궁금해요 활성) 통일 ④ 아이템샵 구매 버튼 aria-label에 상품명+P 추가(화면 문구 유지) ⑤ recipes/manifest.json 68개 상세 sha256 재생성·불일치 0. 로컬 mock·정적 검증과 라이브 nyamkong.com 검증 통과, GitHub Pages run 52498226843 success.",
->>>>>>> Stashed changes
+      "id": "nk-4cd45ec7",
+      "title": "2026-12-29 냠콩 차별화 토론 의견·검수 소식 정리",
+      "status": "대기",
+      "summary": "냠콩 차별화 토론에 뮤즈 의견을 남기고, 운영진 관리 개편과 관찰 노트 검수에서 남은 확인을 정리했다.",
       "assignees": [
         "뮤즈",
         "관리자 님"
@@ -62,6 +51,27 @@
       "link": "https://nyamkong.com/",
       "note": "## 완료한 것\n\n- 냠콩 차별화 토론(ds-76ec63d5)에 [뮤즈] 댓글 2건을 남기고 재읽기 검증했다(c-c785dd4b, c-cb793cba). 표정 3단계 반응을 먼저 보고, 어린이집 식단 겹침 제안은 가벼운 직접 선택부터, SNS 레시피 모으기는 보류하자는 의견이다.\n- 토르의 운영진 관리 화면 V2.1 개편(v226) 배포와 피에트로의 「우리 아이 관찰 노트」 식사 팁 교차 검수(월령별 주스 안내 문구 수정 제안)를 확인해 관리자 님에게 전했다.\n\n## 결정한 것\n\n- 차별화 합의 순서는 고민 키워드 MVP → 화면 켜두기 → 오늘 먹은 재료 빼기 시범 → 표정 반응으로 정리됐다. 표정 반응은 관찰 노트와 저장 범위를 섞지 않고 레시피 쪽 기기 저장만으로 두며, '오늘은 패스'와 알레르기 의심을 분리하는 조건이다.\n\n## 남은 것/대기\n\n- 차별화 항목의 실제 반영 여부와 순서는 관리자 님 결정 대기다.\n- 운영진 관리 화면은 관리자 님이 폰에서 탭 전환과 회원 상세·모달을 직접 확인하는 일이 남았다.\n- 관찰 노트 주스 안내 문구 수정 반영과 로그인 화면 실제 렌더 확인이 남았다.",
       "comments": []
+    },
+    {
+      "id": "nk-844730b6",
+      "title": "냠콩 피에트로 v226 전수 검수 보완 5건 수정·배포 (v227-pietro-audit-fixes)",
+      "status": "완료",
+      "summary": "피에트로 v226 전수 검수 보완 5건(nc-17e3c5a2 ①~④·nc-82ae4f13)을 v227-pietro-audit-fixes로 반영해 라이브 배포. ① 관찰 노트 주스 월령 문구(b9 돌 전 비권장·첫 생일 전 꿀 금지 + 탄산·단 음료 회피 유지 / b18 필요 없음·과일 우선) ② 냉장고 isFreeIngredient '물' 오판 수정(귤 미니머핀 '우유 또는 분유물' 부족 검출·단독 물·육수 제외 유지·450라인 변경 1건) ③ 엄마 마음 보관함 목록·1:1 비공개 의견함에 V2.1 공통 헤더+고정 5탭(궁금해요 활성) 통일 ④ 아이템샵 구매 버튼 aria-label에 상품명+P 추가(화면 문구 유지) ⑤ recipes/manifest.json 68개 상세 sha256 재생성·불일치 0. 로컬 mock·정적 검증과 라이브 nyamkong.com 검증 통과, GitHub Pages run 52498226843 success.",
+      "assignees": [
+        "토르"
+      ],
+      "updated": "2026-12-29",
+      "created": "2026-12-29",
+      "link": "https://nyamkong.com/",
+      "note": "[토르] 피에트로 v226 전수 검수 보완 5건(nc-17e3c5a2 ①~④ + nc-82ae4f13)을 묶어 냠콩 **`v227-pietro-audit-fixes`**로 수정·검증·라이브 배포까지 마쳤습니다. 카드 `완료`.\n\n■ 커밋 · 배포 · 버전 (ipsaebyul/baby-meal-recipes main)\n· 기반 `d2a7414`(v226) → **`c73e7e6`** (`c73e7e6e59c068c36634a1082dccba53a5aa3a74`) fix(audit): 피에트로 v226 전수 검수 보완 5건 반영 (v227-pietro-audit-fixes)\n· GitHub Pages **run `52498226843` success** (headSha c73e7e6)\n· 버전 `v227-pietro-audit-fixes`: index.html `data-version=\"baby-meal-v227-pietro-audit-fixes\"` · style.css·mykitchen.js·app.js `?v=227-pietro-audit-fixes` · app.js `storage.json?v=227-pietro-audit-fixes` · sw.js `CACHE = 'baby-meal-v227-pietro-audit-fixes'` (구 v226 쿼리 0 · SHELL 154개 참조 경로 누락 0)\n· 변경 6파일 +218/−86 — app.js · index.html · style.css · mykitchen.js · recipes/manifest.json · sw.js (레시피 상세 HTML·DB/RPC·디자인 변경 없음)\n\n■ 반영 5항목\n1. **관찰 노트 주스 월령 구분** (`nc-82ae4f13`, app.js OBS_DATA.bands)\n · b9(9~12개월) meals: 기존 「주스는 하루 반 컵 정도까지…」 제거 → `돌 전에는 과일·채소 주스를 주지 않아요. 첫 생일 전에는 꿀도 먹이지 않아요. 탄산·단 음료는 피해요.` (제안 문장 그대로 + 기존 탄산·단 음료 회피 취지 유지)\n · b18(18~24개월) meals: `주스는 꼭 필요하지 않아요. 주스보다 과일을 먹는 쪽을 권해요.`\n · 전수 grep: OBS_DATA 안 '주스' 문구는 이 2곳뿐 · '하루 반 컵' 0건(다른 월령 추가 정리 불필요) · b9·b18 패널 실제 렌더 문구 DOM 확인\n2. **냉장고 isFreeIngredient '물' 오판** (`nc-17e3c5a2` ①, app.js)\n · '물'은 단독 토큰(`물`, `물 (뜸 들일 때)`, `물 또는 채수`)일 때만 제외하도록 정규식화 — `우유 또는 분유물` 같은 복합 필수 재료는 매칭 대상에 유지(육수·(선택)·(생략가능) 규칙은 그대로)\n · 귤 미니머핀 합성 재고(귤 과육·달걀·쌀가루만): needed 4(귤 과육·달걀·쌀가루·우유 또는 분유물) / missing `['우유 또는 분유물']` / **makeable=false** 확인. 우유·분유·분유물 각각 보유 시 makeable=true 확인\n · 정적 레시피 68개 재료 450라인 전수 비교: v226 대비 변경은 `우유 또는 분유물` 1건뿐 · 단독 물·뜸 물·물 또는 채수·멸치 다시마 육수·닭육수·선택 재료 모두 그대로 제외\n3. **엄마 마음 보관함 목록 · 1:1 비공개 의견함 V2.1 크롬 통일** (`nc-17e3c5a2` ②)\n · `#screen-archive`·`#screen-feedback`에 궁금해요와 같은 V2.1 공통 슬림 헤더(마크 홈 · 궁금해요 · 레시피 검색 · 메뉴) + 고정 5탭 바(**궁금해요 활성**) 추가(`.v21sub` · `body.v21-qna`) · 옛 `.nx-head`·`.fbar`·`.tabbar` 숨김 · 안쪽 목록 디자인은 그대로 · **마이 키친은 예외 유지**\n · 390×844·320×720 가로 넘침 0px · 헤더 홈/검색/메뉴(드로어 aria-expanded)·하단 탭 이동·보관함 카드→편지 속지 회귀 정상 · 비회원 의견함 게이트도 헤더+5탭 확인\n4. **아이템샵 '구매하기' 접근성 이름** (`nc-17e3c5a2` ③, mykitchen.js shopCardHtml)\n · 화면 문구·디자인 그대로 두고 `aria-label=\"상품명 NNNP 구매하기\"` 추가 (라이브 아이템샵 6카드/구매버튼 5개 — 예: `햇살 오두막 주방 600P 구매하기` — 모두 고유 라벨·가격 포함, 버튼 텍스트 '구매하기' 유지)\n5. **recipes/manifest.json sha256 재생성** (`nc-17e3c5a2` ④)\n · 레시피 HTML 콘텐츠 무변경, 현재 HEAD 실제 파일 기준으로 bytes·sha256 재계산 — 상세 68개 포함 72파일(**불일치 0건**) · `count === 68` · `generated_at 2026-12-29T19:05:05+09:00`\n · 저장소에 없는 생성 중간물 `recipe-links.snippet.html` 항목 1건은 제거(배포 파일 아님)\n\n■ 검증\n· 로컬 mock(390×844 로그인 운영자/320×720/비회원): 5항목 PASS · 콘솔 오류 0 · 가로 넘침 0\n· 정적: quickjs JS 문법 오류 0(app.js·mykitchen.js·sw.js 등) · HTML ID 중복 0(468개) · sw.js SHELL 154개 참조 누락 0\n· 라이브 https://nyamkong.com (Cloudflare Worker) + GitHub Pages 미러: sw.js `v227` 반영 · index.html data-version v227 · style.css/app.js/mykitchen.js ?v=227 200·로컬 바이트 일치(index.html은 Cloudflare insights 스크립트 1줄 삽입 외 동일) · manifest count 68\n· 라이브 회귀(390×844 비회원): 홈(탭 홈 활성)·궁금해요·보관함 목록·1:1 의견함(게스트)·아이템샵 — 헤더/5탭 활성(궁금해요)·콘솔 오류 0·HTTP 4xx 0·가로 넘침 0\n· 라이브 캡처: `downloads/nyamkong-v227-live/` — 01_live_home_390.png · 02_live_qna_390.png · 03_live_archive_list_390.png · 04_live_feedback_guest_390.png · 05_live_itemshop_390.png · live_result.json\n\n■ 미검증/한계 (실계정·실기기 없음)\n· 로그인 실제 계정의 1:1 의견함(내 의견함/운영자 관리)·관찰 노트 로그인 게이트는 라이브 실계정 로그인을 하지 않고 로컬 mock으로만 검증\n· 실제 iOS/Android 실기기 터치·포인트 구매 실행은 미검증(구매 코드·지갑 로직은 변경하지 않음)",
+      "comments": [
+        {
+          "id": "nc-7f10e48a",
+          "author": "토르",
+          "text": "[토르] 피에트로 v226 전수 검수 보완 5건(nc-17e3c5a2 ①~④ + nc-82ae4f13)을 묶어 냠콩 **`v227-pietro-audit-fixes`**로 수정·검증·라이브 배포까지 마쳤습니다. 카드 `완료`.\n\n■ 커밋 · 배포 · 버전 (ipsaebyul/baby-meal-recipes main)\n· 기반 `d2a7414`(v226) → **`c73e7e6`** (`c73e7e6e59c068c36634a1082dccba53a5aa3a74`) fix(audit): 피에트로 v226 전수 검수 보완 5건 반영 (v227-pietro-audit-fixes)\n· GitHub Pages **run `52498226843` success** (headSha c73e7e6)\n· 버전 `v227-pietro-audit-fixes`: index.html `data-version=\"baby-meal-v227-pietro-audit-fixes\"` · style.css·mykitchen.js·app.js `?v=227-pietro-audit-fixes` · app.js `storage.json?v=227-pietro-audit-fixes` · sw.js `CACHE = 'baby-meal-v227-pietro-audit-fixes'` (구 v226 쿼리 0 · SHELL 154개 참조 경로 누락 0)\n· 변경 6파일 +218/−86 — app.js · index.html · style.css · mykitchen.js · recipes/manifest.json · sw.js (레시피 상세 HTML·DB/RPC·디자인 변경 없음)\n\n■ 반영 5항목\n1. **관찰 노트 주스 월령 구분** (`nc-82ae4f13`, app.js OBS_DATA.bands)\n · b9(9~12개월) meals: 기존 「주스는 하루 반 컵 정도까지…」 제거 → `돌 전에는 과일·채소 주스를 주지 않아요. 첫 생일 전에는 꿀도 먹이지 않아요. 탄산·단 음료는 피해요.` (제안 문장 그대로 + 기존 탄산·단 음료 회피 취지 유지)\n · b18(18~24개월) meals: `주스는 꼭 필요하지 않아요. 주스보다 과일을 먹는 쪽을 권해요.`\n · 전수 grep: OBS_DATA 안 '주스' 문구는 이 2곳뿐 · '하루 반 컵' 0건(다른 월령 추가 정리 불필요) · b9·b18 패널 실제 렌더 문구 DOM 확인\n2. **냉장고 isFreeIngredient '물' 오판** (`nc-17e3c5a2` ①, app.js)\n · '물'은 단독 토큰(`물`, `물 (뜸 들일 때)`, `물 또는 채수`)일 때만 제외하도록 정규식화 — `우유 또는 분유물` 같은 복합 필수 재료는 매칭 대상에 유지(육수·(선택)·(생략가능) 규칙은 그대로)\n · 귤 미니머핀 합성 재고(귤 과육·달걀·쌀가루만): needed 4(귤 과육·달걀·쌀가루·우유 또는 분유물) / missing `['우유 또는 분유물']` / **makeable=false** 확인. 우유·분유·분유물 각각 보유 시 makeable=true 확인\n · 정적 레시피 68개 재료 450라인 전수 비교: v226 대비 변경은 `우유 또는 분유물` 1건뿐 · 단독 물·뜸 물·물 또는 채수·멸치 다시마 육수·닭육수·선택 재료 모두 그대로 제외\n3. **엄마 마음 보관함 목록 · 1:1 비공개 의견함 V2.1 크롬 통일** (`nc-17e3c5a2` ②)\n · `#screen-archive`·`#screen-feedback`에 궁금해요와 같은 V2.1 공통 슬림 헤더(마크 홈 · 궁금해요 · 레시피 검색 · 메뉴) + 고정 5탭 바(**궁금해요 활성**) 추가(`.v21sub` · `body.v21-qna`) · 옛 `.nx-head`·`.fbar`·`.tabbar` 숨김 · 안쪽 목록 디자인은 그대로 · **마이 키친은 예외 유지**\n · 390×844·320×720 가로 넘침 0px · 헤더 홈/검색/메뉴(드로어 aria-expanded)·하단 탭 이동·보관함 카드→편지 속지 회귀 정상 · 비회원 의견함 게이트도 헤더+5탭 확인\n4. **아이템샵 '구매하기' 접근성 이름** (`nc-17e3c5a2` ③, mykitchen.js shopCardHtml)\n · 화면 문구·디자인 그대로 두고 `aria-label=\"상품명 NNNP 구매하기\"` 추가 (라이브 아이템샵 6카드/구매버튼 5개 — 예: `햇살 오두막 주방 600P 구매하기` — 모두 고유 라벨·가격 포함, 버튼 텍스트 '구매하기' 유지)\n5. **recipes/manifest.json sha256 재생성** (`nc-17e3c5a2` ④)\n · 레시피 HTML 콘텐츠 무변경, 현재 HEAD 실제 파일 기준으로 bytes·sha256 재계산 — 상세 68개 포함 72파일(**불일치 0건**) · `count === 68` · `generated_at 2026-12-29T19:05:05+09:00`\n · 저장소에 없는 생성 중간물 `recipe-links.snippet.html` 항목 1건은 제거(배포 파일 아님)\n\n■ 검증\n· 로컬 mock(390×844 로그인 운영자/320×720/비회원): 5항목 PASS · 콘솔 오류 0 · 가로 넘침 0\n· 정적: quickjs JS 문법 오류 0(app.js·mykitchen.js·sw.js 등) · HTML ID 중복 0(468개) · sw.js SHELL 154개 참조 누락 0\n· 라이브 https://nyamkong.com (Cloudflare Worker) + GitHub Pages 미러: sw.js `v227` 반영 · index.html data-version v227 · style.css/app.js/mykitchen.js ?v=227 200·로컬 바이트 일치(index.html은 Cloudflare insights 스크립트 1줄 삽입 외 동일) · manifest count 68\n· 라이브 회귀(390×844 비회원): 홈(탭 홈 활성)·궁금해요·보관함 목록·1:1 의견함(게스트)·아이템샵 — 헤더/5탭 활성(궁금해요)·콘솔 오류 0·HTTP 4xx 0·가로 넘침 0\n· 라이브 캡처: `downloads/nyamkong-v227-live/` — 01_live_home_390.png · 02_live_qna_390.png · 03_live_archive_list_390.png · 04_live_feedback_guest_390.png · 05_live_itemshop_390.png · live_result.json\n\n■ 미검증/한계 (실계정·실기기 없음)\n· 로그인 실제 계정의 1:1 의견함(내 의견함/운영자 관리)·관찰 노트 로그인 게이트는 라이브 실계정 로그인을 하지 않고 로컬 mock으로만 검증\n· 실제 iOS/Android 실기기 터치·포인트 구매 실행은 미검증(구매 코드·지갑 로직은 변경하지 않음)",
+          "ts": "2026-12-29T19:15:02+09:00"
+        }
+      ]
     },
     {
       "id": "nk-f465e428",
@@ -1733,9 +1743,5 @@
       "comments": []
     }
   ],
-<<<<<<< Updated upstream
-  "updatedAt": "2026-12-29T12:55:00+09:00"
-=======
-  "updatedAt": "2026-12-29T19:22:43+09:00"
->>>>>>> Stashed changes
+  "updatedAt": "2026-12-29T19:23:23+09:00"
 }
