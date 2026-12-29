@@ -14,8 +14,22 @@
   ],
   "source": "냠콩 작업 보드",
   "exported_at": "2026-12-29T19:23:23+09:00",
-  "updated": "2026-12-29",
+  "updated": "2026-12-30",
   "cards": [
+    {
+      "id": "nk-1030caf8",
+      "title": "냠콩 레시피 6종 마늘 표기 통일·배포 (v230-garlic-unify)",
+      "summary": "레시피 6종의 마늘 표기를 '다진 마늘'(5종)·'통마늘'(수육)로 통일해 v230-garlic-unify로 배포. HTML 재료·단계·meta·JSON-LD·rss와 app.js RECIPE_CONTENT_PATCHES 갱신, recipes/manifest.json 72/72 sha256 일치, GitHub Pages run 52551604653 success, nyamkong.com 라이브 확인. Supabase 원본 행용 선택 SQL 파일 별도.",
+      "status": "완료",
+      "assignees": [
+        "토르"
+      ],
+      "updated": "2026-12-30",
+      "created": "2026-12-30",
+      "link": "https://nyamkong.com/",
+      "note": "[토르] 냠콩 레시피 6종의 마늘 표기를 사용자 승인 '전체 통일'대로 맞춰 냠콩 **`v230-garlic-unify`**로 배포·검증했습니다. 카드 `완료`.\n\n■ 커밋 · 배포 · 버전 (ipsaebyul/baby-meal-recipes main)\n· 기반 `fccf079`(v229) → **`fe79a96`** (`fe79a96c409e3438104f255cfdaaf68733f9107f`) fix(content): 레시피 6종 마늘 표기 통일 — 다진 마늘 5종·수육 통마늘, manifest 72/72 (v230-garlic-unify)\n· GitHub Pages **run `52551604653` success** (headSha fe79a96)\n· 버전 `v230-garlic-unify`: index.html data-version=\"baby-meal-v230-garlic-unify\" · style.css·mykitchen.js·app.js `?v=230-garlic-unify` · app.js `storage.json?v=230-garlic-unify` · sw.js `CACHE = 'baby-meal-v230-garlic-unify'` (구 v229 쿼리 0)\n· 변경 11파일 +91/−58 — app.js · index.html · sw.js · recipes/ 6개 HTML · recipes/manifest.json · rss.xml\n\n■ 마늘 표기 통일 6종 (HTML 재료·단계·meta/og/twitter description·JSON-LD recipeIngredient/description/recipeInstructions)\n1. `baby-salmon-teriyaki-rice` (아기 연어 데리야끼 덮밥): 통마늘 1알(약 5g) → **다진 마늘 약 5g(1작은술)**. 1단계 \"양파는 잘게 다지고, 다진 마늘을 준비해요.\" · 2단계 \"양파를 부드럽게 볶다가 다진 마늘을 더해요.\"\n2. `sogogi-tomato-stew` (아기 소고기 토마토 스튜): 통마늘 20g → **다진 마늘 20g**. 1단계 \"양파와 양송이는 썰고…\"(마늘 썰기 제거) · 2단계 \"양파와 다진 마늘을 볶아요.\"\n3. `baby-airfryer-pork-ribs` (저염 에어프라이어 등갈비구이): 다진마늘 → **다진 마늘** (재료·단계·JSON-LD)\n4. `baby-perilla-chicken-risotto` (들깨 닭안심 크림 리조또): 다진마늘 → **다진 마늘**, 2단계 \"투명해지면 다진 마늘과 닭을 넣고…\"\n5. `chicken-cream-stew` (아기 치킨크림스튜): 간마늘 10g → **다진 마늘 10g** (재료·3단계·JSON-LD·meta·메모 인용 \"당근 50·다진 마늘 10·무염버터 20·우유 300\")\n6. `baby-apple-pork-suyuk` (사과 넣은 아기 수육): 마늘 적당량 → **통마늘 적당량**, 2단계 \"대파와 통마늘을 넣고 물을 부어요.\"\n· 손대지 않은 것 확인: `baby-pork-rib-bakuteh`(통마늘 육수용) · `bakuteh`(통마늘 (생략가능) 적당량) · `baby-soy-chicken`(마늘 가루) · `pork-minari-ball`(마늘가루) · 이미 다진 마늘인 6종.\n\n■ manifest · rss\n· `recipes/manifest.json` 재생성: `generated_at` 2026-12-30T00:21:01+09:00 · `count` 68 · 72/72 파일 bytes·sha256 일치(변경 6개 HTML + rss.xml 반영).\n· `rss.xml` 연어 데리야끼 description도 \"다진 마늘 약 5g (1작은술)\"로 갱신.\n\n■ 라이브 앱(Supabase) 대응\n· Supabase `recipes`는 공개 키(anon)로 읽기만 가능(RLS SELECT 정책, 쓰기 권한 없음) — 6행을 read-only GET으로 확인, 기존 행은 통마늘·다진마늘·간마늘·마늘 그대로였음.\n· 앱은 v196 패턴대로 `app.js RECIPE_CONTENT_PATCHES`에 v230 항목 6개를 추가해 로드 시 정적 HTML·JSON-LD와 같은 표기로 맞춤(renameIngredients에 toAmount 지원 추가, SQL 실행 후에도 멱등). 라이브 nyamkong.com evaluate로 6종의 재료·단계·치킨크림스튜 메모가 통일된 것 확인.\n· 원본 DB 행까지 맞추는 선택 SQL: `downloads/nyamkong-v230-garlic-supabase.sql` (BEGIN; 6개 UPDATE; 확인 SELECT; COMMIT; — 실행 전 백업 권장).\n\n■ 라이브 검증\n· `https://nyamkong.com/sw.js` CACHE `baby-meal-v230-garlic-unify`(cf-cache-status HIT v229 → 약 1분 뒤 MISS v230) · index.html data-version v230 · app.js?v=230-garlic-unify 로컬과 바이트 일치.\n· 업데이트된 레시피 HTML 6개 모두 200 · Cloudflare Web Analytics 비콘 주입분(367B)을 뺀 바이트가 로컬·manifest와 일치 · 이전 표기(간마늘·다진마늘·통마늘 1알/20g) 0건.\n· GitHub Pages 미러 `ipsaebyul.github.io/baby-meal-recipes` 4개 표본 sha256 = manifest 일치 · rss.xml 해시 일치.",
+      "comments": []
+    },
     {
       "id": "nk-db09b73b",
       "title": "냠콩 궁금해요 여는 글 드롭캡(첫 글자 크게) 제거·배포 (v228-qna-no-dropcap)",
@@ -1755,5 +1769,5 @@
       "comments": []
     }
   ],
-  "updatedAt": "2026-12-29T23:57:40+09:00"
+  "updatedAt": "2026-12-30T00:26:55+09:00"
 }
