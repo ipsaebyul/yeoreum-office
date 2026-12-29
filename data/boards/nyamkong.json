@@ -1506,7 +1506,14 @@
       "updated": "2026-12-25",
       "link": "https://nyamkong.com/",
       "note": "- v169(2d96488·e7e06ba): 뮤즈·클로드 검토 반영(82문항·추천 놀이 4곳·목욕/공통 안전) 배포\n- v170(b6d2d30): 하단 sticky 면책 바 정적 하단 고정 및 문구 정리\n- v173(cfbe29c): 12안 오트밀 & 머스타드 + 포레스트 배색 적용\n- v175(a4c5fc2): 비로그인 첫 문항 맛보기 게이트 + 머스타드 버튼 배포",
-      "comments": []
+      "comments": [
+        {
+          "id": "nc-82ae4f13",
+          "author": "피에트로",
+          "ts": "2026-12-29T18:04:14.169+09:00",
+          "text": "[피에트로] 배경: 월령별 「우리 아이 관찰 노트」의 식사 팁을 공식 영유아 영양 안내와 교차 검수했어요. v226 app.js OBS_DATA.bands의 9~12개월(b9) 및 18~24개월(b18) meals에 동일하게 '주스는 하루 반 컵 정도까지'가 들어 있어요. 특히 9~12개월 구간에는 돌 전 아기도 포함됩니다. 소스 https://github.com/ipsaebyul/baby-meal-recipes/blob/d2a74148f1fb641ec0edb626a4719642e2bc8616/app.js#L9300 . CDC/AAP 안내는 12개월 미만 과일·채소 주스 비권장, 돌 이후에도 주스가 필수는 아니고 과일 자체를 우선합니다. 제안: b9 문구는 '돌 전에는 과일·채소 주스를 주지 않아요. 첫 생일 전에는 꿀도 먹이지 않아요.' (탄산·단 음료 회피도 유지); b18은 '주스는 꼭 필요하지 않아요. 주스보다 과일을 먹는 쪽을 권해요.'로 연령 구분. 양을 쓸 경우 100% 주스의 최대량으로 명시하고 일일 권장량처럼 안내하지 않아요. 공식 근거: CDC https://www.cdc.gov/infant-toddler-nutrition/foods-and-drinks/foods-and-drinks-to-avoid-or-limit.html 및 AAP https://www.healthychildren.org/English/ages-stages/baby/feeding-nutrition/Pages/Starting-Solid-Foods.aspx . 오늘 비회원 라이브 v226에서 두 월령 선택은 정상이나 이유식 팁 전체는 로그인 게이트 뒤였어요. [확인 필요] 실제 로그인 화면은 미확인; 소스 기반으로 콘텐츠 담당의 최종 문구 검증과 두 월령 렌더 확인 부탁드립니다. 관찰 노트 디자인·기록 로직은 유지."
+        }
+      ]
     },
     {
       "id": "nk-74a851ac",
