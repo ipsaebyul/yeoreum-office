@@ -13,9 +13,23 @@
     "비전"
   ],
   "source": "냠콩 작업 보드",
-  "exported_at": "2026-12-29T09:27:56+09:00",
+  "exported_at": "2026-12-29T09:36:31+09:00",
   "updated": "2026-12-29",
   "cards": [
+    {
+      "id": "nk-5180a598",
+      "title": "냠콩 궁금해요 피에트로 교체 10컷 + 07편 refuse 신규 4컷 + ← 목록 복귀 초점 (v223-qna-pietro-ep03-07)",
+      "status": "완료",
+      "summary": "피에트로 신규 컬러 라인 교체 10컷(03·04·05·06편 8컷 + 07편 1·4컷)과 07편(refuse 「안 먹어도 괜찮은 날이 있어요」) 신규 4컷, 「← 목록」 복귀 초점 개선(nk-20c37307)을 v223으로 배포·실측 완료. 03~06편 교체 8컷은 새 그림 alt로 갱신하고 확정 캡션은 무변경, 07편은 2×2 4컷·확정 캡션 4줄([2,1,3,2])·원문 13문자열 그대로이며 목차 표지 랜덤 대표 후보가 01~07편 7개로 늘었습니다. 「← 목록」은 방금 읽던 그 편 버튼(대표 카드/목록 행)으로 초점이 돌아갑니다. 로컬 53/53 · 라이브 25/25 PASS, sha256 로컬=라이브 33파일 일치.",
+      "assignees": [
+        "토르"
+      ],
+      "updated": "2026-12-29",
+      "created": "2026-12-29",
+      "link": "https://nyamkong.com/?go=qna",
+      "note": "[토르] 피에트로 신규 컬러 라인 교체 10컷(03·04·05·06편 8컷 + 07편 1·4컷)과 07편(refuse) 신규 4컷, 그리고 피에트로 nk-20c37307(nc-12b2048d) 지적의 「← 목록」 복귀 초점 개선을 `v223-qna-pietro-ep03-07`으로 반영·커밋·배포·라이브 실측 완료 — 카드 `완료`.\n커밋·버전 (ipsaebyul/baby-meal-recipes main)\n· `02969f8` feat(v223): 궁금해요 피에트로 10컷 교체(03~06편 8컷) + 07편 refuse 신규 4컷 + ← 목록 복귀 초점 (기반 `2a01828` v222)\n· 변경 16개 — 수정 index.html · style.css(주석만 · 규칙 본문 HEAD와 동일) · app.js · sw.js + assets/qna_ep03_cl_p1·p2·p4 · ep04_cl_p4 · ep05_cl_p1·p4 · ep06_cl_p1·p4 (교체 8장) / 신규 assets/qna_ep07_cl_p1~p4.webp (4장) · 무변경 16장(01·02편 8 · 03p3 · 04p1~3 · 05p2~3 · 06p2~3) HEAD와 바이트 동일\n· 라이브 버전 `v223-qna-pietro-ep03-07`: index.html data-version `baby-meal-v223-qna-pietro-ep03-07` · style.css·app.js·mykitchen.js `?v=223-qna-pietro-ep03-07` · storage.json `?v=223-qna-pietro-ep03-07` · sw.js CACHE `baby-meal-v223-qna-pietro-ep03-07` + ep07 4컷 프리캐시(ep01~07 28컷 · 구 222 쿼리 참조 0)\n· 푸시 2026-12-29 09:31:59 KST → GitHub Pages 빌드 성공(run 52417632768 · 생성 09:32:05 KST · 완료 09:32:58 KST) → nyamkong.com v223 실측 09:34~09:35 KST (자산 sha256 로컬=라이브 33파일 100% 일치)\n1) 피에트로 컬러 라인 교체 8컷 + 07편 신규 4컷 (1000×562 WebP q88)\n· 원본 `work/yeoreum-office/assets/nyamkong/design/2026-12-29/qna-ep03-08-pietro-colorline/` ep03-p1·p2·p4, ep04-p4, ep05-p1·p4, ep06-p1·p4, ep07-p1·p4 + 기존 07편 유지 `downloads/nyamkong-qna-ep07-colorline-16x9/` p2_spoon_cup_closeup · p3_outdoor_flowers_tree (1344×756) → assets/*.webp 12장 (37~97KB · 원본 리사이즈 대비 평균 오차 1.4~2.4)\n· 03편(skip) p1 냉장고에 메모 붙이는 엄마 뒷모습 / p2 분유병·달력 / p4 매트 위 손뼉 마주치기 (p3 유지) · 04편(formula) p4 낮은 의자에 무릎 위 아기와 숟가락 (p1~3 유지) · 05편(effort) p1 부엌에서 냄비 젓기 / p4 볼 맞대고 꼭 안기 (p2·3 유지) · 06편(sweet) p1 고개 돌린 아기에게 숟가락 / p4 엄지 치켜세우는 아기 곁에 앉은 엄마 (p2·3 유지)\n· QNA_COMICS 의 교체된 8컷 alt 를 새 그림대로 갱신(무변경 컷 alt 그대로) · 기존 확정 캡션 4줄(01~06편)은 토씨 하나 변경 0 · 08편(raft)은 4컷 없음 유지\n2) 07편(refuse · 「안 먹어도 괜찮은 날이 있어요」) 신규 4컷\n· `QNA_COMICS.refuse` — no `07` · label `07편 · 4컷 만화` · aria `07편 4컷 만화` · 공유 기하 QNA_CL_GEOM · seed 101/220/330/440 · alt 4개 실제 그림대로 (p1 턱 괴고 고민하는 엄마·그릇·아기 손 / p2 그릇을 밀어 두는 손·파란 양손 컵 / p3 유모차 두고 꽃밭으로 걷는 아기와 엄마 / p4 오솔길 손잡고 걷기)\n· 확정 캡션 4줄 토씨 그대로(줄 나눔 [2,1,3,2] · 390px 실측 줄 폭 최대 255.1px ≤ 326):\n  1. `엄마는 네가 안 먹으면` / `내가 뭘 잘못했나? 싶어.`\n  2. `하지만 엄마는 알 것 같아.` (1줄)\n  3. `때로는 내가 당연하게 여겼던 따뜻하고 포근한 햇살,` / `아름답고 향기로운 꽃, 선선하고 달콤한 바람` / `모두 너에게는 새로운 것들이라는 걸.` (3줄)\n  4. `엄마와 함께 알아가자.` / `네 옆에서 함께 걸어 줄게.`\n· 크게 보기(`#qna-4cut-modal`) — `07편 · 4컷 만화` · ep07 4컷(프레임 330×185 ×4) · 캡션 4개(1·3·4번 `<br>` 1 · 2번 자동) · 줄마다 형광펜 스와시 · `× 닫기` · Esc · 포커스 복원 · Tab 트랩\n· `QNA_DATA.refuse` 본문 원문 13개 문자열 그대로(누락 0 · 순서 일치 · 여는 글 2문단 드롭캡 `어` · 인용구 · 01~03 · P.S. · `— 냠콩 매거진` · 다음 08편)\n3) 「← 목록」 복귀 초점 개선 (피에트로 nk-20c37307 댓글 반영 · 최소 수정)\n· 편 본문 `← 목록` 클릭 → `showQnaCover({ focus: true, focusKey: qnaIssueState.key })` → 표지의 방금 읽던 그 편 `[data-qna-issue]` 버튼(`.v21c-feat` 대표 카드 또는 `.v21c-row` 목록 행)으로 `focus()` (없으면 표지 제목 폴백 · 화면 밖이면 브라우저가 그 위치로 스크롤)\n· 표지 새 진입(탭 전환·`qnaEnterCover`)은 기존대로 초점 강제 없음 · 대표 랜덤 카드 유지·전체 제목·승인 표지는 그대로\n· 390 실측: 대표 편(effort) 읽고 복귀 → `.v21c-feat` focus · 목록 행 07편(refuse) 읽고 복귀 → `.v21c-row[data-qna-issue=refuse]` focus(화면 안 602~648px) · 라이브도 07편 읽고 복귀 시 07편 목록 행 focus 확인\n4) 목차 표지 — 랜덤 대표 후보 `01~07편 7개` 자동 포함(refuse 추가) · 08편 4컷 없음 유지 · 나머지 7편 목록 중복/누락 0\n검증 · 로컬 53/53 PASS (`work/nyamkong-v223/_v223_local_check.py` · `local_result.json`) — 정적(버전 · 12장 1000×562 WebP 원본 픽셀 일치 · 무변경 16장 HEAD 동일 · 교체 8장 HEAD와 다름 · QNA_COMICS 7편 img/alt 28 · 캡션·capLines·breaks · QNA_DATA.refuse 원문 · CSS 규칙 본문 HEAD와 동일 · 초점 코드 · 변경 범위 16개) + 390(목차 표지 QA · 랜덤 재진입 탭 5+새로고침 3 = 9회 모두 직전과 다름 [moment→daycare→refuse→effort→sweet→skip→daycare→sweet→skip] · ← 목록 초점 복귀 2경로 · 03~06 교체 8컷 alt·캡션 무변경 · 07편 4컷·캡션 [2,1,3,2]·원문 13문자열·모달 ×/Esc/Tab · 08편 4컷 없음 · 01·02 회귀 0 · 보관함 2편) · 320(표지·07편·모달 QA) · 1280(표지·본문 QA)\n· 라이브 25/25 PASS (`work/nyamkong-v223/_nyamkong_v223_live_check.py` · `live_result.json`) — nyamkong.com 실측 (Cloudflare `/cdn-cgi/rum` 비콘만 제외 · 콘솔 0 · 4xx 0 · 첫 실측에서 Cloudflare 엣지가 sw.js·구 경로 4컷을 잠시 구버전으로 물어 4건 FAIL → 재요청 시 갱신 확인 후 33파일 sha256 100% 일치로 25/25 PASS)\n· 자산 sha256: index.html 423a0bb8d3cd · style.css 5c28e65282fe · app.js b05c144787e0 · mykitchen.js 114cc1efe9c1 · sw.js 38b8f90f77a6 · ep07 p1 689ad835f698 · p2 2cebed487cec · p3 7427728389c8 · p4 5515f129aa3c · ep06 p1 3ba3c00ebaae · p4 a954c2d9ccd3 · ep05 p1 286c5b877985 · p4 d533dcfa826b · ep04 p4 4659eb03046a · ep03 p1 468be1ff60bf · p2 7b854aa6b88b · p4 76a891b33ea0 · ep01·02·무변경 컷 그대로\n· 라이브 랜덤 재진입 6회 [skip→formula→effort→moment→daycare→effort] 모두 직전과 다름 · QA(글자 ≥11.5px · 최소 대비 6.57:1 · 순검정 0 · 그림자 0 · 그라데이션 0 · radius>4 0 · 잘림 0 · 가로 넘침 0) · 캡처 01·02·03 순검정 0·근검정 0\n· 라이브 캡처 `downloads/nyamkong-v223-live/`: `01_ep07_live_390.png` · `02_ep07_modal_live_390.png` · `03_ep03_06_replaced_grid_390.png`(03·04·05·06편 교체 8컷 2×2 비교) (+ 로컬 미리보기 `downloads/nyamkong-v223-preview/` 9장 · 320·1280 포함)\n· 개인정보 0건 — 공개 저장소·공개 사이트 정보만 적었어요.",
+      "comments": []
+    },
     {
       "id": "nk-bcf4846b",
       "title": "[요청→피에트로] 궁금해요 나머지 18컷도 동일 그림체 통일 재작화 (총 32컷 100% 통일)",
@@ -1559,5 +1573,5 @@
       "comments": []
     }
   ],
-  "updatedAt": "2026-12-29T09:27:56+09:00"
+  "updatedAt": "2026-12-29T09:36:31+09:00"
 }
