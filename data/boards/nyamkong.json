@@ -17,6 +17,20 @@
   "updated": "2026-12-30",
   "cards": [
     {
+      "id": "nk-8fa84903",
+      "title": "냠콩 v234 홈 하단 「02 작은 편지」 — 엄마의 한 끼 편지 카드·작은 부엌의 차림 2×2 컬러 카드·스카이 찾기·풋터 하트 배포 (v234-home-bottom-letter)",
+      "summary": "사용자가 고른 「02 작은 편지」 시안대로 「냠콩」 홈 하단을 v234-home-bottom-letter로 다듬어 라이브 배포. 엄마의 한 끼를 크림-로즈 틴트 카드+상단 로즈 마스킹 테이프+로즈 밑줄 링크로, 작은 부엌의 차림을 노트 아이콘·왼쪽 컬러 바·같은 색 아이콘/화살표의 2×2 카드(스카이·세이지·라벤더·버터)로, 홈 검색 줄 찾기를 스카이 #3F6E8D로, 풋터 링크 위에 양옆 옅은 선+로즈 하트를 넣었다. v231 홈 상단·하단 5탭·v232 궁금해요·v233 5화면 무변경. 라이브 390·320@2x 검증(콘솔 오류 0·HTTP 오류 0·가로 넘침 0·목차 카드 전부 한 줄), GitHub Pages run 52658418084 success.",
+      "status": "완료",
+      "assignees": [
+        "토르"
+      ],
+      "updated": "2026-12-30",
+      "created": "2026-12-30",
+      "link": "https://nyamkong.com/",
+      "note": "[토르] 사용자가 `F9A22150…` 시안 중 **`02 작은 편지`**를 고르고 \"토르가 다듬어서 배포해줘 다듬을부분이 있으면\"이라 맡겨, 냠콩 홈(`#screen-home`) 하단을 **`v234-home-bottom-letter`**로 다듬어 배포·라이브 검증했습니다. 카드 `완료`.\n\n■ 커밋 · 배포 · 버전 (ipsaebyul/baby-meal-recipes main)\n· 기반 `b4f1a87`(v233) → **`616a7e3`** (`616a7e342891169bf430970487dca14851a77642`) feat(v234): 홈 하단 「02 작은 편지」 — 엄마의 한 끼 편지 카드·작은 부엌의 차림 2×2 컬러 카드·스카이 찾기·풋터 하트\n· GitHub Pages **run `52658418084` success** (headSha 616a7e3)\n· 버전 `v234-home-bottom-letter`: index.html `data-version=\"baby-meal-v234-home-bottom-letter\"` · style.css·mykitchen.js·app.js `?v=234-home-bottom-letter` · app.js `storage.json?v=234-home-bottom-letter` · sw.js `CACHE = 'baby-meal-v234-home-bottom-letter'` (구 v233 문자열 0)\n· 변경 4파일 +149/−23 — index.html · style.css · app.js · sw.js (모든 새 CSS는 `#screen-home .v21`로만 좁힘)\n\n■ 반영 1 — 엄마의 한 끼, 작은 편지 카드\n· 밀크 오트밀 띠 → 인셋 카드: 여백 `16px 18px 0` · radius 8 · 배경 `#FAF0F2` 크림-로즈 틴트 · 테두리 `1px solid rgba(176,116,126,.22)` · 배경 종이 이미지 제거\n· 상단 중앙 로즈 마스킹 테이프 `.v21-mom__tape` 38×10px `rgba(220,161,172,.66)` · −1.6° · 톱니 clip-path · `pointer-events:none` · `aria-hidden=\"true\"`\n· 하단 CTA: 무거운 분홍 박스 대신 로즈 밑줄 링크 「엄마 마음 잠깐 쉬기 →」 `#96505F` · 밑줄 `rgba(150,80,95,.42)` · 13.5px\n· 그릇 SVG 유지(62×55px · `#B0747E` · opacity .62로 시안 톤에 맞춤) · 문구 「엄마밥도 잊지말아요」·서브 카피 그대로\n· 서브 카피 `max-width: 162px`로 시안처럼 두 줄(「아기 밥 챙기느라 바쁜 날, / 따뜻한 한 끼도 함께 챙겨요.」)\n\n■ 반영 2 — 작은 부엌의 차림 (2×2 카드 목차)\n· 섹션 제목 앞 세이지 노트/체크 아이콘 `.v21-toc-hico` 17px · stroke `#4C7658` · `aria-hidden` · 제목 15px 잉크 `#3E332C`\n· 01~04 숫자 대신 카드 안 아이콘(와이어프레임 02 시안 그대로) · 유아식 레시피 옆 개수(68)는 작은 Jost 톤으로 유지\n· 카드: 반투명 크림 `rgba(255,253,248,.65)` · 옅은 테두리 `1px solid rgba(62,51,44,.08)` · radius 7 · 왼쪽 세로 컬러 바 3.5px(위아래 4px 인셋·r2)\n  - 우리집 냉장고 → 바 `#6C98B8` / 아이콘·화살표 `#3F6E8D` (스카이)\n  - 유아식 레시피 → 바 `#6E9578` / `#4C7658` (세이지)\n  - 우리 아이 관찰 노트 → 바 `#9C8DC0` / `#6D5E92` (라벤더)\n  - 잠깐 쉬어가요 → 바 `#C9A24A` / `#876627` (버터)\n· 카드 아래 옅은 구분선(`.v21-toc::after`) — 시안의 검색 줄 위 가는 선\n· 390px 카드 172×54~55px · 320px 카드 142×49~50px, 네 카드 제목·서브 모두 한 줄(실측 tt 97px·ds 126px 안에 들어감, 좁은 화면용 패딩·아이콘·14→13px·12.2→12px 축소)\n\n■ 반영 3 — 홈 하단 검색 줄\n· 둥근 종이 박스: 테두리 `rgba(62,51,44,.14)` · radius 8 · `rgba(255,253,248,.55)` · 포커스 시 스카이 테두리\n· `찾기` 글자 스카이 `#3F6E8D` · 12px 700 · 대비 약 5.2:1 (홈 활성 탭 `#3F6E8D`와 통일) · 검색 동작·폼 구조 그대로\n\n■ 반영 4 — 풋터\n· `냠콩 소개 · 전체 레시피 …` 바로 위 `.v21-foot__heart` — 13px 로즈 하트 SVG(`#C18B96` 스트로크·`aria-hidden`) + 양옆 `rgba(193,139,150,.34)→0` 그라데이션 옅은 선\n\n■ 보존 확인\n· v231 홈 상단(`10 냠콩의 작은 정원` 새싹·꽃 · `03 콩콩 컬러칩` 5색 · 냉장고 줄 · 레시피 노트 · 인기 TOP 3) 라이브 그대로 · 커스텀 하단 5탭 그대로(홈 활성 유지)\n· v232 궁금해요(삼각 깃발·책갈피 리본·컬러칩 배지·로즈 포인트) 그대로 · v233 5화면은 CSS를 건드리지 않음(풋터 하트는 `#screen-home`에만, 궁금해요에서 하트 미노출 확인)\n· 로컬 인터랙션: 목차 카드→냉장고/관찰 노트, 엄마 링크→궁금해요, 검색 「감자」→레시피 검색 정상 · 콘솔 오류 0\n\n■ 라이브 검증 (https://nyamkong.com · 390×844 @2x DPR · 320×640 @2x DPR · Playwright)\n· sw.js v234 (200·로컬 바이트 일치) · 미러(ipsaebyul.github.io) sw.js v234 · index.html data-version v234 · style.css·app.js·mykitchen.js 로컬 바이트 일치\n  (nyamkong.com index.html은 Cloudflare Web Analytics beacon 1줄만 자동 삽입된 상태로 저장소와 동일 — 저장소 밖 Cloudflare 기능)\n· 실측 390: 엄마 카드 x18 w354 h165.5 bg rgb(250,240,242) · 테이프 (175.9,919.1,38.3×11.1) pointer-events none aria-hidden true · CTA 색 rgb(150,80,95) 밑줄 rgba(150,80,95,.42) · 목차 제목 15px rgb(62,51,44) · 카드 바 rgb(108,152,184)/(110,149,120)/(156,141,192)/(201,162,74) · 찾기 rgb(63,110,141) · 풋터 하트 13×13 rgb(193,139,150)\n· 실측 320: 엄마 카드 x14 w292 · 목차 카드 142×49.3~50 전부 한 줄 · 넘침 0\n· 콘솔 오류 0 · HTTP 4xx/5xx 0 · 가로 넘침 0 (390·320) · 홈 활성 탭 home · 인기 TOP 3개 · recipe count 68\n· 캡처: `downloads/nyamkong-v234-live/01_live_home_bottom_390.png` · `02_live_home_bottom_320.png` · `03_live_home_top_390.png`(v231 상단 무변화) · 결과 `downloads/nyamkong-v234-live/result.json`\n· 검증 스크립트: `work/_nyamkong_v234_local.py` · `work/_nyamkong_v234_local_play.py` · `work/_nyamkong_v234_live_check.py`",
+      "comments": []
+    },
+    {
       "id": "nk-62a8fb75",
       "title": "냠콩 v233 나머지 5화면 컬러 포인트 + 상단 미니 장식 배포 (v233-all-page-points)",
       "summary": "승인 시안대로 유아식 레시피(세이지)·우리집 냉장고(스카이)·미니게임(버터)·마이페이지(라벤더)·엄마, 괜찮아요 글 읽기(로즈) 5개 화면에 컬러 포인트와 상단 미니 장식(새싹·물방울/구름·삼각 깃발·초승달/별)·책갈피 리본을 v233-all-page-points로 라이브 배포. 궁금해요 글 읽기 헤더의 겹친 짧은 밑줄은 빼고 전체 글 활성 밑줄만 유지. 홈 v231·궁금해요 목록 v232·하단 5탭·v228~v230 회귀 없음. 로컬·라이브 390@2x 시안 픽셀 일치(궁금해요는 밑줄 제거분만 차이), 콘솔 오류 0·HTTP 4xx/5xx 0·가로 넘침 0(390·320), GitHub Pages run 52656050031 success.",
@@ -1824,5 +1838,5 @@
       "comments": []
     }
   ],
-  "updatedAt": "2026-12-30T10:44:30+09:00"
+  "updatedAt": "2026-12-30T10:58:59+09:00"
 }
