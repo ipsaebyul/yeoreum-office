@@ -17,6 +17,20 @@
   "updated": "2026-12-30",
   "cards": [
     {
+      "id": "nk-9d09f267",
+      "title": "냠콩 v236 냉장고 2번째 탭·상단 정리 최종 배포 — 하단 5탭 색 교대·헤더 스카이 원형 냉장고 칩·유아식 레시피 「우리집 냉장고 →」 상단 우측 줄 (v236-fridge-nav)",
+      "summary": "사용자가 최종 확정한 v236-fridge-nav를 냠콩 라이브에 반영·배포. 하단 2번째 탭 「레시피」→「냉장고」(커스텀 냉장고 SVG, 클릭 시 #screen-fridge, 레시피·상세·보관기간·냉장고에서 활성). 5탭 색 교대(홈 세이지 #4C7658/#E3F0E3 ↔ 냉장고 스카이 #3F6E8D/#DCEFF8, 중복 0). 유아식 레시피는 헤더 원형 칩 없이 「우리집 냉장고 →」 알약만 헤더 아래 상단 우측 줄로(터치 44px), 메타 우측엔 즐겨찾기만. 궁금해요·미니게임·마이페이지 헤더 검색 왼쪽에 스카이 원형 칩(원 32px·SVG 18px·터치 44×44). 라이브 390·360·320@2x 검증(콘솔 0·HTTP 0·넘침 0·320 겹침 0), GitHub Pages run 52670191970 success.",
+      "status": "완료",
+      "assignees": [
+        "토르"
+      ],
+      "updated": "2026-12-30",
+      "created": "2026-12-30",
+      "link": "https://nyamkong.com/",
+      "note": "[토르] 사용자가 최종 확정한 **`v236-fridge-nav`**(\"여기까지 수정해서 배포해줘\")를 「냠콩」 라이브(`https://nyamkong.com`)에 반영·배포·검증했습니다. 카드 `완료`.\n\n■ 커밋 · 배포 · 버전 (ipsaebyul/baby-meal-recipes main)\n· 기반 `15016e7`(v235) → **`475bd19`** (`475bd19c86815d4bf0334d5cd529db3071f8ec66`) feat(v236): 냉장고를 하단 두 번째 탭으로 — 하단 5탭 색 교대 · 헤더 스카이 원형 냉장고 칩 · 유아식 레시피 「우리집 냉장고 →」 상단 우측 줄 (4파일 +103/−46)\n· GitHub Pages **run `52670191970` success** (headSha 475bd19)\n· 버전 `v236-fridge-nav`: index.html `data-version=\"baby-meal-v236-fridge-nav\"` · style.css·mykitchen.js·app.js `?v=236-fridge-nav` · app.js `storage.json?v=236-fridge-nav` · sw.js `CACHE = 'baby-meal-v236-fridge-nav'`\n\n■ 1. 하단 5탭 교체 (홈 · 냉장고 · 미니게임 · 궁금해요 · 마이 — 전 화면 11곳 공통)\n· 2번째 탭 「레시피」 → **「냉장고」**: spec.py 커스텀 냉장고 SVG(rect rx 3.3 + 문 선 3개) · data-nx=\"fridge\" · aria-label 제거 · 클릭 시 `#screen-fridge` 이동.\n· 유아식 레시피·상세·보관기간·냉장고에서 「냉장고」 탭 활성 유지(syncTopMenu — recipes/fridge 키 모두 같은 규칙), 홈은 「홈」 활성.\n· 5탭 5색 중복 0: 홈=세이지 `#4C7658`/조약돌 `#E3F0E3`/점 `#6E9578` · 냉장고=스카이 `#3F6E8D`/`#DCEFF8`/점 `#6C98B8` · 미니게임 `#876627`/`#F7EBCF`/점 `#9B7B3A` · 궁금해요 `#96505F`/`#F8E4E8`/점 `#B0747E` · 마이 `#6D5E92`/`#EAE4F5`/점 `#8273A8`. 미니게임·궁금해요·마이의 점 색은 승인 시안(work/nyamkong-fridge-v236-mockup-1230/spec.py + 렌더 픽셀 샘플)대로 v235 값 유지.\n· 비활성 `#74685F` 12px/500 · `aria-current=\"page\"` · iOS safe-area · 320/360/390 한 줄 유지(v235 그대로).\n· 레시피 접근 경로 유지: 냉장고 서브탭(냉장고/레시피/보관기간) · 홈 2×2 「유아식 레시피」 · 드로어 메뉴 · 검색.\n\n■ 2. 유아식 레시피(#screen-recipes) 중복 제거\n· 사용자 지시(\"유아식 레시피에는 알약은 빼고 우리집 냉장고만 둬도 될것같아\")대로 **헤더 원형 냉장고 칩 없음**.\n· 「우리집 냉장고 →」 스카이 알약(v233 모양 그대로)을 메타 줄에서 빼 **헤더 바로 아래 상단 우측 줄(.v236r-top)**로 올림 — `::after` top/bottom −11px·left/right −10px로 터치 44px 확인. 아래 메타 줄 우측은 「♡ 즐겨찾기」만.\n· 여백 재분배: 히어로 padding-top 34px · 목록 margin-top 21px (시안 수치 그대로 — 390 실측 head y0 h62 · top row y62 h34 · 알약 x267.3 y72 w102.7 h24 · hero y96 h190.4 · tabbar y777.9).\n\n■ 3. 비-레시피·비-냉장고 화면 헤더 스카이 원형 냉장고 칩 (궁금해요 · 미니게임 · 마이페이지)\n· 검색 아이콘 왼쪽에 원형 칩: 버튼 44×44 · 보이는 원 32px `#DCEFF8` · 링 `#C3DFEE` inset · 선/아이콘 `#3F6E8D` · SVG 18px · `aria-label=\"우리집 냉장고 열기\"` · 클릭 시 우리집 냉장고 이동.\n· 실측 390: 궁금해요 btn x214.7 y22 44×44 · 원 x220.7 32px · 검색 x260.7 · 메뉴 x342 (시안과 0.1px까지 동일). 미니게임·마이페이지 btn x252.\n· 320 좁은 화면 겹침 0: 궁금해요 제목 오른쪽 121.4 ↔ 칩 왼쪽 146.7(여유 25.3px) · 미니게임 118.4 ↔ 182 · 마이페이지 137 ↔ 182.\n· 홈은 로고 정중앙 대칭 보존을 위해 헤더 칩 없음(엽서 아래 「우리집 냉장고 →」 줄 44px · 하단 2번째 탭 「냉장고」로 즉시 접근).\n\n■ 라이브 검증 (https://nyamkong.com · 390×844 @2x · 360×780 @2x · 320×640 @2x · Playwright)\n· sw.js 200 `baby-meal-v236-fridge-nav` 로컬 바이트 일치 · 미러(ipsaebyul.github.io) sw v236 · index `data-version` v236·`?v=236-fridge-nav` 3종 확인 · style.css·app.js·mykitchen.js 로컬 바이트 일치 (index는 Cloudflare Web Analytics beacon 1줄 차이 외 동일)\n· 탭바 11곳 전부 `home:홈 | fridge:냉장고 | games:미니게임 | qna:궁금해요 | mypage:마이`, 5열 한 줄 · 활성/aria-current 화면별 일치\n· 동작: 하단 「냉장고」 → `#screen-fridge`(냉장고 활성) / 보관기간·상세 → 냉장고 활성 / 레시피 알약 → 냉장고 / 궁금해요·미니게임·마이페이지 칩 → 냉장고 모두 확인\n· 콘솔 오류 0 · HTTP 4xx/5xx 0 · 가로 넘침 0 (390·360·320 × 홈·레시피·궁금해요·미니게임·마이페이지)\n· 캡처: `downloads/nyamkong-v236-live/01_live_home_390.png` · `02_live_recipes_390.png` · `03_live_qna_390.png` · `04_live_games_390.png` (+ `05_live_fridge_390.png` · `06_live_mypage_390.png` · 320 5장) · 결과 `downloads/nyamkong-v236-live/result.json`\n· 검증 스크립트: `work/_nyamkong_v236_local.py` · `work/_nyamkong_v236_hit.py` · `work/_nyamkong_v236_live_check.py`",
+      "comments": []
+    },
+    {
       "id": "nk-e48fbac5",
       "title": "냠콩 v235 피에트로 검수 4건 반영 배포 — 궁금해요 뒤로가기 계층·하단 5탭 대비·터치 영역 44px·엄마밥 본문 가독성 (v235-pietro-polish)",
       "summary": "사용자 승인 피에트로 검수 4건(nc-5939e633, nc-d977e4b5)을 냠콩 라이브에 v235-pietro-polish로 반영·배포. 궁금해요는 4컷 확대→편→목차→이전 화면 순서의 브라우저 뒤로가기 계층(중복 history 누적 0, ← 목록의 대표 카드 유지·초점 복귀 그대로). 하단 5탭 비활성 #74685F(5.01:1)·12px/500(SVG 동일, 활성 조약돌·색·점·aria 유지, 320/360/390 한 줄). 홈 '우리집 냉장고→'·'엄마 마음 잠깐 쉬기→' min-height 44px(밑줄·위치 유지). 엄마밥도 잊지말아요 서브 본문 14px/1.6. 라이브 390·360·320@2x 검증(콘솔 0·HTTP 0·넘침 0), GitHub Pages run 52660656409 success.",
@@ -1859,5 +1873,5 @@
       "comments": []
     }
   ],
-  "updatedAt": "2026-12-30T11:15:13+09:00"
+  "updatedAt": "2026-12-30T12:24:07+09:00"
 }
