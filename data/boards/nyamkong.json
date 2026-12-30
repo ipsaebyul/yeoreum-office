@@ -17,6 +17,20 @@
   "updated": "2026-12-30",
   "cards": [
     {
+      "id": "nk-fa65f9f8",
+      "title": "냠콩 v232 궁금해요 로즈 포인트·최상단 삼각 깃발·책갈피 리본·파스텔 컬러칩 배지 배포 (v232-qna-rose)",
+      "summary": "사용자 승인 시안 IMG_6583대로 「궁금해요 · 매거진」 화면에 로즈 포인트(#B0747E/#96505F)와 최상단 삼각 깃발 가랜드, 대표 카드 책갈피 리본, 편 번호 스카이·버터·세이지·로즈 파스텔 컬러칩 배지를 v232-qna-rose로 라이브 배포. 홈 v231(10 냠콩의 작은 정원·03 콩콩 컬러칩)·하단 5탭·v228~v230·관찰 노트·보관함·의견함 보존. 라이브 390×844@2x 검증(콘솔 오류 0·HTTP 4xx/5xx 0·가로 넘침 0), GitHub Pages run 52649679941 success.",
+      "status": "완료",
+      "assignees": [
+        "토르"
+      ],
+      "updated": "2026-12-30",
+      "created": "2026-12-30",
+      "link": "https://nyamkong.com/",
+      "note": "[토르] 사용자가 `IMG_6583` 참고 시안으로 확정한 「궁금해요 · 매거진」 **로즈 포인트 + 최상단 삼각 깃발**을 냠콩 **`v232-qna-rose`**로 반영·배포·라이브 검증했습니다. 카드 `완료`.\n\n■ 커밋 · 배포 · 버전 (ipsaebyul/baby-meal-recipes main)\n· 기반 `7976423`(v231) → **`e79078d`** (`e79078dfdc511129665cf8b02f2347acd0e96afa`) feat(v232): 궁금해요 로즈 포인트·최상단 삼각 깃발·대표 카드 책갈피 리본·편 번호 파스텔 컬러칩 배지\n· GitHub Pages **run `52649679941` success** (headSha e79078d)\n· 버전 `v232-qna-rose`: index.html `data-version=\"baby-meal-v232-qna-rose\"` · style.css·mykitchen.js·app.js `?v=232-qna-rose` · app.js `storage.json?v=232-qna-rose` · sw.js `CACHE = 'baby-meal-v232-qna-rose'` (구 v231 문자열 0)\n· 변경 4파일 +67/−25 — index.html · style.css · app.js · sw.js (홈 마크업·레시피·manifest 변경 없음)\n\n■ 반영 1 — 최상단 삼각 깃발(가랜드) 장식 (`#screen-qna .v21q-head` 안 `.v21q-garland`)\n· 좌측 SVG 84×22 (스카이·세이지·버터·로즈 4깃발) · 우측 SVG 80×22 (라벤더·스카이·세이지·버터 4깃발), 가는 실선 #B9ADA1 0.8px 위에 파스텔 삼각 깃발\n· `pointer-events: none` · `aria-hidden=\"true\"` · svg에도 aria-hidden · `top: calc(1px + env(safe-area-inset-top))` safe-area 대응\n· 헤더 위 여백 6→22px로 늘려 깃발 끝(23px)이 헤더 바(22px~)와 겹치지 않아 검색·메뉴·홈 버튼 44×44 터치 영역 그대로 (실측: 홈 44×44·검색 81.3×44·메뉴 44×44)\n· 관찰 노트 서브탭에서도 같은 헤더라 함께 보임 · 홈(`#screen-home`) `.v21-garden` 새싹·꽃과 `.v21-chips` 5색 칩은 무변경\n\n■ 반영 2 — 로즈 포인트 컬러 (`#B0747E` 선·장식 / `#96505F` 작은 글씨, 대비 5.4:1)\n· `전체 글` 활성 서브탭 밑줄 #B0747E (span 좌우 여백 14px로 넓힘) · `우리 아이 관찰 노트` 활성도 동일\n· `냠콩 매거진` kicker → #96505F · 대표 카드 번호·태그(`01 · 엄마 마음`) → #96505F · `읽어 보기 ›` → #96505F(왼쪽 정렬로 시안과 맞춤)\n· `함께 읽을 이야기` 제목 앞 로즈 세로 포인트 바 `::before` 5×16px r2 #B0747E · `지난 고민 2편 →` 링크 #96505F\n\n■ 반영 3 — 대표 카드 책갈피 리본 (`.v21c-feat__ribbon`, aria-hidden)\n· 카드 상단 텍스트 영역 왼쪽 위에서 카드 윗선에 붙어 내려오는 18×24px 리본 SVG — 위 #C18B96 / 아래 V자 노치 #B0747E\n· 메타 줄 `min-height: 20px; padding-left: 24px`로 리본 오른쪽에 번호·태그, 제목은 리본 아래 폭 그대로\n· 대표 편 랜덤 로직(`qnaPickFeatured`) 그대로 — 번호는 편에 따라 01~08 동적\n\n■ 반영 4 — 편 번호 둥근 파스텔 컬러칩 배지 (`.v21c-row__no--sky/butter/sage/rose`)\n· `함께 읽을 이야기` 행 배지 29×26px r5 · 편 번호 기준 `(no-2) mod 4` 순환: 스카이 #3F6E8D/#DCEFF8 · 버터 #876627/#F7EBCF · 세이지 #4C7658/#E3F0E3 · 로즈 #96505F/#F8E4E8\n· 02→스카이 03→버터 04→세이지 05→로즈 06→스카이 07→버터 08→세이지 (대표가 01일 때 IMG_6583과 동일 순서), 대표가 다른 편이면 남은 번호가 그대로 순환\n· 숫자 글꼴 Jost 600 13px · 행 grid 29px / 1fr / 14px · gap 10px · padding 9px 0\n· 320px 이하: 배지 27×24 · 행 gap 8px · 제목 한 줄 유지 확인(320·360 가로 넘침 0)\n\n■ 보존 확인\n· v231 새 커스텀 하단 5탭 그대로(궁금해요 로즈 활성 #96505F) · 홈 v231 `10 냠콩의 작은 정원`(새싹·꽃, pointer-events none, aria-hidden) · `03 콩콩 컬러칩` 5색(#8FBDD8·#9DBE9B·#E2C077·#DCA1AC·#ADA0CC) 라이브 그대로\n· 대표 편 열기→`← 목록` 복귀 · 관찰 노트 서브탭 · 엄마 마음 보관함·1:1 비공개 의견함 진입 링크 정상 · v228(드롭캡 제거)·v229(냉장고 매칭)·v230(마늘 통일) 소스 변경 없음\n\n■ 라이브 검증 (https://nyamkong.com · 390×844 @2x DPR · Playwright)\n· sw.js `baby-meal-v232-qna-rose` (200·로컬 바이트 일치·구 v231 문자열 0) · 미러 sw.js v232 · index.html data-version v232 · style.css·app.js·mykitchen.js 로컬 바이트 일치\n· 궁금해요 실측: 깃발 좌 (0,1,84,22) 우 (310,1,80,22) · pointer-events none · aria-hidden true · 헤더 바 y=22 · 활성 밑줄 rgb(176,116,126) · kicker rgb(150,80,95) · 리본 (174.8, 227.3, 18, 24) · 포인트 바 5×16 rgb(176,116,126) · 배지 배경 rgb(220,239,248)/(247,235,207)/(227,240,227)/(248,228,232) · 보관함 링크 rgb(150,80,95) · 활성 탭 qna 색 rgb(150,80,95)\n· 콘솔 오류 0 · HTTP 4xx/5xx 0 · 가로 넘침 0 (390·360·320) · docH 966\n· 캡처: `downloads/nyamkong-v232-live/01_live_qna_rose_390.png` (궁금해요) · `downloads/nyamkong-v232-live/02_live_home_check_390.png` (홈 v231 무변화 확인) · 결과 `downloads/nyamkong-v232-live/live_result.json`\n· 검증 스크립트: `work/_nyamkong_v232_local.py` · `work/_nyamkong_v232_live_check.py`",
+      "comments": []
+    },
+    {
       "id": "nk-1a7ec50c",
       "title": "냠콩 홈 포인트(10 냠콩의 작은 정원·03 콩콩 컬러칩) + 새 커스텀 SVG 하단 5탭 배포 (v231-home-points)",
       "summary": "사용자 승인 시안 2(03 콩콩 컬러칩 본체 + 최상단 10 냠콩의 작은 정원 + 새 커스텀 SVG 하단 5탭)를 v231-home-points로 라이브 배포. 홈 마스트 새싹·꽃 장식과 5색 칩 줄, 냉장고 스카이 칩·링크, 골드 바+원형 크림 썸네일 노트, 세이지 바+원형 썸네일 TOP 3, 로즈 하트 '엄마의 한 끼', 전 화면 공통 하단 5탭(커스텀 SVG 5종·파스텔 조약돌·aria-current·safe-area) 교체. 로컬·라이브 390×844@2x 검증(콘솔·HTTP·가로 넘침 0), GitHub Pages run 52647458883 success.",
@@ -1796,5 +1810,5 @@
       "comments": []
     }
   ],
-  "updatedAt": "2026-12-30T09:40:50+09:00"
+  "updatedAt": "2026-12-30T09:55:37+09:00"
 }
