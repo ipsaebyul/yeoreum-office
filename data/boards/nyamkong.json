@@ -17,6 +17,20 @@
   "updated": "2026-12-30",
   "cards": [
     {
+      "id": "nk-67b32421",
+      "title": "냠콩 v238 우리집 냉장고 부엌 배너 1안 「보글보글 조리대」 교체·배포 (v238-fridge-banner)",
+      "summary": "사용자가 승인한 3안 중 1안 「보글보글 조리대」(banner_01_cooking.png 1024×439)로 「냠콩」 우리집 냉장고 상단 부엌 배너(assets/fridge_kitchen_banner.webp)를 교체·라이브 배포. WebP q87 RGB 1024×439·121,196바이트(구 47,602 → 새 121,196) · index.html 배너 src·alt·캐시버스팅 ?v=238-fridge-banner, sw.js CACHE·precache 포함 갱신, style.css·app.js·mykitchen.js·storage.json ?v=238 갱신. GitHub Pages run 52686261211 success(커밋 3cef8cf), Cloudflare 엣지 캐시 약 1분 뒤 반영. 라이브 390×844 @2x·320×568 @2x Playwright 55/55 PASS — naturalWidth 1024·naturalHeight 439·원비율 2.3326·크롭 0, 액자·테이프(58×16, −2.4°)·캡션·하단 5탭 냉장고 활성 무회귀, 콘솔 오류 0·HTTP 4xx/5xx 0·가로 넘침 0.",
+      "status": "완료",
+      "assignees": [
+        "토르"
+      ],
+      "updated": "2026-12-30",
+      "created": "2026-12-30",
+      "link": "https://nyamkong.com/",
+      "note": "[토르] 사용자가 승인한 **1안 · 보글보글 조리대**(`downloads/nyamkong-fridge-banner-mockups-1230/banner_01_cooking.png`, 1024×439)로 「냠콩」 `우리집 냉장고` 상단 부엌 배너를 교체하고 **`v238-fridge-banner`**로 라이브 배포·검증했습니다. 카드 `완료`.\n\n■ 커밋 · 배포 · 버전 (ipsaebyul/baby-meal-recipes main)\n· 기반 `e5226d5`(v237) → **`3cef8cf`** (`3cef8cf44172d07d1968bc0a403ede6670c9506d`) feat(v238): 우리집 냉장고 부엌 배너 1안 「보글보글 조리대」로 교체 — fridge_kitchen_banner.webp·alt·캐시버스팅 v238-fridge-banner (4파일: app.js·index.html·sw.js·assets/fridge_kitchen_banner.webp)\n· GitHub Pages **run `52686261211` success** (headSha 3cef8cf, build·deploy 모두 success)\n· 버전 `v238-fridge-banner`: index.html `data-version=\"baby-meal-v238-fridge-banner\"` · style.css·mykitchen.js·app.js `?v=238-fridge-banner` · app.js `storage.json?v=238-fridge-banner` · sw.js `CACHE = 'baby-meal-v238-fridge-banner'` (구 v237·v203 문자열 0)\n\n■ 1. 부엌 배너 교체 (1안 · 보글보글 조리대)\n· 원본: `downloads/nyamkong-fridge-banner-mockups-1230/banner_01_cooking.png` (1024×439 RGB PNG)\n· 산출: `assets/fridge_kitchen_banner.webp` — WebP lossy quality 87(method 6) · **121,196바이트**(구 47,602바이트) · 1024×439 RGB · **알파 없음** · 해상도 원본 그대로(리사이즈·크롭 0) · sha256 `e115b1a0626b7355f0990374b9dc0bf3245ba0362941a3506d5a337064301097`\n· 그림: 연분홍 냄비와 크림 냄비에 채소 수프가 보글보글 끓고, 도마에 대파·토마토·방울토마토, 뒤로 미니 밥솥·조리도구 꽂이, 창가 커튼과 화분, 세이지빛 수납장의 따뜻한 부엌.\n\n■ 2. index.html 마크업\n· `src=\"assets/fridge_kitchen_banner.webp?v=238-fridge-banner\"` (구 `?v=203-editorial-fridge`)\n· `alt=\"연분홍과 크림 냄비에 채소 수프가 보글보글 끓고 도마와 미니 밥솥이 놓인 따뜻한 부엌 그림\"` (구 「냉장고와 싱크대, 민트빛 수납장이 있는 부엌 그림」)\n· `width=\"1024\" height=\"439\"` 유지 · 액자(`.v21-photo`)·테이프(`.v21-tape`)·캡션 「있는 재료로도 충분한 하루」 마크업 무변화\n\n■ 3. sw.js precache\n· `'./assets/fridge_kitchen_banner.webp?v=238-fridge-banner'`로 갱신(구 `?v=203-editorial-fridge`) · `CACHE` 이름을 `baby-meal-v238-fridge-banner`로 올려 구버전 캐시(빈 배너·구 배너) 정리 · `style.css`·`app.js`·`mykitchen.js` precache 쿼리도 `?v=238-fridge-banner`로 일치\n\n■ 4. 라이브 검증 (https://nyamkong.com · 390×844 @2x · 320×568 @2x · Playwright · **55/55 PASS**, `downloads/nyamkong-v238-live/_result.json`)\n· HTTP: `sw.js` 200 `CACHE = 'baby-meal-v238-fridge-banner'` 로컬 바이트 일치 · index `data-version=\"baby-meal-v238-fridge-banner\"`·`?v=238-fridge-banner` 3종·배너 src·새 alt·구 v237/v203 문자열 0 (index.html은 Cloudflare Web Analytics beacon 1줄 주입분만 차이) · style.css·app.js·mykitchen.js 로컬 바이트 일치\n· `assets/fridge_kitchen_banner.webp?v=238-fridge-banner` **HTTP 200** · `content-type: image/webp` · 121,196바이트 · sha256 로컬 새 파일과 일치 · WebP 1024×439 RGB\n· 390×844 @2x: `우리집 냉장고` 활성 · **naturalWidth 1024 / naturalHeight 439 / complete true** · 표시 비율 2.3326(1024/439, 크롭 0, object-fit fill) · 액자 `.v21-photo` x20 y120.55 w350 h161.33 (padding 8px 8px 9px · 1px #E2D6C4 테두리 · #FFFCF6 바탕) · 테이프 `.v21-tape` 58×16 · rotate(−2.4°) · 액자 위쪽(y112.34)에 노출 · 캡션 「있는 재료로도 충분한 하루」 · 서브탭 3개(냉장고 활성) · **하단 5탭 홈·냉장고·미니게임·궁금해요·마이, 냉장고 활성**, 탭바 y777.9 h66.1 bottom 844\n· 320×568 @2x: 동일 통과 — naturalWidth 1024 / naturalHeight 439 · 비율 2.3328 · 액자 x14 y120.55 w292 h136.45 · 테이프 58×16 rotate(−2.4°) y112.34 · 하단 5탭 냉장고 활성·탭바 y501.9 h66.1 bottom 568\n· 콘솔 오류 0 · HTTP 4xx/5xx 0 · 가로 넘침 0 (390·320)\n· 캡처: `downloads/nyamkong-v238-live/01_live_fridge_banner_390.png` · `downloads/nyamkong-v238-live/02_live_fridge_banner_320.png` — read_file로 직접 열어 새 1안 배너가 깨끗하게(흐림·깨짐 없이) 렌더링되고 액자·테이프·캡션·하단 5탭 무회귀임을 확인\n· 검증 스크립트: `work/_nyamkong_v238_live_check.py`\n· 배포 직후 Cloudflare 엣지 캐시가 v237 HIT(약 1분) → 재요청 MISS로 v238 반영 확인(14:25:38 HIT v237 → 14:25:53 MISS v238). 검증은 반영 후 재실행.",
+      "comments": []
+    },
+    {
       "id": "nk-9673bb77",
       "title": "냠콩 v237 피에트로 검수 2건 반영 배포 — 궁금해요 관찰 노트 서브탭 history 복원·편 번호 파스텔 배지 2색 글자 대비 보강 (v237-qna-polish)",
       "summary": "사용자 승인 피에트로 v235 검수(nc-705b85e1) 2건을 냠콩 라이브에 v237-qna-polish로 반영·배포. 궁금해요 history state에 서브탭을 qt:'guide'(관찰 노트)/qt:'posts'(전체 글)로 저장해 홈→관찰 노트→뒤로(홈)→앞으로가기 시 노트 탭 그대로 복원(기존 08편→컷 확대→뒤로×3 계층·대표 카드 고정·초점 복귀·history 누적 0 그대로). 편 번호 배지 글자 버터 #7F5F24·세이지 #456D51(배경 무변화, 4.98:1·5.01:1). 라이브 390·320@2x 56/56 PASS(콘솔 0·HTTP 0·넘침 0), GitHub Pages run 52676185117 success. 모바일 첫 화면 실측: 390은 8편 모두 노출, 320은 6편 전체+1편 부분.",
@@ -1887,5 +1901,5 @@
       "comments": []
     }
   ],
-  "updatedAt": "2026-12-30T13:09:24+09:00"
+  "updatedAt": "2026-12-30T14:28:00+09:00"
 }
