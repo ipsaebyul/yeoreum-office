@@ -17,6 +17,20 @@
   "updated": "2026-12-30",
   "cards": [
     {
+      "id": "nk-1a7ec50c",
+      "title": "냠콩 홈 포인트(10 냠콩의 작은 정원·03 콩콩 컬러칩) + 새 커스텀 SVG 하단 5탭 배포 (v231-home-points)",
+      "summary": "사용자 승인 시안 2(03 콩콩 컬러칩 본체 + 최상단 10 냠콩의 작은 정원 + 새 커스텀 SVG 하단 5탭)를 v231-home-points로 라이브 배포. 홈 마스트 새싹·꽃 장식과 5색 칩 줄, 냉장고 스카이 칩·링크, 골드 바+원형 크림 썸네일 노트, 세이지 바+원형 썸네일 TOP 3, 로즈 하트 '엄마의 한 끼', 전 화면 공통 하단 5탭(커스텀 SVG 5종·파스텔 조약돌·aria-current·safe-area) 교체. 로컬·라이브 390×844@2x 검증(콘솔·HTTP·가로 넘침 0), GitHub Pages run 52647458883 success.",
+      "status": "완료",
+      "assignees": [
+        "토르"
+      ],
+      "updated": "2026-12-30",
+      "created": "2026-12-30",
+      "link": "https://nyamkong.com/",
+      "note": "[토르] 사용자가 승인한 시안 2(**`03 콩콩 컬러칩` 본체 + 최상단 `10 냠콩의 작은 정원` + 새 커스텀 SVG 하단 5탭**)를 냠콩 **`v231-home-points`**로 반영·배포·라이브 검증했습니다. 카드 `완료`.\n\n■ 커밋 · 배포 · 버전 (ipsaebyul/baby-meal-recipes main)\n· 기반 `fe79a96`(v230) → **`7976423`** (`79764231ed81fb6b800a9f94294504ce3655a50c`) feat(v231): 홈 포인트(10 냠콩의 작은 정원·03 콩콩 컬러칩) + 새 커스텀 SVG 하단 5탭\n· GitHub Pages **run `52647458883` success** (headSha 7976423)\n· 버전 `v231-home-points`: index.html `data-version=\"baby-meal-v231-home-points\"` · style.css·mykitchen.js·app.js `?v=231-home-points` · app.js `storage.json?v=231-home-points` · sw.js `CACHE = 'baby-meal-v231-home-points'` (구 v230 문자열 0)\n· 변경 4파일 +250/−167 — index.html · style.css · app.js(storage.json 버전 쿼리 1곳) · sw.js (레시피 데이터·manifest·rss 변경 없음)\n\n■ 반영 1 — 최상단 「10 냠콩의 작은 정원」 (홈 마스트)\n· 왼쪽 위 새싹 한 잎 SVG(36×24, left 10 · top 3, #86A97F/#B6D3A2/#C8DEB4) · 오른쪽 위 분홍 꽃+반짝임·점 SVG(42×24, right 10 · top 3) — `.v21-garden` (`aria-hidden=\"true\"` · `pointer-events: none`), safe-area-top과 함께 내려앉음\n· 로고 아래 **5색 콩콩 컬러칩 줄**(13×3 r2, gap 5): 스카이 #8FBDD8 · 세이지 #9DBE9B · 버터 #E2C077 · 로즈 #DCA1AC · 라벤더 #ADA0CC\n· 시안 실측대로 마스트 87.8px(바 42 · 아이콘 20/1.4 · 락업 40 · 한 줄 margin 1) · 히어로 위 여백 26→14 · 메뉴/검색 버튼 44×44 터치 영역·기능 그대로\n\n■ 반영 2 — 홈 본체 `03 콩콩 컬러칩` 포인트\n· 냉장고 줄: 스카이 칩 아이콘(22×22 r7 #DCEFF8 · 선 #5A89A8) + `우리집 냉장고 →` 스카이 #3F6E8D·밑줄 rgba(63,110,141,.5) + 줄 위 1px 구분선\n· 엄마의 레시피 노트: 제목 앞 **골드 세로 바**(5×16 #C99A3F) + **원형 크림 썸네일 칩**(100×100 r50% #FFF3E0, object-fit cover) · 카드 여백·글자 크기·체크 줄·손글씨 메모(18px, `text-wrap: balance`)·팁 11.3px 시안 값으로 정리, `레시피 펼쳐보기` 밑줄 복원\n· 인기 레시피 TOP 3: **세이지 세로 바**(5×14 #7FA98A) + kicker #4C7658 + **원형 썸네일 46px**(rank 16·열 간격 10)\n· 엄마의 한 끼 띠: 로즈 하트 아이콘(17px 선 #B0747E) + kicker #96505F · 여백/그림자리·줄바꿈 시안 값\n· 기존 데이터 바인딩·버튼·랜덤 대표 레시피·`v229` 냉장고 매칭·`v230` 마늘 통일 패치·계절 엽서 랜덤 로직 무변경(실데이터로 유지 확인: 오늘 버터 당근볶음 · TOP 3 3개 · 연어 덮밥·토마토 스튜 `다진 마늘`)\n\n■ 반영 3 — 새 하단 5탭 (전 화면 공통)\n· 직접 그린 커스텀 SVG 5종(24 viewBox, stroke 1.7, 둥근 캡/조인): 홈=둥근 지붕 집+창 · 레시피=김 오르는 그릇+스푼 · 미니게임=조이패드+십자+별 · 궁금해요=말풍선+물음표 · 마이=두 잎 새싹 사람\n· 비활성 #9D9289(바탕 투명) / 활성 = 파스텔 조약돌(44×30 유기적 radius) + 짙은 선·라벨 + 13×2.5 점: 홈 #3F6E8D·#DCEFF8 / 레시피 #4C7658·#E3F0E3 / 미니게임 #876627·#F7EBCF / 궁금해요 #96505F·#F8E4E8 / 마이 #6D5E92·#EAE4F5\n· index.html 11개 화면 탭바 마크업 교체(홈·냉장고·레시피·상세·보관기간·미니게임·궁금해요·보관함·의견함·운영진 관리·마이페이지) · style.css 화면별 덮어쓰기 7블록 제거하고 `#app .v21-tabbar …` 단일 규칙으로 통일 · `aria-current=\"page\"`·키보드 포커스(2px deep)·iOS safe-area(`max(7px, env(safe-area-inset-bottom))`) 유지\n\n■ 검수\n· 승인 시안 실측과 주요 좌표 일치: 마스트 87.8 · 사진 101.8~309.9 · 냉장고 342.9~373.9 · 노트 383.9~677.1 · TOP 1위 행 713.6~776.6(탭바 위 2px 여유) · 탭바 y 778.6 h 65.4 · 활성 탭 51.4\n· 로컬: 390×844@2x / 1280 / 320 — 가로 넘침 0 · 콘솔 오류 0 · HTTP 4xx/5xx 0 · 5탭 클릭 전환·활성/aria·메뉴 드로어 열고 닫기·키보드 Enter 전환 OK · 11개 화면 탭바 활성 색 확인(운영진 관리=마이 활성 포함)\n· 라이브: `https://nyamkong.com/sw.js` CACHE `baby-meal-v231-home-points` · index `data-version`·`?v=231-home-points` · style.css/app.js/mykitchen.js/sw.js 로컬 바이트 일치(라이브 index는 Cloudflare Web Analytics 비콘 367B 주입분만 차이) · 미러 `ipsaebyul.github.io/baby-meal-recipes` sw.js v231\n· 라이브 캡처(390×844 @2x): `downloads/nyamkong-v231-live/01_live_home_390.png`(홈) · `02_live_nav_recipes_390.png`(레시피 활성) · `03_live_nav_qna_390.png`(궁금해요 활성) — 콘솔 오류 0 · HTTP 4xx/5xx 0 · 가로 넘침 0\n· 시안과의 미세 차이: 메모 줄바꿈은 동적 문장이라 `<br>` 대신 `text-wrap: balance`(오늘 문장은 「…퍽퍽하지 / 않고 당근 특유의 단맛이 올라와요.」로 두 줄) · 마스트 배경은 기존 한지 종이 그대로(시안은 단색 #FFFDF8 근사)",
+      "comments": []
+    },
+    {
       "id": "nk-1030caf8",
       "title": "냠콩 레시피 6종 마늘 표기 통일·배포 (v230-garlic-unify)",
       "summary": "레시피 6종의 마늘 표기를 '다진 마늘'(5종)·'통마늘'(수육)로 통일해 v230-garlic-unify로 배포. HTML 재료·단계·meta·JSON-LD·rss와 app.js RECIPE_CONTENT_PATCHES 갱신, recipes/manifest.json 72/72 sha256 일치, GitHub Pages run 52551604653 success, nyamkong.com 라이브 확인. Supabase 원본 행용 선택 SQL 파일 별도.",
@@ -1775,5 +1789,5 @@
       "comments": []
     }
   ],
-  "updatedAt": "2026-12-30T00:26:55+09:00"
+  "updatedAt": "2026-12-30T09:40:50+09:00"
 }
