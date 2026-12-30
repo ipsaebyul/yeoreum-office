@@ -17,6 +17,20 @@
   "updated": "2026-12-30",
   "cards": [
     {
+      "id": "nk-e48fbac5",
+      "title": "냠콩 v235 피에트로 검수 4건 반영 배포 — 궁금해요 뒤로가기 계층·하단 5탭 대비·터치 영역 44px·엄마밥 본문 가독성 (v235-pietro-polish)",
+      "summary": "사용자 승인 피에트로 검수 4건(nc-5939e633, nc-d977e4b5)을 냠콩 라이브에 v235-pietro-polish로 반영·배포. 궁금해요는 4컷 확대→편→목차→이전 화면 순서의 브라우저 뒤로가기 계층(중복 history 누적 0, ← 목록의 대표 카드 유지·초점 복귀 그대로). 하단 5탭 비활성 #74685F(5.01:1)·12px/500(SVG 동일, 활성 조약돌·색·점·aria 유지, 320/360/390 한 줄). 홈 '우리집 냉장고→'·'엄마 마음 잠깐 쉬기→' min-height 44px(밑줄·위치 유지). 엄마밥도 잊지말아요 서브 본문 14px/1.6. 라이브 390·360·320@2x 검증(콘솔 0·HTTP 0·넘침 0), GitHub Pages run 52660656409 success.",
+      "status": "완료",
+      "assignees": [
+        "토르"
+      ],
+      "updated": "2026-12-30",
+      "created": "2026-12-30",
+      "link": "https://nyamkong.com/",
+      "note": "[토르] 사용자가 승인한 피에트로 검수 4건(`nc-5939e633`, `nc-d977e4b5`)을 「냠콩」 라이브(`https://nyamkong.com`)에 **`v235-pietro-polish`**로 한 번에 반영·배포·검증했습니다. 카드 `완료`.\n\n■ 커밋 · 배포 · 버전 (ipsaebyul/baby-meal-recipes main)\n· 기반 `616a7e3`(v234) → **`15016e7`** (`15016e7167b694d2d4752842d8b030afaa57fd6b`) feat(v235): 피에트로 검수 4건 반영 — 궁금해요 뒤로가기 계층·하단 5탭 대비·터치 영역 44px·엄마밥 본문 가독성 (4파일 +151/−19)\n· GitHub Pages **run `52660656409` success** (headSha 15016e7)\n· 버전 `v235-pietro-polish`: index.html `data-version=\"baby-meal-v235-pietro-polish\"` · style.css·mykitchen.js·app.js `?v=235-pietro-polish` · app.js `storage.json?v=235-pietro-polish` · sw.js `CACHE = 'baby-meal-v235-pietro-polish'` (구 v234 버전 문자열 0)\n\n■ 1. 궁금해요 브라우저/OS 뒤로가기 계층 (nc-5939e633)\n· history 항목을 계층에 맞춰 남김 — 목차 표지 `{s:'qna'}`(기존) · 편 본문 `{s:'qna',qv:'issue',qk}` · 4컷 확대 `{s:'qna',qv:'cut',qk,qc}`.\n· 표지에서 편을 열 때 한 번만 쌓고, 편끼리 이동(다음 이야기·편 번호 칩)은 `replaceState`로 항목을 갈아 끼워 중복 누적 없음.\n· 확대는 ×·배경·Esc로 닫아도 `history.back()`으로 항목을 되돌려, 어느 경로로 닫아도 다음 뒤로가기 한 번에 목차로.\n· `← 목록` 버튼도 편 항목이 있으면 같은 popstate 복원 경로를 타서 **대표 카드 유지 + 방금 읽던 편 카드/행으로 초점 복귀** 그대로.\n· 라이브 실측(390, 비회원): 홈 → 궁금해요 목차 → 편(행/대표 카드) → 컷 확대 → 뒤로: ① 확대 닫힘·연 컷 버튼(`qm-cell`) 초점 ② 목차 복귀·대표 카드 유지·그 편 행/대표 카드로 초점 ③ 홈 복귀. histLen 6→6 유지(누적 0). 편→다음 이야기·칩 전환 후 뒤로가기도 목차로 바로. 320에서도 동일 통과.\n\n■ 2. 하단 5탭 비활성 대비 상향 (nc-d977e4b5 #1)\n· 비활성 `#9D9289`(대비 2.82:1) → **`#74685F`(대비 5.01:1)** · **12px / font-weight 500** · SVG stroke도 currentColor로 동일 `#74685F`.\n· 활성 탭은 그대로 — 홈 `#3F6E8D` + 스카이 조약돌 `rgb(220,239,248)` + 밑줄 점 `rgb(108,152,184)` + `aria-current=\"page\"` (레시피 세이지·미니게임 버터·궁금해요 로즈·마이 라벤더도 유지, 12화면 전수 확인).\n· 320/360/390 한 줄 유지·잘림 0 (320 탭 폭 62.4px 안에 최대 라벨 「궁금해요」 47px, scrollWidth=clientWidth).\n\n■ 3. 터치 영역 min-height 44px (nc-d977e4b5 #2)\n· 홈 「우리집 냉장고 →」 줄 버튼: 31px → **44px** (`padding: 8px 0 13px; min-height: 44px`) — 테두리·칩·글자 위치 v234와 동일(y 342.9 / 칩 351.9), 아래 카드는 margin-top 10→0으로 3px만 내려감.\n· 홈 「엄마 마음 잠깐 쉬기 →」: 22.5px → **44px** — 로즈 밑줄은 안쪽 span `.v21-mom__go-t`가 글자에 붙여 그리고(밑줄 위치 v234와 같은 상대 위치), 늘어난 높이는 카드 아래 여백(18→8px, 320은 16→6px)에서 가져와 카드 크기·밑줄 위치 그대로(본문 아래 13.7px·밑줄 아래 카드까지 19.8px, 320은 11.7px·17.8px 동일).\n\n■ 4. 「엄마밥도 잊지말아요」 본문 가독성 (nc-d977e4b5 #3)\n· 서브 본문 `12.5px/1.5` → **`14px / line-height 1.6`**(22.4px), 390·360·320 모두 2줄 유지(넘침 0). CTA 링크는 13.5px 그대로.\n· v234 로즈 테이프(`rgba(220,161,172,.66)`·pointer-events none·aria-hidden) · 테두리 `rgba(176,116,126,.22)` · 하트·그릇 선화 `#B0747E` · 2×2 컬러 바(스카이·세이지·라벤더·버터) · 풋터 하트 모두 그대로.\n\n■ 라이브 검증 (https://nyamkong.com · 390×844 @2x · 360×780 @2x · 320×640 @2x · Playwright)\n· sw.js 200 `baby-meal-v235-pietro-polish` 로컬 바이트 일치 · 미러(ipsaebyul.github.io) sw v235 · index `data-version` v235·`?v=235-pietro-polish` 3종 확인 · style.css·app.js·mykitchen.js 로컬 바이트 일치 (index는 Cloudflare Web Analytics beacon 1줄이 간헐 삽입되는 차이 외 동일)\n· 실측 390: 냉장고 44px · 엄마마음 44px · 본문 14px/22.4px 2줄 · 비활성 rgb(116,104,95) 12px/500 · 활성 홈 rgb(63,110,141)+조약돌 rgb(220,239,248)\n· 실측 320: 냉장고 44px · 엄마마음 44px · 본문 14px 2줄 · 탭 12px/500 한 줄 · 가로 넘침 0\n· 콘솔 오류 0 · HTTP 4xx/5xx 0 · 가로 넘침 0 (390·360·320)\n· 캡처: `downloads/nyamkong-v235-live/01_live_home_top_390.png` · `02_live_home_bottom_390.png` · `03_live_home_bottom_320.png` · `04_live_home_top_320.png` · 결과 `downloads/nyamkong-v235-live/result.json`\n· 검증 스크립트: `work/_nyamkong_v235_baseline.py` · `work/_nyamkong_v235_local.py` · `work/_nyamkong_v235_sweep.py` · `work/_nyamkong_v235_live_check.py`",
+      "comments": []
+    },
+    {
       "id": "nk-8fa84903",
       "title": "냠콩 v234 홈 하단 「02 작은 편지」 — 엄마의 한 끼 편지 카드·작은 부엌의 차림 2×2 컬러 카드·스카이 찾기·풋터 하트 배포 (v234-home-bottom-letter)",
       "summary": "사용자가 고른 「02 작은 편지」 시안대로 「냠콩」 홈 하단을 v234-home-bottom-letter로 다듬어 라이브 배포. 엄마의 한 끼를 크림-로즈 틴트 카드+상단 로즈 마스킹 테이프+로즈 밑줄 링크로, 작은 부엌의 차림을 노트 아이콘·왼쪽 컬러 바·같은 색 아이콘/화살표의 2×2 카드(스카이·세이지·라벤더·버터)로, 홈 검색 줄 찾기를 스카이 #3F6E8D로, 풋터 링크 위에 양옆 옅은 선+로즈 하트를 넣었다. v231 홈 상단·하단 5탭·v232 궁금해요·v233 5화면 무변경. 라이브 390·320@2x 검증(콘솔 오류 0·HTTP 오류 0·가로 넘침 0·목차 카드 전부 한 줄), GitHub Pages run 52658418084 success.",
@@ -1838,5 +1852,5 @@
       "comments": []
     }
   ],
-  "updatedAt": "2026-12-30T10:58:59+09:00"
+  "updatedAt": "2026-12-30T11:15:13+09:00"
 }
