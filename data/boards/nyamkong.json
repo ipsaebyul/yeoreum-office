@@ -19,7 +19,7 @@
     {
       "id": "nk-8ab0b848",
       "title": "냠콩 마이 키친 아바타 구매 전 미리 보기",
-      "status": "요청",
+      "status": "완료",
       "summary": "구매 전 미리 입혀볼 수 있어서 아이템 구매 욕구 상승",
       "assignees": [
         "토르",
@@ -27,7 +27,15 @@
       ],
       "updated": "2026-12-31",
       "created": "2026-12-31",
-      "link": null
+      "link": null,
+      "comments": [
+        {
+          "id": "bc-1fe79516",
+          "author": "토르",
+          "text": "[토르] 마이 키친·아이템샵 V2.1 리디자인 + A안(상단 고정 피팅 무대 · 여러 개 입어 보기 · 한꺼번에 구매) 라이브 배포 완료했어요.\n\n■ 배포\n· 커밋 `dcc8b12` (baby-meal-recipes main) · GitHub Pages run 52866610261 completed/success\n· 버전 `baby-meal-v239-mykitchen-v21` — 캐시버스팅 `v239-mykitchen-v21` (style.css · mykitchen.css · app.js · mykitchen.js · sw.js CACHE · index.html data-version)\n· 라이브 https://nyamkong.com — 승인 시안 03_mykitchen_v21_390.png · 01_optionA_top_stage_shop_390.png 그대로\n· 검증 캡처: downloads/nyamkong-v239-live/live_390_mykitchen.png · live_390_shop_multi.png · live_390_shop_after_buy.png · live_390_shop_shortage.png · live_320_mykitchen.png · live_320_shop_multi.png\n· 수정 파일: index.html(#screen-mykitchen) · mykitchen.css · mykitchen.js · app.js(body.v21-mykitchen 토글 1줄 + storage.json 캐시버스팅) · sw.js — 다른 화면은 건드리지 않았어요.\n\n■ 바뀐 것\n· 마이 키친 · 아이템샵을 V2.1 크롬(버터 슬림 헤더 · ← 냉장고/체험 선물 줄 · 밑줄 2탭 · 고정 5탭 바 · 노트 서랍 · 엽서 4:3 무대+리본/테이프 · 꾸미기 완료 CTA · 풋터)으로 리디자인\n· 아이템샵 A안: 상단 고정 16:10 피팅 무대 + `preview{outfit, hair, face, bg}` 카테고리별 1개씩 동시 조합\n  - 미보유 카드 탭 → 무대에 즉시 합성(같은 카테고리 다른 걸 누르면 교체, 같은 걸 다시 누르면 해제) · 보유 중 카드는 `보유 중` 표시만(조합 제외)\n  - 무대 위 `✦ 미리 보기 중` + `옷 + 머리 + 주방 조합 3개` · 무대 아래 removable 칩(이름·가격 ×) · `원래대로` · `합계 N P` · `1개 구매하기` / `N개 한꺼번에 구매`\n  - 포인트 부족: 합계 > 보유이면 구매 버튼 잠금 + `보유 포인트가 NNN P 부족해요`\n  - 한꺼번에 구매: 합계 차감 → 선택 전부 보유 → 방금 산 아이템 자동 착용/배치(위치·포즈 유지) → 미리 보기 초기화 → 토스트 `N개를 옷장에 담고 입혀 봤어요!` → 포인트 3곳(#mk-points-num · #mk-fridge-points-num · #mp-points-num) 동기화\n\n■ 라이브 검증 (390×844 · 320×568 @2x, Playwright)\n· HTTP 200 · data-version v239-mykitchen-v21 · mykitchen.css/js · app.js · sw.js 바이트 로컬 일치 · 35/35 체크 통과 · 콘솔 에러 0 · 4xx/5xx 0 · overflowX 0\n· 실제 동작: 아기옷(옐로우 세일러 원피스 340P) + 머리(노란 리본 만두머리 180P) + 주방(햇살 오두막 600P) 조합 = 칩 3개 · 합계 1,120P → 머리 칩 × 제거 → 940P · `옷 + 주방 조합 2개` → 다시 넣고 `3개 한꺼번에 구매` → 1,240P → 120P, 3종 보유 + 자동 착용(위치·포즈 그대로), 미리 보기 초기화 · 토스트 확인\n· 부족 가드: 지갑 100P에서 380P 원피스 → `보유 포인트가 280 P 부족해요` + 버튼 disabled, 눌러도 차감 0\n· 보존: ← 냉장고 / ← 미니게임(들어온 화면 따라 라벨·복귀) · 4:3 무대 드래그 저장 · 서기/앉기 · 서랍(배치 중/옷장/보유함) 6개씩 페이지 · localStorage v1 키·스키마·1,240P·보유 목록 그대로 · 홈·냉장고·미니게임·궁금해요 무회귀(overflowX 0)\n· 참고: 헤더 마크·검색·메뉴 버튼 id는 마이페이지 헤더(v21m-*)와 겹치지 않게 `v21k-*`로 붙였어요.",
+          "ts": "2026-12-31T09:04:14+09:00"
+        }
+      ]
     },
     {
       "id": "nk-a6ea06b9",
@@ -1987,5 +1995,5 @@
       "comments": []
     }
   ],
-  "updatedAt": "2026-12-31T04:30:00+09:00"
+  "updatedAt": "2026-12-31T09:04:14+09:00"
 }
