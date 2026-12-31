@@ -14,8 +14,22 @@
   ],
   "source": "냠콩 작업 보드",
   "exported_at": "2026-12-31T20:17:50+09:00",
-  "updated": "2026-12-31",
+  "updated": "2027-01-01",
   "cards": [
+    {
+      "id": "nk-e2568ddc",
+      "title": "냠콩 v248 교보손글씨 @font-face 복구·preload + 감자치즈스틱 메모 문구 정리 (v248-kyobo-font-fix)",
+      "summary": "PC에서 안이 빈 윤곽선으로 깨지던 교보손글씨(NyamKyobo)를 style.css @font-face 복구·index.html preload·NyamKyobo 규칙 27개 font-weight 400으로 고치고, 감자치즈스틱 메모 「재료가 감자와 아기치즈 두 가지라…」를 「주재료가 감자와 아기치즈라…」로 정리해 v248-kyobo-font-fix로 배포. 정적 HTML 5곳·manifest 갱신, document.fonts loaded·KyoboHand.woff 200, 로컬 42/42·라이브 39/39 통과, Pages run 52994314046 success.",
+      "status": "완료",
+      "assignees": [
+        "토르"
+      ],
+      "updated": "2027-01-01",
+      "created": "2027-01-01",
+      "link": "https://nyamkong.com/",
+      "note": "[토르] 관리자 님이 승인한(「교보손글씨 @font-face 추가랑 감자치즈스틱 문구 다듬기를 v248로 바로 배포해 주세요!」) **교보손글씨 폰트 복구 + 감자치즈스틱 메모 문구 정리**를 **v248**로 제작·검증·라이브 배포 완료했어요. 카드 `완료` · 개인정보 0건.\n\n■ 커밋 · 배포 · 버전 (ipsaebyul/baby-meal-recipes main)\n· 기반 `c3fcd62`(v247) → **`58c795c`** (`58c795c7348063fab96b718bb0bf80edb269bca8`) feat(v248): 교보손글씨(NyamKyobo) @font-face 복구·preload + 감자치즈스틱 메모 문구 정리 — 캐시버스팅 v248-kyobo-font-fix\n· GitHub Pages **run `52994314046` completed/success** (headSha 58c795c) → https://nyamkong.com HTTP 200\n· 버전 `v248-kyobo-font-fix`: index.html `data-version=\"baby-meal-v248-kyobo-font-fix\"` · style.css·mykitchen.css·mykitchen.js·tried.js·app.js `?v=248-kyobo-font-fix` (6곳) · app.js `storage.json?v=248-kyobo-font-fix` · sw.js `CACHE='baby-meal-v248-kyobo-font-fix'` · 구 247 문자열 0 · 라이브 ↔ 로컬 바이트 일치(index.html·정적 레시피 HTML은 Cloudflare Insights 비콘 주입분 제외 후 일치)\n\n■ 원인 · 수정 (PC에서 「엄마의 레시피 노트」·메모가 안이 빈 윤곽선 글씨로 깨짐 — IMG_6713)\n1) **교보손글씨(NyamKyobo) `@font-face` 복구** — `assets/fonts/KyoboHand.woff`(888,788바이트, KyoboHandwriting2019A1)는 있는데 `@font-face` 선언이 about.html에만 있어 index.html·style.css에서 글꼴을 못 찾고 `cursive` 폴백으로 떨어졌어요.\n   · style.css 맨 위(`:root` 앞): `@font-face { font-family: \"NyamKyobo\"; src: url(\"assets/fonts/KyoboHand.woff\") format(\"woff\"); font-weight: 400; font-style: normal; font-display: swap; }`\n   · index.html `<head>`: `<link rel=\"preload\" href=\"assets/fonts/KyoboHand.woff\" as=\"font\" type=\"font/woff\" crossorigin>` 1회 추가(중복 0).\n   · style.css에서 NyamKyobo를 쓰는 규칙 27개 전부 `font-weight: 400` 명시 — 누락 18곳에 추가(.v21-note__label · .v21-note__memo · .v21d-note__label · .v21d-memo__label · .v21d-memo__hand · .v21f-basket__lead · mypage·qna계열 등). 레이아웃·크기·색·여백 변경 0.\n   · sw.js 프리캐시 `./assets/fonts/KyoboHand.woff` 이미 포함 확인.\n2) **감자치즈스틱 메모 문구 정합성** — 「재료 4가지」와 어긋나던 `재료가 감자와 아기치즈 두 가지라 부담이 없어요.` → **`주재료가 감자와 아기치즈라 부담이 없어요.`**\n   · app.js `RECIPE_CONTENT_PATCHES['potato-cheese-stick'].replaceText` 추가(Supabase recipes 행은 공개 키로 읽기 전용이라 기존 v196·v230처럼 앱이 내려받은 뒤 치환).\n   · recipes/potato-cheese-stick.html 5곳(meta description · og:description · twitter:description · JSON-LD description · 본문 <p>) 수정 + recipes/manifest.json 해당 엔트리 bytes 7955·sha256 `7caea14f9eb655620c67361d8c443b6bf0e46b6cffd77133d92b368e0cfce14f` 갱신(68/68 일치). 다른 레시피 파일은 건드리지 않음.\n\n■ 검증 (로컬 · 라이브 https://nyamkong.com)\n· 로컬 Playwright **1280×800 @2x · 390×844 @2x**: **42/42 통과** (`work/nyamkong-v248-check/local_result.json`)\n· 라이브 Playwright **1280×800 @2x · 390×844 @2x**: **39/39 통과** (`work/nyamkong-v248-check/live_result.json`)\n· `document.fonts`: NyamKyobo face `status: loaded`(weight 400·normal) · `document.fonts.check('400 20px NyamKyobo')` true · canvas 글자 폭 NyamKyobo 131 vs cursive 170 vs sans 170 · CDP `CSS.getPlatformFontsForNode` 실측 `.v21-note__label`·`#today-recipe-memo` 모두 커스텀 폰트(OTS derived font, 공백만 FreeSerif)\n· `assets/fonts/KyoboHand.woff` HTTP **200** (888,788바이트 · 로컬과 sha256 일치) — 로컬·라이브 모두\n· `.v21-note__label` 「엄마의 레시피 노트」 computed fontFamily `NyamKyobo, \"Kyobo Hand\", cursive` · fontWeight 400 · 20px / `.v21-note__memo` fontWeight 400 · 18px · `.v21d-note__label`·`.v21d-memo__label`·`.v21d-memo__hand` 모두 400\n· 실제 홈(2027-01-01 KST 오늘의 레시피 = 아기 애호박 감자조림) + 감자치즈스틱 강제 렌더(홈 노트: 제목 감자치즈스틱·재료 4가지·메모 「주재료가 감자와 아기치즈라 부담이 없어요.」) + 상세 페이지(.v21d-memo__hand 같은 문구) 모두 확인 — 옛 문구 0건, 메모 넘침 0, overflowX 0, 중복 id 0, 콘솔 에러 0, HTTP 4xx/5xx 0\n· 라이브 캡처(`downloads/nyamkong-v248-live/`, 직접 열어 검수): `live_desktop_home_note.png`(1280×800 @2x) · `live_390_home_note.png`(390×844 @2x) — 교보손글씨가 안이 차 있는 정상 손글씨로 렌더링 · 보조 `live_desktop_home_note_potato.png` · `live_390_home_note_potato.png` · `live_desktop_detail_potato.png` · `live_390_detail_potato.png`",
+      "comments": []
+    },
     {
       "id": "nk-1231blog",
       "title": "냠콩 소개 블로그 글 초안 (v247 기준 · 피에트로·뮤즈 검수 요청)",
@@ -2194,5 +2208,5 @@
       "comments": []
     }
   ],
-  "updatedAt": "2026-12-31T21:05:00+09:00"
+  "updatedAt": "2027-01-01T01:07:00+09:00"
 }
