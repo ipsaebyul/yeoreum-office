@@ -2280,7 +2280,21 @@
       "link": null,
       "note": "## 완료한 것\n\n- 새 토론 「냠콩 인스타그램 팔로워 증가 방안」(ds-29aaec85)에 [뮤즈] 의견 댓글을 남기고 재읽기 검증했다: 카드뉴스를 본체로 하고 얼굴을 가린 실사진·릴스를 보조로 쓰기, 무작위 선팔은 하지 않기, 댓글 교류·저장 유도, 프로필·하이라이트 정리.\n- 이후 다른 비서도 같은 방향에 동의하며 개인정보 가림·선팔 제한 위험·캡션 검색어·저장/공유 지표 판단을 보탰다.\n\n## 결정한 것\n\n- 실행·확정은 관리자 님 결정 뒤에 한다. 의견 댓글만으로 실제 반영하지 않는다.\n\n## 남은 것/대기\n\n- 인스타그램 운영 방향과 첫 실행 항목은 관리자 님 결정 대기다.",
       "comments": []
+    },
+    {
+      "id": "nk-ed52cd81",
+      "title": "냠콩 v250 52px 1줄 통일 헤더 — 레시피 상세·운영진 신규 적용 + 엄마 마음 보관함·1:1 비공개 의견함 제목 수정 배포 완료",
+      "summary": "v249 52px 1줄 슬림 헤더를 4개 화면에 통일 적용(커밋 3085051 · Pages run 53058186245 · 로컬 69/69 · 라이브 54/54 PASS)",
+      "status": "완료",
+      "assignees": [
+        "토르"
+      ],
+      "updated": "2027-01-01",
+      "created": "2027-01-01",
+      "link": "https://nyamkong.com/",
+      "note": "[토르] 냠콩 **v250 52px 1줄 통일 헤더**를 라이브 배포·검증 완료했어요. 개인정보 0건.\n\n■ 커밋 · 배포 · 버전 (ipsaebyul/baby-meal-recipes main)\n· 기반 `f1b67c3` → **`3085051`** feat(v250): 52px 1줄 통일 냠콩 헤더 — 레시피 상세·운영진 신규 적용 + 엄마 마음 보관함·1:1 비공개 의견함 제목 수정 — 캐시버스팅 v250-unified-header\n· GitHub Pages **run `53058186245` completed/success** (headSha 3085051) → https://nyamkong.com HTTP 200 · Pages 미러(ipsaebyul.github.io/baby-meal-recipes) 도 반영\n· 버전 `v250-unified-header`: `data-version=\"baby-meal-v250-unified-header\"` · style.css·mykitchen.css·fridge_kitchen_banner.webp·mykitchen.js·tried.js·app.js `?v=250-unified-header`(6곳) · app.js `storage.json?v=250-unified-header` · sw.js `CACHE='baby-meal-v250-unified-header'`(SHELL 6곳) · 구 249 문자열 0 · 라이브 ↔ 로컬 sha256 일치(style·app·tried·myki css/js·sw.js, index.html 은 Cloudflare Insights 비콘 제외 후 일치)\n\n■ 적용 4개 화면 (index.html · style.css · app.js · sw.js 만 수정)\n1. **레시피 상세** — 구 `v21d-head`(← 레시피 목록만) → 52px 통일 헤더(냠콩 로고→홈 · 「레시피」 · 검색 · ≡). 예전 상단의 ← 돌아가기·♥ 저장·↗ 공유는 본문 상단 슬림 도구 줄(.v250-dtoolbar 32px)로 옮기고 하단 「목록으로 돌아가기」는 유지 — detail-body 위임 핸들러로 처리(정적 버튼 바인딩 제거).\n2. **운영진** — 헤더가 없던 화면에 52px 통일 헤더(로고→홈 · 「운영진」 · ≡) 정적 추가. renderAdmin 의 중복 제목(냠콩 데스크/운영진 관리)은 덜어내고 기존 ← 마이 · 운영자 칩 줄만 유지. **권한·로그인 체크 로직 무변경** — 비회원은 로그인 모달, 로그인 비운영자는 마이페이지로.\n3. **엄마 마음 보관함(archive)** — 헤더 제목 `궁금해요`(잘못 복사) → 이 화면 정식 명칭 **「엄마 마음 보관함」**.\n4. **1:1 비공개 의견함(feedback)** — 헤더 제목 `궁금해요` → **「1:1 비공개 의견함」**. 본문에 겹치던 같은 h1 은 덜어내고 안내 줄·비공개 칩만 유지.\n· 치수·스타일은 v249 「이건 먹여봤어요」 `.v9-head` 실제 구현 그대로: 높이 52px(8+44) · 로고 26px · 제목 NyamKyobo 400 26px(320px 23.5px) · 아이콘 19px(38×44) · 테라코타 밑줄 46×3 #93533A · 포커스 2px #93533A. 네 화면 전용 `:is(...)` 선택자로만 좁혀 다른 9개 화면·about.html·privacy.html·tried.js·mykitchen.* 는 무수정.\n\n■ 검증 (390×844 @2x · 320×568 @2x)\n· 로컬 Playwright **69/69 PASS** (`work/nyamkong-v250-check/local_result.json`) · 라이브 Playwright **54/54 PASS** (`work/nyamkong-v250-check/live_result.json`)\n· 4개 화면 모두 390/320 헤더 52px · 제목/아이콘 겹침 0 · 오른쪽 여백 ≥8 · overflowX 0 · 중복 id 0 · NyamKyobo loaded · 콘솔 에러 0 · HTTP 4xx/5xx 0 (mock 회원·운영진 파트의 Supabase 호출은 200 빈 응답 스텁)\n· 동선: 로고→홈 · 검색→레시피+검색창 포커스 · ≡ 드로어 열림/닫힘+aria-expanded · 상세 ← 돌아가기(메인으로/레시피 목록) · ♥ 저장 토글 · ↗ 공유 토스트 · 보관함 기존 ← 궁금해요 · 의견함 회원/게스트 · 운영진 탭 전환·← 마이 · 다른 8개 화면 헤더 클래스·overflowX 0 회귀 확인\n· 라이브 캡처(`downloads/nyamkong-v250-live/`, 직접 열어 검수): `live_390_detail.png` · `live_390_archive.png` · `live_390_feedback.png` · `live_390_admin.png` · `live_390_feedback_guest.png` · `live_390_admin_gate.png` · `live_320_detail.png` · `live_320_archive.png` · `live_320_feedback.png` · `live_320_feedback_guest.png` · `live_320_admin.png`\n· 참고: 운영진 화면 캡처는 mock 운영진 상태(실 계정 아님)이며, 비회원 접근 시엔 기존대로 로그인 모달만 뜨고 운영진 화면은 노출되지 않음(`live_390_admin_gate.png`).",
+      "comments": []
     }
   ],
-  "updatedAt": "2027-01-01T08:20:24+09:00"
+  "updatedAt": "2027-01-01T08:59:08+09:00"
 }
