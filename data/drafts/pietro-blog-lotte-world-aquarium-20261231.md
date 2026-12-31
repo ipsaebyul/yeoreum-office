@@ -24,11 +24,14 @@
 
 방문 당시와 달리 2026년 7월에 요금이 조정됐어요. 2026년 12월 확인 기준이에요.
 
-- 성인 37,000원 / 36개월 이상~만 12세 33,000원
+- 어른·청소년(만 13세 이상) 37,000원 / 어린이(36개월 이상~만 12세) 33,000원
 - 36개월 미만 무료입장 (증빙 서류 필요)
-- 당일 방문 고객 기준 주차 할인 최대 4시간 4,800원
+- 당일 방문 고객 할인 적용 시 1시간 1,200원 기준, 최대 4시간 4,800원 (초과분은 정상 요금)
 
-차를 이용한다면 나가기 전에 할인 적용·사전 정산을 확인하세요. 아쿠아리움 안 유모차 반입 조건은 방문 전 매표소에 문의하는 게 좋아요.
+차를 이용한다면 출차 전에 할인 등록과 사전 정산을 확인하세요. 아쿠아리움 안 유모차 반입 조건은 방문 전 매표소에 문의하는 게 좋아요.
+
+요금 안내: https://smart.science.go.kr/board/view.action?boardId=BBS_0000002&dataSid=7961&menuCd=DOM_000000101004004000&startPage=1
+주차 할인은 공식 판매 제휴처 안내 기준이에요. https://booking.kakao.com/detail/ticketStore/95?t_ch=channelHome&t_obj=home&t_src=channel_partner
 
 ### 아빠 품에서 물고기 구경
 
@@ -56,6 +59,8 @@
 - 2026.7.17 요금 변경 안내(전국과학관길라잡이 재게시): https://smart.science.go.kr/board/view.action?boardId=BBS_0000002&dataSid=7961&menuCd=DOM_000000101004004000&startPage=1
 - 서울 관광정보 아쿠아리움 요금·영아 증빙 안내: https://stage-kr.visitseoul.net/entertainment/%EB%A1%AF%EB%8D%B0%EC%9B%94%EB%93%9C-%EC%95%84%EC%BF%A0%EC%95%84%EB%A6%AC%EC%9B%80/KOP037367
 - 공식 판매 제휴처 카카오 예약 주차·입장 조건: https://booking.kakao.com/detail/ticketStore/95?t_ch=channelHome&t_obj=home&t_src=channel_partner
+- 판매 제휴처 마이리얼트립 입장권 안내(1시간 1,200원 기준·4시간 초과 정상요금): https://experiences.myrealtrip.com/products/6273080
+- [확인 필요] 운영사 주차 원문은 접근 제한이 있어 10분 단위·자동결제 세부는 직접 확인하지 못함. 정산 전 할인 확인을 안내하고 정확한 단위는 단정하지 않음.
 
 ## 발행할 때
 
