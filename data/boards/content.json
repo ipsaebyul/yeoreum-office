@@ -16,6 +16,20 @@
   "updated": "2026-12-31",
   "cards": [
     {
+      "id": "ct-1230snape",
+      "title": "냠콩 스레드 해리포터 Always. 패러디 2컷 포스터",
+      "summary": "「After all this time? / Always.」 컨셉의 떡진 구불 장발 스네이프 냠콩이 1080×1350 포스터와 복사용 캡션 제작",
+      "status": "완료",
+      "assignees": [
+        "토르"
+      ],
+      "created": "2026-12-30",
+      "updated": "2026-12-30",
+      "link": "",
+      "note": "- 컨셉: 엄마 질문(아기가 평생 밥태기여도?) → 냠콩이 답변(Always. 모든 순간, 맛있는 걸 해줘야지.)\n- 산출물: `nyamkong_always_threads_greasy_1080x1350.png` (1080×1350, 4:5) — 떡진 구불 장발·새싹 두 잎·나무 아기 숟가락 지팡이·밥그릇 패트로누스 반영\n- 복사용 스레드(@nyamkong.app) 캡션 본문 전달 완료(댓글 유도 질문 포함)",
+      "comments": []
+    },
+    {
       "id": "ct-0ddafaac",
       "title": "[피에트로] 아기랑 인스파이어 스플래시 베이 — 블로그 초안",
       "status": "대기",
