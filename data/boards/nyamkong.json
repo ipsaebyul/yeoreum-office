@@ -17,6 +17,20 @@
   "updated": "2026-12-31",
   "cards": [
     {
+      "id": "nk-38ebd4d1",
+      "title": "냠콩 v240 신규 아바타 아이템 12종 아이템샵 등록 + 우리집 냉장고 헤더 파란 막대 제거·10px 여백 (v240-new12-fridge-head)",
+      "summary": "승인된 신규 아바타 아이템 12종(아기옷 10 outfit_22~31 · 머리 2 hair_22~23, 오리 우주복 __duck 마스크 포함)을 아이템샵 CATALOG 맨 앞에 등록해 1페이지에 노출하고, 우리집 냉장고 헤더의 파란 막대(::after)를 제거하고 padding-bottom 10px로 서브탭과 여백을 띄워 v240-new12-fridge-head로 라이브 배포. 커밋 6e15ea1 · GitHub Pages run 52869802267 success. 라이브 390·320@2x 37/37 PASS — 아기옷 1페이지 outfit_22~27, 머리 1페이지 hair_22·23, outfit_22+hair_23 조합 610P 미리보기, outfit_26 서기/앉기 정합, 콘솔 0·HTTP 0·넘침 0.",
+      "status": "완료",
+      "assignees": [
+        "토르"
+      ],
+      "updated": "2026-12-31",
+      "created": "2026-12-31",
+      "link": "https://nyamkong.com/",
+      "note": "[토르] 승인된 신규 아바타 아이템 **12종**(1차 6 · 2차 6)을 「냠콩」 아이템샵 카탈로그 맨 앞에 등록하고, `IMG_6685` 제보 **`우리집 냉장고` 헤더 파란 막대 제거 + 10px 여백**을 **`v240-new12-fridge-head`**로 라이브 배포·검증했어요. Google Drive 업로드 없음(사용자 지시). 카드 `완료`.\n\n■ 커밋 · 배포 · 버전 (ipsaebyul/baby-meal-recipes main)\n· 기반 `dcc8b12`(v239) → **`6e15ea1`** feat(v240): 신규 아바타 아이템 12종(1차 6·2차 6) 아이템샵 등록 + 우리집 냉장고 헤더 파란 막대 제거·10px 여백 — 캐시버스팅 v240-new12-fridge-head (43파일: 신규 parts 26 · thumbs 12 + index.html · sw.js · app.js · mykitchen.js · style.css)\n· GitHub Pages **run `52869802267` completed/success**\n· 버전 `v240-new12-fridge-head`: index.html `data-version=\"baby-meal-v240-new12-fridge-head\"` · style.css·mykitchen.css·mykitchen.js·app.js `?v=240-new12-fridge-head` · app.js `storage.json?v=240-new12-fridge-head` · sw.js `CACHE = 'baby-meal-v240-new12-fridge-head'` (구 239 문자열 0)\n· 라이브 https://nyamkong.com HTTP 200 · sw.js·index.html·style.css·mykitchen.js·app.js 바이트 로컬 일치 · 신규 에셋 38개 라이브 200 + 바이트 일치\n· 검증 캡처: downloads/nyamkong-v240-live/ (live_390_fridge_head.png · live_390_shop_outfit_p1.png · live_390_shop_hair_p1.png · live_390_shop_combo_outfit22_hair23.png · live_390_stage_combo_zoom.png · live_390_outfit26_stand[_zoom].png · live_390_outfit26_sit[_zoom].png · live_390_outfit26_sit_hair23_zoom.png · live_390_shop_after_buy.png · live_320_fridge_head.png · live_320_shop_combo.png)\n\n■ 1. 신규 아바타 아이템 12종 (아이템샵 1페이지 바로 노출)\n· 아기옷 10종 — CATALOG outfit 섹션 맨 앞(outfit_22~outfit_31), 각 서기/앉기 2장 + 썸네일 1장(192²)\n  - outfit_22_strawberry_coquette 「딸기 코케트 프릴 원피스」 390P (썸네일 조합 hair_23+face_01)\n  - outfit_23_bunny_hoodie 「미니크 토끼 후드 우주복」 400P (hair_22+face_02)\n  - outfit_24_butter_lace 「버터 레이스 스목 원피스」 370P (hair_04+face_03)\n  - outfit_25_bear_overall 「포근 곰돌이 멜빵 세트」 350P (hair_10+face_01)\n  - outfit_26_cat_hoodie 「고양이 후드 우주복」 400P · outfit_27_cherry_frill 「체리 프릴 드레스」 380P · outfit_28_peach_ribbon 「피치 리본 원피스」 360P · outfit_29_bunny_frill 「토끼 프릴 원피스」 390P · outfit_30_lavender_knit 「라벤더 니트 셋업」 350P · outfit_31_pink_puff 「베이비핑크 퍼프 원피스」 370P\n· 머리 2종 — CATALOG hair 섹션 맨 앞(hair_22·hair_23) + 오리 우주복(outfit_02_duck_romper) 전용 앞머리 마스크 `__duck_stand`·`__duck_sit` 4장 포함\n  - hair_22_bunny_clip 「크림 웨이브 토끼 핀」 200P · hair_23_strawberry_beret 「딸기 리본 베레모 단발」 220P\n· parts 26장(384×384 RGBA WebP) · thumbs 12장(192×192) — ready/manifest.json sha256·바이트 전수 대조 후 복사\n· CATALOG 값은 승인 안 그대로(id/type/name/short/price) · 기존 가격·보유 목록·localStorage 키 변경 없음\n\n■ 2. 우리집 냉장고 헤더 (IMG_6685)\n· style.css `#screen-fridge .v21f-head::after` 파란 막대(46×3px #6C98B8) 규칙 삭제 → computed content `none`\n· `#screen-fridge .v21f-head` padding-bottom `0` → **`10px`** (상단 18px+safe 그대로) → 헤더 바 아래 → 서브탭(`냉장고 | 레시피 | 보관기간`)까지 여백 실측 10px(390·320 동일)\n· 다른 화면 헤더 포인트 막대는 그대로(레시피 세이지 46×3 · 게임 버터 · 마이페이지 라벤더 확인), 홈·레시피·게임·궁금해요 무회귀\n\n■ 3. 로컬·라이브 검증 (390×844 · 320×568 @2x, Playwright)\n· 로컬 47/47 PASS · 라이브 37/37 PASS (에셋 38개 첫 검사에서 outfit_26_cat_hoodie_stand 1건 배포 직후 404 → 3회 재요청 200·바이트·sha256 일치, 38개 전수 재검사 0건)\n· 신규 38개 파일 HTTP 200 + createImageBitmap 디코드 OK · 콘솔 에러 0 · HTTP 4xx/5xx 0 · overflowX 0(전 화면 390·320)\n· 아기옷 1페이지 = outfit_22~27(390P·400P·370P·350P·400P·380P) · 2페이지 = outfit_28~31 + 기존 16·17\n· 머리 1페이지 = hair_22·hair_23 + 기존 hair_15~18 · 썸네일 6장 로드\n· 조합 미리 보기: outfit_22_strawberry_coquette + hair_23_strawberry_beret → `옷 + 머리 조합 2개` · 합계 610P · `2개 한꺼번에 구매` · 무대 레이어 모두 로드(스크린샷 검수)\n· outfit_26_cat_hoodie 서기 `_stand.webp` / 앉기 `_sit.webp` + is-sit 정합성 확인 · 앉기 + hair_23 조합 정합 확인 · 오리 우주복 + hair_23 `__duck_sit`·`__duck_stand` 로드 확인\n· 구매 흐름 무회귀: 신규 2종 한꺼번에 구매 → 1,240P → 630P · 자동 착용 · ← 냉장고 복귀 정상",
+      "comments": []
+    },
+    {
       "id": "nk-8ab0b848",
       "title": "냠콩 마이 키친 아바타 구매 전 미리 보기",
       "status": "완료",
@@ -2037,5 +2051,5 @@
       "comments": []
     }
   ],
-  "updatedAt": "2026-12-31T09:04:14+09:00"
+  "updatedAt": "2026-12-31T09:26:55+09:00"
 }
