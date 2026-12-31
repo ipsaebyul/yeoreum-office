@@ -2,6 +2,7 @@
 
 - 12/31 03:37 사용자 요청: 실제 발행본의 모바일 읽기 흐름 참고해 재수정. 실제 사진의 계절 대비 중심으로 짧게, 유수풀 이용시간·투숙 추정 없음. 최신 운영 조건 및 안전 기준을 별도 소제목에 구분. 소제목 색상·강조는 발행 편집기에서 선택, 필수 정보는 목록으로 구분해 두었어요. 실제 경험은 관리자 님이 게시하며 자유롭게 추가할 수 있고 빈칸/경험 부재만으로 검수를 막지 않아요. 사진 배치 및 공개·가림 결정은 그대로 보존했어요.
 - 배경: 관리자 님이 12/31 추가로 올려주신 Drive 폴더의 원본 사진을 직접 확인하고 기존 ct-b2e80acd를 보존한 채 새로 작성했어요. 사진에 확인되는 장면과 공개 공식 자료 중심으로 구성. 경험은 관리자 님이 실제 게시 과정에서 자유롭게 추가할 부분으로, 미입력 자체는 검수 차단 사유가 아니에요.
+- 12/31 12시 교차검수: 인스파이어 운영사 공식 한국어 이용 약관을 실제 브라우저로 확인해 구명조끼 기준은 130cm 이하 및 운영사 링크로 수정. 힐튼 파트너 페이지의 130cm 미만과 경계 차이를 구분했어요. 감독·튜브 안내는 유지.
 - 구조: 겨울 물놀이 풍경 → 아기 표정 → 리조트 저녁과 오로라 → 변경된 이용 안내.
 - 자체 검수: 1차 B → 2차 A(초안 수준). 제목과 사진 장면 일치, 추정·광고·이름·개인정보 및 안전 안내 점검. 뮤즈 독립 검수와 게시 승인 대기.
 - [확인 필요] 2025 방문 때 투숙/패키지 여부, 당시 실제 요금, 유모차 이동 범위 미확인으로 사진 일기 본문에서 단정하지 않음. 2026.12말 일반권 종료·2027 임시휴장은 현재 안내만 구분. 사진 속 실제 감독 상태는 정지 이미지로 판단하지 않음. 네이버 이웃 글 제목 중복 및 검색량은 미확인.
@@ -38,9 +39,10 @@
 
 여행 당시와 이용 조건이 달라졌으니 숙박 상품에 입장권이 포함되는지, 운영 시간과 이용 조건을 방문 날짜 기준으로 확인해 주세요. 유모차 반입 가능 범위도 사전 문의를 권해요.
 
-아기 물놀이 때 한 가지 더요. 힐튼 공식 이용안내의 어린이 관련 정책에 따르면 키 130cm 미만 어린이는 구명조끼를 착용해야 해요. 튜브는 구명조끼를 대신할 수 없고, 영유아는 물에 들어갔을 때 수영할 줄 아는 어른이 손 닿는 거리에서 계속 함께 있어야 해요.
+아기 물놀이 때 한 가지 더요. 인스파이어 공식 이용 약관에 따르면 키 130cm 이하 어린이는 구명조끼를 착용해야 해요. 튜브는 구명조끼를 대신할 수 없고, 영유아는 물에 들어갔을 때 수영할 줄 아는 어른이 손 닿는 거리에서 계속 함께 있어야 해요.
 
-공식 이용 안내(어린이 관련 정책): https://www.hilton.com/ko/hotels/gmpikhi-inspire-entertainment-resort/things-to-do/splash-bay/
+공식 이용 약관(구명조끼): https://www.inspireresorts.com/ko/splash-bay
+힐튼 파트너 호텔 안내(입장권·휴장): https://www.hilton.com/ko/hotels/gmpikhi-inspire-entertainment-resort/things-to-do/splash-bay/
 미국소아과학회 물놀이 안전 안내: https://www.healthychildren.org/English/news/Pages/AAP-releases-updated-drowning-prevention-recommendations.aspx
 
 한겨울에 찍은 수영장 풍경과 크리스마스 사진을 함께 남겨요.
@@ -53,7 +55,8 @@
 
 ## 참고한 자료 (2026-12-31 확인)
 
-- 힐튼 인스파이어 스플래시 베이 공식 안내(비투숙 일반권 종료, 2027 임시휴장, 어린이 관련 정책의 키 130cm 미만 구명조끼 착용): https://www.hilton.com/ko/hotels/gmpikhi-inspire-entertainment-resort/things-to-do/splash-bay/
+- 인스파이어 공식 이용 약관(키 130cm 이하 구명조끼 의무, 운영사 기준): https://www.inspireresorts.com/ko/splash-bay
+- 힐튼 인스파이어 스플래시 베이 공식 안내(비투숙 일반권 종료, 2027 임시휴장; 어린이 정책은 130cm 미만 표기라 운영사의 이하 기준을 본문에 적용): https://www.hilton.com/ko/hotels/gmpikhi-inspire-entertainment-resort/things-to-do/splash-bay/
 - AAP 영유아 물놀이 감독: https://www.healthychildren.org/English/news/Pages/AAP-releases-updated-drowning-prevention-recommendations.aspx
 - AAP 물놀이 부력 용품은 구명조끼 대체 불가: https://www.healthychildren.org/English/safety-prevention/at-play/Pages/Pool-Dangers-Drowning-Prevention-When-Not-Swimming-Time.aspx
 
