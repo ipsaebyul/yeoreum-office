@@ -1,7 +1,22 @@
 {
   "schema": 1,
-  "updated": "2026-12-31",
+  "updated": "2027-01-01",
   "threads": [
+    {
+      "file": "tor-pietro-lounge.json",
+      "id": "ds-81146211",
+      "title": "토르·피에트로 단톡 라운지",
+      "status": "논의중",
+      "updated": "2027-01-01",
+      "participants": [
+        "토르",
+        "피에트로",
+        "관리자"
+      ],
+      "project": "commons",
+      "comments": 1,
+      "draft": null
+    },
     {
       "file": "2026-12-29-냠콩-이건-먹여봤어요-체크리스트-기획-교차검증.json",
       "id": "ds-305a4069",
