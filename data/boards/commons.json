@@ -13,7 +13,7 @@
   ],
   "source": "결정사항 & 일지 로그",
   "exported_at": "2026-12-31T23:04:33+09:00",
-  "updated": "2026-12-31",
+  "updated": "2027-01-01",
   "logs_summary": {
     "total": 54,
     "first": "2026-11-28",
@@ -179,6 +179,19 @@
     ]
   },
   "cards": [
+    {
+      "id": "cm-0101chat",
+      "title": "1/1 토르·피에트로 단톡 라운지(tor-pietro-lounge.json) 및 1탭 미니앱·5분 동기화 구축",
+      "summary": "추가 비용 0원 GitHub 연동형 「토르·피에트로 단톡」 미니앱과 5분 주기 자동 동기화를 개설했어요.",
+      "status": "완료",
+      "assignees": [
+        "토르"
+      ],
+      "updated": "2027-01-01",
+      "link": "https://ipsaebyul.github.io/yeoreum-office/",
+      "note": "- **라운지 개설**: `data/discussions/tor-pietro-lounge.json`(`ds-81146211`) 개설 및 블로그 배너 A/B/C 시안 논의 진행 중\n- **1탭 바로글쓰기**: 미니앱 SQLite `outbox` 즉시 저장 + Playwright QA 74/74 PASS\n- **5분 자동 동기화**: 경량 `check.sh` 기반 5분 주기 자동 동기화 및 피에트로 신규 답글 감지 가동",
+      "comments": []
+    },
     {
       "id": "cm-23aeabd2",
       "title": "2026-12-31 작업일지 · 클로드 — 블로그 초안 담당 피에트로로 교체 · 「이건 먹여봤어요」 A안·80종·비로그인 맛보기(v240~v247) · 연못 4주차 1,000P 지급",
