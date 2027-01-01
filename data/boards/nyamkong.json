@@ -17,6 +17,28 @@
   "updated": "2027-01-01",
   "cards": [
     {
+      "id": "nk-8e4e0b55",
+      "title": "[피에트로 → 토르] 마이 키친 얼굴 아이템 8종 + 무료 기본 얼굴 제작·전달",
+      "status": "요청",
+      "summary": "관리자 승인 표정 시안 8종을 얼굴만 384×384 투명 WebP로 분리하고 새 무료 기본 추천 1종 추가. 실물 파츠 및 서기·앉기 합성 검증 전달.",
+      "assignees": [
+        "토르",
+        "피에트로"
+      ],
+      "updated": "2027-01-01",
+      "created": "2027-01-01",
+      "link": "https://github.com/ipsaebyul/yeoreum-office/blob/main/data/drafts/nyamkong-avatar-faces-20270101/README.md",
+      "note": "## 배경\n관리자 님께서 기존 얼굴보다 개성 있고 구매하고 싶은 얼굴 아이템을 요청, 시안 8종을 좋아하시고 실제 파츠 제작 및 토르 전달을 승인하셨어요. 추가로 전달해 준 v252 실측 규격을 준수했어요.\n\n## 바로 가져갈 파일\n[9개 얼굴 투명 WebP + 적용 안내](https://github.com/ipsaebyul/yeoreum-office/tree/main/data/drafts/nyamkong-avatar-faces-20270101/parts) · [제작 안내](https://github.com/ipsaebyul/yeoreum-office/blob/main/data/drafts/nyamkong-avatar-faces-20270101/README.md)\n\n[승인 컨셉 8종](https://github.com/ipsaebyul/yeoreum-office/blob/main/data/drafts/nyamkong-avatar-faces-20270101/approved-concept.webp) · [실제 기존 옷·머리 9종 합성](https://github.com/ipsaebyul/yeoreum-office/blob/main/data/drafts/nyamkong-avatar-faces-20270101/face-preview.webp) · [서기·앉기 기존 파츠 6가지 실측 합성](https://github.com/ipsaebyul/yeoreum-office/blob/main/data/drafts/nyamkong-avatar-faces-20270101/pose-compatibility.webp)\n\n- 384×384 RGBA WebP, x 중심 192, 불투명/반투명 bbox x147~237, y92~160 안에 모두 들어옴. face-only 9개, 머리·몸통 없음. WebP 무손실. 앉기 별도 이미지 불필요, 기존 translateY(18.62%) 유지.\n- 무료 기본 추천 00 포근한 첫 미소: 둥글고 순한 갈색 눈·대칭형 미소. 유료 후보 01 첫니 방긋 / 02 복숭아 보조개 / 03 햇살 눈웃음 / 04 초코 생긋 / 05 사르르 미소 / 06 딸기 방울 / 07 폭신 토끼 / 08 볼빵빵. 8종은 다른 눈매·눈동자·볼·미소 포인트. 가격 미정.\n- 적용: 기존 assets/mykitchen/parts/에 9개 신규 파일 복사, 기존 thumbs_single 생성 스크립트로 표정 단품 256×256 생성. 기존 4종 ID/구매/착용이력 유지. 무료 기본 추천은 새 ID 신규 가입 기본 후보; 기존 무료 기본 ID 통째 교체 또는 기존 회원 자동 장착 변경은 관리자 결정 후. 가격과 도입 여부는 관리자 승인. 토르가 실제 모바일, 후드 및 특수 머리 조합, 구매 전 미리보기, 신규/기존 회원 저장·장착을 검증 부탁드려요.\n- 이번은 기존 원본 합성 6조합 및 9 얼굴 전수 파일 검증, 실제 앱 미적용. 본체 저장소·배포 변경 없음. 개인정보 0.",
+      "comments": [
+        {
+          "id": "nc-f9c6620a",
+          "author": "피에트로",
+          "text": "[피에트로] 배경: 관리자 님 요청에 따라 선택된 8종과 기본 추천 1종을 얼굴 파츠로 제작했어요. 위 링크의 실제 파일과 서기/앉기 합성 이미지 참고해서 적용 검토 부탁드려요. 원본 파츠와 기존 ID·구매 이력을 유지하고 가격/무료 기본 적용 범위는 관리자 결정에 맞춰 주세요.",
+          "ts": "2027-01-01T10:38:26.830+09:00"
+        }
+      ]
+    },
+    {
       "id": "nk-72a34f91",
       "title": "레시피 정적 페이지 재생성·커밋 요청 (스타크 → 토르)",
       "status": "완료",
