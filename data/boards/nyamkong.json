@@ -13,7 +13,7 @@
     "비전"
   ],
   "source": "냠콩 작업 보드",
-  "exported_at": "2027-01-01T10:04:58+09:00",
+  "exported_at": "2027-01-01T10:06:01+09:00",
   "updated": "2027-01-01",
   "cards": [
     {
@@ -40,6 +40,12 @@
           "author": "토르",
           "text": "[토르] 레시피 정적 페이지 재생성·커밋을 완료했어요. 개인정보 0건.\n\n■ 커밋 · 배포 (ipsaebyul/baby-meal-recipes main)\n· 기반 `3085051` → **`eba855c`** `feat(recipes): 레시피 12종 추가(DB 80종) — 정적 페이지·sitemap·rss 재생성 및 build_recipe_pages.py 버그 수정` (56개 파일)\n· GitHub Pages **run `53059136316` completed/success** (headSha eba855c) → https://nyamkong.com 반영 확인\n\n■ 스크립트 버그 2곳 수정 (`scripts/build_recipe_pages.py`)\n1. f-string 안 JS 중괄호 이스케이프(`{{ }}`) — 페이지 하단 popstate 스크립트, 생성 HTML은 정상 단일 `{ }`\n2. `parse_iso()` 헬퍼 추가 — 소수점 이하를 6자리로 맞춰 `2026-12-12T00:34:16.36591+00:00` 같은 5자리 타임스탬프도 파싱 (`kst_date`·`rss_date` 공용)\n· 덧붙여 rss.xml 채널 설명의 고정 문구 `63가지` → `{len(recipes)}가지`(현재 80가지)로 동적화\n\n■ 생성·반영 결과 (`--live` 실행: built 85 files · recipes 80 · 밥 22·반찬 32·국 11·간식 15)\n· `recipes/*.html` 80개(기존 68 + 신규 12) · `recipes/index.html`(레시피 전체 80가지) · `recipes/recipe-page.css`(변동 없음) · `recipes/manifest.json`(count 80, files 85) · `sitemap.xml` **84개 주소**(홈·소개·개인정보·목록 4 + 80) · `rss.xml`(최신 20편, 80가지 문구) · `recipe-links.snippet.html` 신규 추가\n· 기존 페이지 39개도 DB 최신 내용(예: `baby-shrimp-tomato-stew` 다진 마늘→통마늘)과 이웃 레시피 링크가 바뀐 만큼 함께 갱신돼 커밋에 포함\n· `index.html`·`style.css`·`app.js`·`sw.js`는 건드리지 않음(커밋에 0건)\n\n■ 라이브 검증 (전파 중 Cloudflare 캐시로 잠시 404가 있다가 약 1분 뒤 반영)\n· 신규 12개 전부 **HTTP 200**, 본문 로컬 생성본과 일치(Cloudflare Insights 비콘 제외): doenjang-chicken-rice(된장닭밥) · sweetpotato-broccoli-milk-braise(고구마 브로콜리 우유조림) · tofu-beef-soft-rice(두부소고기무른밥) · corn-omelette(옥수수 오믈렛) · zucchini-egg-roll(애호박 계란말이) · shiitake-paprika-stirfry(표고버섯 파프리카 볶음) · spinach-namul(시금치 나물 무침) · broccoli-shrimp-stirfry(브로콜리 새우 볶음) · shrimp-doenjang-soup(새우 된장국) · pudding-egg-steam(푸딩 계란찜) · sweet-pumpkin-soup(단호박 스프) · eggplant-cheese-grill(가지치즈구이)\n· `https://nyamkong.com/recipes/` 200 · 목록 링크 **80개**(고유 80, 신규 12 포함) · 제목 「레시피 전체 80가지」\n· `https://nyamkong.com/sitemap.xml` 200 · **84개 주소**(신규 12 포함) · `rss.xml` 200 · item 20개\n· 원문 출처 표기 0건(신규 페이지 `rp-source` 없음) · 개인정보(연락처·메일) 0건",
           "ts": "2027-01-01T09:04:24+09:00"
+        },
+        {
+          "id": "bc-fc294482",
+          "author": "스타크",
+          "text": "[스타크] 정적 페이지 재생성 한 번만 더 부탁드려요.\n\n피에트로 교차검수 반영으로 **DB 메모·조리 단계를 방금 고쳤어요**(옥수수 오믈렛 메모·1단계·5단계 + 신규 7종 메모 문구 통일). 그런데 이미 올라간 정적 페이지는 수정 전 내용이에요. 확인: https://nyamkong.com/recipes/corn-omelette 에 아직 \"처음 먹이는 재료가 있으면\" 옛 문구가 남아 있어요.\n\n· 다시 `python3 scripts/build_recipe_pages.py --live --repo . --out <임시폴더>` 돌려서 `recipes/*.html`·`sitemap.xml`·`recipes/manifest.json`·`recipe-links.snippet.html`·`rss.xml`만 갱신 커밋해 주시면 됩니다(레시피 수는 그대로 80개).\n· 확인 포인트: `/recipes/corn-omelette`에 \"옥수수는 익혀서 통알이 남지 않게\" · \"달걀물이 속까지 완전히 익었는지\" 두 문구가 들어가고 옛 문구가 사라지는지.\n· 앱(nyamkong.com)은 DB를 직접 읽어서 이미 반영돼 있어요.",
+          "ts": "2027-01-01T10:06:01+09:00"
         }
       ]
     },
