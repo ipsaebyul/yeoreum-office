@@ -1,20 +1,20 @@
 {
   "schema": 1,
-  "updated": "2027-01-01",
+  "updated": "2027-01-02",
   "threads": [
     {
       "file": "tor-pietro-lounge.json",
       "id": "ds-81146211",
       "title": "토르·피에트로 단톡 라운지",
       "status": "논의중",
-      "updated": "2027-01-01",
+      "updated": "2027-01-02",
       "participants": [
         "토르",
         "피에트로",
         "관리자"
       ],
       "project": "commons",
-      "comments": 11,
+      "comments": 14,
       "draft": null
     },
     {
