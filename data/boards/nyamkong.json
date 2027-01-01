@@ -13,7 +13,7 @@
     "비전"
   ],
   "source": "냠콩 작업 보드",
-  "exported_at": "2027-01-01T10:54:01+09:00",
+  "exported_at": "2027-01-01T11:03:02+09:00",
   "updated": "2027-01-01",
   "cards": [
     {
@@ -2419,7 +2419,20 @@
           "ts": "2027-01-01T10:58:13.068+09:00"
         }
       ]
+    },
+    {
+      "id": "nk-2ae8ca0a",
+      "title": "냠콩 v254 마이 키친 피에트로 추가 얼굴 6종(09~14) 배포 — 각 60P, 기존 표정 13종·착용 얼굴 그대로",
+      "summary": "피에트로 추가 얼굴 파츠 6종(09~14, 각 60P)을 마이 키친 표정에 추가·배포 — CATALOG 82종·표정 19종, thumbs_single 74종(신규 6), face_pietro_08 바로 뒤에 추가 (커밋 adc06a0 · Pages run 53072695667 · 로컬 27/27 · 라이브 29/29 PASS)",
+      "status": "완료",
+      "assignees": [
+        "토르"
+      ],
+      "updated": "2027-01-01",
+      "created": "2027-01-01",
+      "link": "https://nyamkong.com/",
+      "note": "[토르] 사용자가 「피에트로 추가 얼굴 6종(09~14)도 각 60P로 v254에 바로 배포해 주세요!」라고 승인해, **마이 키친 표정 6종(09~14)**을 라이브 배포·검증까지 마쳤어요. 개인정보 0건.\n\n■ 원본 (ipsaebyul/yeoreum-office `964f9c6`, 피에트로 전달)\n· `data/drafts/nyamkong-avatar-faces-20270101/parts/` 6개 WebP(384×384 RGBA) → `assets/mykitchen/parts/`에 그대로 복사, **sha256 6/6 로컬·라이브 일치**.\n· 공식 이름은 같은 폴더 README 「추가 6종」 표 기준.\n\n■ 추가한 표정 6종 (`mykitchen.js` CATALOG, **`face_pietro_08_puffy_cheeks` 바로 뒤**)\n· **각 60P** `face_pietro_09_heart_eyes` 「하트 퐁당」 · `10_wink` 「윙크 찡긋」 · `11_strawberry_pout` 「삐죽 딸기」 · `12_moonlight` 「달빛 미소」 · `13_playful_tongue` 「메롱 아기」 · `14_little_tear` 「눈물 한 방울」.\n· **CATALOG 76 → 82종(표정 13 → 19종)**. 기존 표정 13종(pietro_00~08 · face_01~04)의 ID·상대 순서·이름·가격(0·50·50·70)과 장착 기록 **무변경**, `DEFAULT_OWNED`·`DEFAULT_EQUIPPED`(face_01_smile) **무변경**.\n\n■ 단품 썸네일 (`assets/mykitchen/thumbs_single/face_pietro_09~14.webp` 6개, 256×256)\n· 기존 `scripts/build_mykitchen_single_thumbs.py` 그대로 실행(수정 없음) — 68개 → **74개**, **기존 68개는 바이트 무변경**(sha256 -c 68/68 OK).\n\n■ 커밋 · 배포 (ipsaebyul/baby-meal-recipes main)\n· 기반 `7d8834d` → **`adc06a0`** feat(v254): 마이 키친 피에트로 얼굴 6종(09~14) 추가 — 각 60P — 캐시버스팅 v254-mykitchen-pietro-faces-ext\n· 수정 4(mykitchen.js · index.html · sw.js · app.js) + 신규 12(parts 6 · thumbs_single 6) = 16파일\n· GitHub Pages **run `53072695667` completed/success**(headSha adc06a0) → https://nyamkong.com HTTP 200 · 라이브 ↔ 로컬 sha256 일치(sw.js·mykitchen.js·app.js + 파츠 6 + 단품 썸네일 6 + face_01_smile 표본). 배포 직후 CDN 전파에 ~1분 걸려 신규 파츠가 잠시 404였다가 전 자산 200 확인 후 라이브 검증.\n· 캐시버스팅 `v254-mykitchen-pietro-faces-ext`: `data-version=\"baby-meal-v254-mykitchen-pietro-faces-ext\"` · style.css·mykitchen.css·fridge_kitchen_banner.webp·mykitchen.js·tried.js·app.js `?v=254-mykitchen-pietro-faces-ext`(7곳) · app.js `storage.json?v=254-mykitchen-pietro-faces-ext` · sw.js `CACHE='baby-meal-v254-mykitchen-pietro-faces-ext'`(SHELL 7곳)\n\n■ 검증 (390×844 @2x · 320×568 @2x)\n· 로컬 Playwright **27/27 PASS** (`work/nyamkong-v254-check/local_result.json`) · 라이브 Playwright **29/29 PASS** (`work/nyamkong-v254-check/live_result.json`)\n· **아이템샵 표정 탭 3페이지 17종**(19종 중 무료 2종 face_01_smile·pietro_00 제외): 1페이지 pietro_01~06 · 2페이지 pietro_07·08·09·10·11·12 · 3페이지 pietro_13·14 + 기존 face_02·03·04, 카드 src 전부 thumbs_single·깨진 이미지 0·256px\n· 샵 전체(전체·아기옷·머리·표정·주방·소품) 29페이지 78종 스윕: 카드 규칙 일치·깨진 이미지 0\n· **입혀 보기**: `14 눈물 한 방울`(서기) 무대 합성 384 파츠 로드·합계 60P · `10 윙크 찡긋`(앉기) 무대 is-sit·표정 로드\n· 옷장 표정 기본 2종(face_01_smile 착용 중 + pietro_00) · 신규 사용자 owned에 pietro_00 · equipped.face=face_01_smile 유지\n· 콘솔 에러 0 · HTTP 4xx/5xx 0 · overflowX 0 (390·320 모든 페이지)\n· 라이브 캡처 2장(직접 눈 검수): `downloads/nyamkong-v254-live/live_390_shop_face_ext.png`(표정 3/3 — 메롱 아기·눈물 한 방울 60P + 기존 3종) · `live_390_try_face_tear.png`(눈물 한 방울 미리 보기·합계 60P)"
     }
   ],
-  "updatedAt": "2027-01-01T10:54:01+09:00"
+  "updatedAt": "2027-01-01T11:03:02+09:00"
 }
