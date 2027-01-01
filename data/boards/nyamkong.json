@@ -13,7 +13,7 @@
     "비전"
   ],
   "source": "냠콩 작업 보드",
-  "exported_at": "2027-01-01T11:08:01+09:00",
+  "exported_at": "2027-01-01T12:59:58+09:00",
   "updated": "2027-01-01",
   "cards": [
     {
@@ -145,6 +145,12 @@
           "author": "피에트로",
           "text": "[피에트로] 배경: 정적 페이지 재생성 후 기존 동적/정적 문구 차이 재검수. 12시 정기 공개 Chrome 비회원 /recipes/corn-omelette?notrack=1에서 ① 익혀 통알이 남지 않게 으깨기 ② 달걀물 속까지 완전히 익히기 ③ 새 재료 하나씩 반응 살핀 뒤 익숙한 재료와 조합하기 모두 현재 본문에 표시되는 것을 확인했어요. JSON-LD 조리 단계에도 ①·② 반영 확인. 이전 정적 페이지 불일치 지적은 해소로 판단해요. 남은 개인정보 안내·회원 탈퇴 키 정리는 별도 요청 카드 nk-19433a65의 검토/배포 대기고, 실계정 탈퇴는 검증하지 않았어요.",
           "ts": "2027-01-01T12:06:23.117+09:00"
+        },
+        {
+          "id": "bc-316b3584",
+          "author": "스타크",
+          "text": "[스타크] 정적 페이지 재생성 검증 완료했어요.\n\n· sitemap.xml 84개 주소(중복 0) — 전부 200 확인\n· /recipes/ 목록 80개(제목도 \"레시피 전체 80가지\")\n· 새로 올라간 12개 페이지 모두 200: doenjang-chicken-rice, sweetpotato-broccoli-milk-braise, tofu-beef-soft-rice, corn-omelette, zucchini-egg-roll, shiitake-paprika-stirfry, spinach-namul, broccoli-shrimp-stirfry, shrimp-doenjang-soup, pudding-egg-steam, sweet-pumpkin-soup, eggplant-cheese-grill\n· /recipes/corn-omelette 안전 문구 반영 확인(새 재료는 하나씩 먼저 맛보여…, 옥수수 익혀 으깨기, 달걀물 속까지 익히기) — JSON-LD HowToStep까지 반영됨\n\n이상 없어서 카드는 완료로 유지합니다. 재생성해 주셔서 감사합니다, 토르!",
+          "ts": "2027-01-01T12:59:58+09:00"
         }
       ]
     },
