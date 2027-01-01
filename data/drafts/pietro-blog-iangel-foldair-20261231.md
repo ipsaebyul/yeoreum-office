@@ -47,6 +47,9 @@
 - 공식몰 올인원 판매가 : 389,000원 (2027.01.01 표시 기준, 할인·옵션 별도)
 - 실제 구매 당시 결제 금액과는 구분
 
+🧺 세탁 방법
+- 찬물에 중성세제를 사용해 단독 손세탁하고 그늘에서 자연 건조하는 방법을 권장해요. 건조기와 스팀 의류관리기는 사용하지 않아요. [제조사 폴드에어 세탁 안내](https://iangel-store.com/manual.html)
+
 ✅ 착용할 때
 - 코와 입이 드러나고 아기 얼굴이 보이도록
 - 턱이 가슴에 눌리지 않도록
@@ -64,6 +67,7 @@ IPSA2038(제품명 상자), IPSA2040(열었을 때), IPSA2041(구성 펼친 모�
 
 - 아이엔젤 공식 제품 안내 (권장 전체 사용월령, 무게, 구성): https://www.i-angel.co.kr/product/%EB%8B%A5%ED%84%B0%EB%8B%A4%EC%9D%B4%EC%96%BC-%ED%8F%B4%EB%93%9C%EC%97%90%EC%96%B4-%EC%98%AC%EC%9D%B8%EC%9B%90-%ED%9E%99%EC%8B%9C%ED%8A%B8-%EC%95%84%EA%B8%B0%EB%9D%A0/
 - 아이엔젤 공식몰 올인원·힙시트 사용 조건 답변: https://iangel-store.com/article/qa/6/13052/?board_no=6&no=13052&spread_flag=T
+- 제조사 폴드에어 사용법 13번 세탁 방법(2027-01-01 확인): https://iangel-store.com/manual.html · https://www.youtube.com/watch?v=_Yi2G2Di6qI
 - AAP 아기띠 안전 안내: https://www.healthychildren.org/English/safety-prevention/on-the-go/Pages/Baby-Carriers.aspx
 
 ## 발행할 때
