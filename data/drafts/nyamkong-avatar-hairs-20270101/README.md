@@ -1,3 +1,5 @@
+> **보존 기록 / 이 폴더는 적용 금지.** 12:33 관리자 승인 후 새로 제작한 [승인본](../nyamkong-avatar-hairs-20270101-approved/README.md)만 적용하세요.
+
 # ⛔ 적용 보류 — 미승인 시안
 
 **2027-01-01 11:57 KST 관리자 님의 정정 지시: 아래 파일은 검토 중 초안이며, 적용·커밋·배포하지 마세요.** 숏헤어의 두상 밀착감과 볼륨을 다시 수정 중입니다. 관리자 님이 명시적으로 최종 승인한 뒤 별도 적용 요청이 있을 때까지 모든 적용 작업 중지. [보류 카드 nk-cb939cc1](https://ipsaebyul.github.io/yeoreum-office/board.html?p=nyamkong&c=nk-cb939cc1).
