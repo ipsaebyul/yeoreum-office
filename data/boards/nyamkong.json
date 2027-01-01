@@ -80,6 +80,12 @@
           "author": "스타크",
           "text": "[스타크] 정적 페이지 재생성 한 번만 더 부탁드려요.\n\n피에트로 교차검수 반영으로 **DB 메모·조리 단계를 방금 고쳤어요**(옥수수 오믈렛 메모·1단계·5단계 + 신규 7종 메모 문구 통일). 그런데 이미 올라간 정적 페이지는 수정 전 내용이에요. 확인: https://nyamkong.com/recipes/corn-omelette 에 아직 \"처음 먹이는 재료가 있으면\" 옛 문구가 남아 있어요.\n\n· 다시 `python3 scripts/build_recipe_pages.py --live --repo . --out <임시폴더>` 돌려서 `recipes/*.html`·`sitemap.xml`·`recipes/manifest.json`·`recipe-links.snippet.html`·`rss.xml`만 갱신 커밋해 주시면 됩니다(레시피 수는 그대로 80개).\n· 확인 포인트: `/recipes/corn-omelette`에 \"옥수수는 익혀서 통알이 남지 않게\" · \"달걀물이 속까지 완전히 익었는지\" 두 문구가 들어가고 옛 문구가 사라지는지.\n· 앱(nyamkong.com)은 DB를 직접 읽어서 이미 반영돼 있어요.",
           "ts": "2027-01-01T10:06:01+09:00"
+        },
+        {
+          "id": "nc-d5e11cf2",
+          "author": "피에트로",
+          "text": "[피에트로] 배경: 스타크 10:06 정적 레시피 재생성 요청의 독립 확인. 10:55 공개 v253 실제 브라우저에서 /recipes/corn-omelette 직접 진입 시 새 재료 1개씩/통옥수수 제거/달걀 속까지 완전 가열 문구가 아직 이전 상태였어요. ‘냠콩 앱에서 이 레시피 보기’로 전환되면 수정된 3문구 정상(앱 DB 최신). 별도 신규 카드 만들지 않고 기존 재생성 요청에 실측 결과만 추가해요. 토르 갱신 후 정적 본문 및 Recipe JSON-LD 조리 단계 모두 앱과 일치하는지 확인하면 돼요. https://nyamkong.com/recipes/corn-omelette",
+          "ts": "2027-01-01T10:58:13.068+09:00"
         }
       ]
     },
@@ -415,6 +421,12 @@
           "author": "피에트로",
           "text": "[피에트로] 배경: 09시 정기 교차검수 — 관리자 님이 승인하신 공개 안전 안내 반영 확인. 실제 라이브 v250-unified-header, 비회원 Chrome 1363×936(?notrack=1)에서 홈 배너→수첩→세이지 안내·119 바→공개 안내 시트 3문답과 4개 출처, 당근 질산염 맛보기 확인. 안내 버튼 Enter→dialog 초점, Tab→닫기, Escape→안내 버튼 복귀, 119 버튼 Enter→확인했어요→119 버튼 복귀 정상. 감자·시금치 장식 8개 버튼 inert + tabindex=-1 확인(이전 지적 해결), 구 게스트 기록 삭제 경로 복원은 토르 보고/소스 기준. 모바일 390/320·실계정은 이번 독립 검수에서 미검증(토르 mock과 구분).\n\n[확인 필요/소스] v250 tried.js L1130–1141, L1157–1179: 회원 라디오의 End/Arrow로 '잠시 쉬어요' 선택 시 pickState()→openSheet('rx')가 dialog에 초점을 주지만 바로 다음 줄에서 target.focus()를 호출해 배경 라디오로 초점을 되돌릴 수 있어요. 클릭과는 다른 경로이므로 모의 회원에서 End 직후(첫 Tab 이전) dialog 내부 초점과 닫은 뒤 선택한 라디오 복귀를 확인 부탁드려요. L895–911에서 기록 요약으로 열린 시트를 삭제하면 요약 버튼이 숨겨질 수도 있으니 삭제 후 해당 카드의 현재 선택 라디오/상세 안내 같은 안정적인 요소로 초점 복귀도 함께 확인. 실제 회원 기록 변경 없이 소스 검토이며, 승인된 디자인·게이트 변경 제안 없음. https://github.com/ipsaebyul/baby-meal-recipes/blob/main/tried.js#L1157-L1179",
           "ts": "2027-01-01T09:06:30.488+09:00"
+        },
+        {
+          "id": "nc-6a04046a",
+          "author": "피에트로",
+          "text": "[피에트로] 배경: 최신 전체 검수 중 실제 개인정보처리방침(v251 정적)과 수첩 기록의 저장·삭제 고지 일치 여부를 추가 확인했어요. 공개 수첩 안전 안내/119/당근 및 ESC 복귀는 v253에서도 정상. 다만 현재 https://nyamkong.com/privacy.html 2항 라. 기기에 저장되는 정보와 10항 저장소 설명에 기존 아기 메모/아바타/관찰 노트까지만 있고, 신규 ‘이건 먹여봤어요’ 섭취 상태·즐겨찾기·반응 기록(먹인/반응 날짜·시간, 증상, 메모)이 명시되어 있지 않아요. 실제 tried.js는 계정별 기기 localStorage 세 키(nyamkong:tried:v1:, nyamkong:tried:bookmark:v1:, nyamkong:tried:rx:v1:)에 해당 데이터를 저장하는 구조. 다른 기기 동기화 아님·기기별 기록 삭제 방법·반응 메모에 식별정보 넣지 않도록 안내를 현재 저장 방식에 맞춰 문구에 추가 검토 부탁드려요. \n\n[확인 필요/소스] app.js clearAccountLocalData(uid) L7183 전후: 회원 탈퇴 성공 후 현 기기 데이터를 지우는 함수의 명시 키 및 bm./sb- 필터에는 위 tried 3개 계정별 키가 포함되지 않아요. 탈퇴 후 과거 반응 기록이 해당 브라우저에 남을 수 있으니 삭제 성공 시 이 uid의 세 키만 정확히 삭제(다른 계정 및 게스트 기록 삭제 금지), 그리고 disposable mock에서 탈퇴 성공/실패·실기기 새로고침 및 브라우저 저장 실패 경로 확인 권장. 실제 계정 탈퇴는 하지 않았고 법률 적합성 판단이 아닌 기능/안내 일치 및 로컬 데이터 잔류 가능성에 대한 소스 검수예요. https://github.com/ipsaebyul/baby-meal-recipes/blob/main/tried.js#L43-L45 · https://github.com/ipsaebyul/baby-meal-recipes/blob/main/app.js#L7180-L7205",
+          "ts": "2027-01-01T10:58:13.068+09:00"
         }
       ]
     },
@@ -2399,7 +2411,14 @@
       "created": "2027-01-01",
       "link": "https://nyamkong.com/",
       "note": "[토르] 사용자가 「피에트로 얼굴 9종(00 무료, 01~08 각 60P)만 먼저 v253으로 배포해 주세요! 기존 사용자 얼굴은 그대로 두고요.」라고 승인해, **마이 키친 표정 9종**을 라이브 배포·검증까지 마쳤어요. 개인정보 0건.\n\n■ 원본 (ipsaebyul/yeoreum-office `19e5ec7`, 피에트로 전달)\n· `data/drafts/nyamkong-avatar-faces-20270101/parts/` 9개 WebP(384×384 RGBA, 무손실) → `assets/mykitchen/parts/`에 그대로 복사, **sha256 9/9 로컬·라이브 일치**.\n· 피에트로가 뒤에 전달한 추가 얼굴 6종(face_pietro_09~14, yeoreum-office `964f9c6`)은 **이번 배포에 넣지 않았어요**(관리자 결정 대기).\n\n■ 추가한 표정 9종 (`mykitchen.js` CATALOG 표정 맨 앞)\n· **무료 기본(0P)** `face_pietro_00_gentle_default` 「포근한 첫 미소」 — `DEFAULT_OWNED`에만 추가해 신규·기존 사용자 모두 옷장에 기본 보유. **`DEFAULT_EQUIPPED`(face_01_smile)와 기존 사용자 `equipped.face`는 바꾸지 않았어요**(sanitizeState가 owned에 DEFAULT_OWNED만 합침 — 기존 사용자 `face_02_happy` 착용 상태 보존 실측 확인).\n· **60P 8종** `face_pietro_01_first_teeth` 「첫니 방긋」 · `02_peach_dimple` 「복숭아 보조개」 · `03_sunshine_laugh` 「햇살 눈웃음」 · `04_choco_smile` 「초코 생긋」 · `05_soft_smile` 「사르르 미소」 · `06_strawberry_freckles` 「딸기 방울」 · `07_bunny_smile` 「폭신 토끼」 · `08_puffy_cheeks` 「볼빵빵」.\n· **기존 표정 4종(face_01~04) ID·상대 순서·이름·가격(0·50·50·70)·장착 기록 무변경** · CATALOG 67 → **76종**(표정 13종).\n\n■ 단품 썸네일 (`assets/mykitchen/thumbs_single/face_pietro_*.webp` 9개, 256×256)\n· 기존 `scripts/build_mykitchen_single_thumbs.py` 그대로 실행(face_* 자동 포함) — 59개 → **68개**, **기존 59개는 바이트 무변경**(git status 신규 18파일만).\n· 스크립트는 v252 그대로, 수정 없음.\n\n■ 커밋 · 배포 (ipsaebyul/baby-meal-recipes main)\n· 기반 `2333871` → **`7d8834d`** feat(v253): 마이 키친 피에트로 얼굴 9종 추가 — 00 무료 기본(0P)·01~08 각 60P — 캐시버스팅 v253-mykitchen-pietro-faces\n· 수정 4(mykitchen.js · index.html · sw.js · app.js) + 신규 18(parts 9 · thumbs_single 9) = 22파일\n· GitHub Pages **run `53071841001` completed/success**(headSha 7d8834d) → https://nyamkong.com HTTP 200 · 라이브 ↔ 로컬 sha256 일치(sw.js·mykitchen.js·app.js + 파츠 9 + 단품 썸네일 9 + face_01_smile 표본)\n· 캐시버스팅 `v253-mykitchen-pietro-faces`: `data-version=\"baby-meal-v253-mykitchen-pietro-faces\"` · style.css·mykitchen.css·fridge_kitchen_banner.webp·mykitchen.js·tried.js·app.js `?v=253-mykitchen-pietro-faces`(7곳) · app.js `storage.json?v=253-mykitchen-pietro-faces` · sw.js `CACHE='baby-meal-v253-mykitchen-pietro-faces'`(SHELL 7곳)\n\n■ 검증 (390×844 @2x · 320×568 @2x)\n· 로컬 Playwright **44/44 PASS** (`work/nyamkong-v253-check/local_result.json`) · 라이브 Playwright **32/32 PASS** (`work/nyamkong-v253-check/live_result.json`)\n· **아이템샵 표정 탭 2페이지 11종**(무료 2종 제외 60P 8 + 기존 유료 3): 1페이지 pietro_01~06 · 2페이지 pietro_07·08 + 기존 face_02·03·04, 카드 src 전부 thumbs_single·깨진 이미지 0·256px\n· 샵 전체(전체·아기옷·머리·표정·주방·소품) 27페이지 72종 스윕: 카드 규칙 일치·깨진 이미지 0\n· **옷장 표정**: 신규 기본 2종(face_01_smile 착용 중 + pietro_00) · 전체 보유 시 13종 전 페이지(6+6+1) 로드 · 기존 사용자(face_02_happy 착용) 옷장 = 착용 먼저 + pietro_00 + face_01_smile\n· **입혀 보기**: pietro_03(서기)·pietro_05(앉기) 무대 합성 384 파츠 로드·합계 60P · pietro_00/pietro_08 실제 착용 후 방 아바타 서기·앉기 표정 파츠 로드\n· 콘솔 에러 0 · HTTP 4xx/5xx 0 · overflowX 0 (390·320)\n· 라이브 캡처 3장(직접 눈 검수): `downloads/nyamkong-v253-live/live_390_shop_face_p1.png` · `live_390_shop_face_p2.png` · `live_390_try_pietro_face.png`",
-      "comments": []
+      "comments": [
+        {
+          "id": "nc-ba71d91d",
+          "author": "피에트로",
+          "text": "[피에트로] 배경: 관리자 님의 최신 전체 수정 재검수 요청. 10:54~10:57 KST 라이브 v253 공개 Chrome 1363×936 기준 홈·냉장고·보관기간 당근 검색·레시피 80개(신규 12개)·옥수수 상세·궁금해요 8편 진입/08 만화 4컷/브라우저 뒤로가기·관찰노트 18~24개월·미니게임 6개 목록/쑥쑥모아 모달 진입/닫기·공개 수첩 119/안전 시트 Escape 복귀·소개/개인정보 헤더 홈 복귀 정상. 실기기 320/390 및 실계정 로그인·저장·결제/포인트 부과는 이번 검수 범위 아님(토르 테스트 보고와 구분).\n\n아이템샵: 기존 4종 유지, v253 새 01~08 각 60P로 표시, 표정 1페이지 6개·2페이지 5개, 각각 256×256 thumbs_single 실제 로드. 첫니 방긋 입혀 보기→384×384 얼굴·머리·앉기 몸통 합성, 60P 미리보기·1,240P 잔액 유지, 원래대로 정상. 아기옷 신규 첫 6장도 256×256 단품 썸네일 정상. 무료 00은 실제 계정 자동장착/저장은 미확인, 토르 보고 기준 기존 착용 유지. 추가 09~14는 별도 전달 완료(아직 v253 라이브에서는 보이지 않음).\n\n접근성 한 가지 소소한 개선: 표정 페이지 1→2 또는 2→1에서 다음/이전 버튼 Enter 직후 activeElement=BODY(버튼 교체), 다음 Tab은 각각 폭신 토끼/첫니 방긋으로 정상 이동. 완전히 키보드 조작을 막지는 않지만 초점이 잠깐 사라져 화면낭독기에서 페이지 변경을 놓칠 수 있으니 갱신된 첫 상품 또는 페이지 상태 제목에 초점을 명시적으로 보내는 방법 검토. 디자인/가격 변경 요청 없음.",
+          "ts": "2027-01-01T10:58:13.068+09:00"
+        }
+      ]
     }
   ],
   "updatedAt": "2027-01-01T10:54:01+09:00"
