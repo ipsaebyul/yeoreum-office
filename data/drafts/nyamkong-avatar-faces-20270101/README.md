@@ -26,3 +26,17 @@
 - WebP는 무손실 인코딩 사용. 썸네일은 토르의 기존 `build_mykitchen_single_thumbs.py`로 256×256 생성.
 - 기존 구매/착용 기록과 4종 face ID 보존. 새 무료 기본은 신규 가입/기본 슬롯 추천이며 기존 사용자 얼굴을 강제로 바꾸거나 기존 유료 아이템 무단 삭제하지 않도록 정책 확정 후 적용. 실제 적용·가격·기존 기본 ID 변경 여부는 관리자 님/토르 확인.
 - 입혀보기, 구매 전 미리보기, 서기·앉기, 작은 모바일 아이콘, 후드/특수 앞머리, 투명 가장자리와 겹침을 토르가 적용 후 확인.
+
+
+## 추가 6종 (관리자 요청 1/1 10:49 KST)
+
+| 신규 ID | 이름 |
+| --- | --- |
+| face_pietro_09_heart_eyes | 하트 퐁당 |
+| face_pietro_10_wink | 윙크 찡긋 |
+| face_pietro_11_strawberry_pout | 삐죽 딸기 |
+| face_pietro_12_moonlight | 달빛 미소 |
+| face_pietro_13_playful_tongue | 메롱 아기 |
+| face_pietro_14_little_tear | 눈물 한 방울 |
+
+동일 `parts/` 아래에 6장 추가, 기존 9장 보존. 384×384 RGBA 무손실 WebP이며 6장 모두 x147~237, y92~160 이내. `extra-concept-09-11.webp`, `extra-concept-12-14.webp`는 사용자가 선택한 얼굴 시안, `extra-six-preview.webp`는 기존 파츠와 실제 합성한 추가 6종 (09~11 서기, 12~14 앉기)입니다. 총 15종(무료 기본 1 + 판매 후보 14), 가격 미확정.
