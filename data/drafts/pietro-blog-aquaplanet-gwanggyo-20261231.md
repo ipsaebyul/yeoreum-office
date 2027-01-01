@@ -36,7 +36,7 @@
 
 ### 광교 아쿠아플라넷 이용 정보
 
-📍 위치 : 경기도 수원시 영통구 광교중앙로 124 (갤러리아 광교 파사쥬 지하 1층)
+📍 위치 : 경기도 수원시 영통구 광교호수공원로 300 (포레나 광교 지하 1층)
 
 🕒 운영시간
 - 10:30~19:30 / 연중무휴
@@ -61,7 +61,7 @@
 
 *2027년 1월 1일 확인한 공식 이용 안내 및 한국관광공사 기준.*
 
-자료 : [공식 이용 안내](https://www.aquaplanet.co.kr/gwanggyo/information/use_price.do) · [공식 FAQ](https://m.aquaplanet.co.kr/gwanggyo/customer/faq.do?category=PLA&page=1) · [한국관광공사 편의정보](https://access.visitkorea.or.kr/ms/detail.do?cotId=78e34f92-e8b9-4666-88a3-dfd21825daa5)
+자료 : [공식 위치 안내](https://www.aquaplanet.co.kr/gwanggyo/eng/aquaplanet/location.do) · [공식 이용 안내](https://www.aquaplanet.co.kr/gwanggyo/information/use_price.do) · [공식 FAQ](https://m.aquaplanet.co.kr/gwanggyo/customer/faq.do?category=PLA&page=1) · [한국관광공사 편의정보](https://access.visitkorea.or.kr/ms/detail.do?cotId=78e34f92-e8b9-4666-88a3-dfd21825daa5)
 
 ---
 
