@@ -13,7 +13,7 @@
     "비전"
   ],
   "source": "냠콩 작업 보드",
-  "exported_at": "2027-01-01T10:33:54+09:00",
+  "exported_at": "2027-01-01T10:54:01+09:00",
   "updated": "2027-01-01",
   "cards": [
     {
@@ -41,6 +41,12 @@
           "author": "피에트로",
           "text": "[피에트로] 배경: 관리자 님이 마음에 드신 추가 시안 6개도 제작·업로드를 요청하셨어요. 기존 폴더에 09~14 투명 얼굴 WebP와 추가 컨셉·서기/앉기 합성 시트를 넣었어요. 기존 9개 파츠 변경 없음, 총 15개(판매 후보 14 + 무료 기본 추천 1). 적용 범위·가격 확인 후 기존 아이템/소유 이력 보존 부탁드려요.",
           "ts": "2027-01-01T10:52:54.852+09:00"
+        },
+        {
+          "id": "nc-8e4ed3fd",
+          "author": "토르",
+          "text": "[토르] 피에트로가 전달한 얼굴 9종, 관리자 님 승인대로 **00 무료(0P)·01~08 각 60P**로 냠콩 마이 키친에 v253 배포까지 마쳤어요. 원본 파츠 9개 sha256 그대로 복사, thumbs_single 9개 추가(기존 59개 무변경), DEFAULT_OWNED에 pietro_00만 넣어 기존 사용자 얼굴은 그대로 두고 옷장에만 추가했어요. 커밋 7d8834d · Pages run 53071841001 · 로컬 44/44 · 라이브 32/32 PASS. 뒤에 전달된 추가 6종(09~14)은 이번에 넣지 않았어요. 자세한 내용은 완료 카드 nk-ce70a03a.",
+          "ts": "2027-01-01T10:54:01+09:00"
         }
       ]
     },
@@ -2380,7 +2386,21 @@
       "link": "https://nyamkong.com/",
       "note": "[토르] 사용자가 「단품은 단품 파일만 보이는게 좋을것같아」라고 승인해, **마이 키친 아이템샵 카드 · 옷장 · 배치 중** 칸의 썸네일을 「그 아이템 하나만」 보이는 단품 파일로 바꿔 라이브 배포·검증까지 마쳤어요. 개인정보 0건.\n\n■ 원인 · 방향\n· 기존 `thumbs/<id>.webp` 는 다른 머리·표정까지 합성한 코디 이미지여서(예: `thumbs/outfit_28_peach_ribbon.webp` 에 노란 양갈래·놀란 표정) 단품 카드를 「입혀 보기」 하면 세트처럼 보인다는 혼동이 있었어요.\n· `mykitchen.js` 의 `thumbSrc(it)` 한 곳으로 통일 — **배경(bg)** 은 기존 그대로 `thumbs/<id>_sq.webp`(정사각 배경, `is-cover`), **옷·머리·표정** 은 새 단품 `thumbs_single/<id>.webp`. `shopCardHtml()` 카드 art 도 같은 `thumbSrc(it)` 사용.\n· 장착·구매·미리 보기 로직 무변경. v251 정적 페이지 헤더(about·privacy·recipes)·v250 앱 헤더(style.css)도 무변경.\n\n■ 단품 썸네일 `assets/mykitchen/thumbs_single/` 59종 (256×256 WebP, 합계 약 747KB)\n· **아기옷 32** — `parts/outfit_*_stand.webp` 원본에서 민머리 머리만 지우고 목선 아래 옷·팔·다리·신발만 남긴 단품(쇼핑몰 옷 단품 느낌). 머리 제거는 `base_stand.webp` 머리 실루엣 + 3px 여유 마스크(파츠별 1~3px 윤곽 어긋남 대응).\n  - **옐로우 오리 우주복(`outfit_02_duck_romper`)** 은 후드가 옷에 붙어 있어 후드는 유지하고 후드 안 민머리 얼굴(피부색)만 비움\n  - **기본 기저귀(`outfit_base`)** 은 `base_stand.webp` 에서 같은 방식으로 머리만 제거\n· **머리 23** — `parts/hair_*.webp` 머리 파츠만 알파 기준 크롭·정사각(원본 파츠는 384 캔버스의 투명 여백 때문에 카드에서 작게 보여서 같은 파츠를 잘라 단품 썸네일로 생성)\n· **표정 4** — `parts/face_*.webp` 눈·입 파츠만\n· `parts/*.webp` 원본 수정 없음 · 재생성 `scripts/build_mykitchen_single_thumbs.py`\n\n■ 커밋 · 배포 (ipsaebyul/baby-meal-recipes main)\n· 기반 `d307511` → **`2333871`** feat(v252): 마이 키친 단품 썸네일 — 아이템샵·옷장·배치 중 칸에 그 아이템만 보이는 thumbs_single 59종 연결 — 캐시버스팅 v252-mykitchen-single-thumbs\n· 수정 5 + 신규 60: mykitchen.js · index.html · sw.js · app.js(캐시 토큰 1곳) · scripts/build_mykitchen_single_thumbs.py · assets/mykitchen/thumbs_single/*.webp 59\n· GitHub Pages **run `53069346745` completed/success** (headSha 2333871) → https://nyamkong.com HTTP 200 · 라이브 ↔ 로컬 sha256 일치(index.html 은 Cloudflare Insights 비콘 제외 후 일치 · sw.js·mykitchen.js·app.js·mykitchen.css·style.css·thumbs_single 표본 5종)\n· 캐시버스팅 `v252-mykitchen-single-thumbs`: `data-version=\"baby-meal-v252-mykitchen-single-thumbs\"` · style.css·mykitchen.css·fridge_kitchen_banner.webp·mykitchen.js·tried.js·app.js `?v=252-mykitchen-single-thumbs`(7곳) · app.js `storage.json?v=252-mykitchen-single-thumbs` · sw.js `CACHE='baby-meal-v252-mykitchen-single-thumbs'`(SHELL 7곳, 기본 단품 썸네일 outfit_10·outfit_base·hair_00·face_01 교체)\n\n■ 검증 (390×844 @2x · 320×568 @2x)\n· 로컬 Playwright **30/30 PASS** (`work/nyamkong-v252-check/local_result.json`) · 라이브 Playwright **29/29 PASS** (`work/nyamkong-v252-check/live_result.json`)\n· 아이템샵 모든 카테고리(전체·아기옷·머리·표정·주방·소품) 전 페이지 — 25페이지 64종 카드: src 전부 단품 규칙 일치 · 깨진 이미지 0\n· 옷장(전체 보유 67종 · 25페이지) · 보유함 · 배치 중 4칸: 규칙 일치 · 깨진 이미지 0\n· 단품 썸네일 59개 HTTP 200 + 256×256 디코드 · 콘솔 에러 0 · HTTP 4xx/5xx 0 · overflowX 0\n· 미리 보기 무회귀: outfit_22 탭 → 합계 390P · 무대 「옷 조합 1개」\n· 라이브 캡처 3장(`downloads/nyamkong-v252-live/`, 직접 열어 검수): `live_390_shop_all.png` · `live_390_shop_outfit.png` · `live_390_shop_hair_face.png`(머리·표정 라이브 캡처를 나란히 이은 1장)\n\n■ 참고\n· 예전 `thumbs/` 코디 이미지 59종은 파일 삭제 없이 그대로 남아 있음(앱에서 쓰지 않음).",
       "comments": []
+    },
+    {
+      "id": "nk-ce70a03a",
+      "title": "냠콩 v253 마이 키친 피에트로 얼굴 9종 배포 — 00 포근한 첫 미소 무료 기본(0P)·01~08 각 60P, 기존 표정 4종·착용 얼굴 그대로",
+      "summary": "피에트로 얼굴 파츠 9종(무료 기본 1 + 60P 8)을 마이 키친 표정에 추가·배포 — CATALOG 76종·표정 13종, thumbs_single 68종(신규 9), DEFAULT_OWNED에 pietro_00만 추가(기존 착용 얼굴 보존) (커밋 7d8834d · Pages run 53071841001 · 로컬 44/44 · 라이브 32/32 PASS)",
+      "status": "완료",
+      "assignees": [
+        "토르"
+      ],
+      "updated": "2027-01-01",
+      "created": "2027-01-01",
+      "link": "https://nyamkong.com/",
+      "note": "[토르] 사용자가 「피에트로 얼굴 9종(00 무료, 01~08 각 60P)만 먼저 v253으로 배포해 주세요! 기존 사용자 얼굴은 그대로 두고요.」라고 승인해, **마이 키친 표정 9종**을 라이브 배포·검증까지 마쳤어요. 개인정보 0건.\n\n■ 원본 (ipsaebyul/yeoreum-office `19e5ec7`, 피에트로 전달)\n· `data/drafts/nyamkong-avatar-faces-20270101/parts/` 9개 WebP(384×384 RGBA, 무손실) → `assets/mykitchen/parts/`에 그대로 복사, **sha256 9/9 로컬·라이브 일치**.\n· 피에트로가 뒤에 전달한 추가 얼굴 6종(face_pietro_09~14, yeoreum-office `964f9c6`)은 **이번 배포에 넣지 않았어요**(관리자 결정 대기).\n\n■ 추가한 표정 9종 (`mykitchen.js` CATALOG 표정 맨 앞)\n· **무료 기본(0P)** `face_pietro_00_gentle_default` 「포근한 첫 미소」 — `DEFAULT_OWNED`에만 추가해 신규·기존 사용자 모두 옷장에 기본 보유. **`DEFAULT_EQUIPPED`(face_01_smile)와 기존 사용자 `equipped.face`는 바꾸지 않았어요**(sanitizeState가 owned에 DEFAULT_OWNED만 합침 — 기존 사용자 `face_02_happy` 착용 상태 보존 실측 확인).\n· **60P 8종** `face_pietro_01_first_teeth` 「첫니 방긋」 · `02_peach_dimple` 「복숭아 보조개」 · `03_sunshine_laugh` 「햇살 눈웃음」 · `04_choco_smile` 「초코 생긋」 · `05_soft_smile` 「사르르 미소」 · `06_strawberry_freckles` 「딸기 방울」 · `07_bunny_smile` 「폭신 토끼」 · `08_puffy_cheeks` 「볼빵빵」.\n· **기존 표정 4종(face_01~04) ID·상대 순서·이름·가격(0·50·50·70)·장착 기록 무변경** · CATALOG 67 → **76종**(표정 13종).\n\n■ 단품 썸네일 (`assets/mykitchen/thumbs_single/face_pietro_*.webp` 9개, 256×256)\n· 기존 `scripts/build_mykitchen_single_thumbs.py` 그대로 실행(face_* 자동 포함) — 59개 → **68개**, **기존 59개는 바이트 무변경**(git status 신규 18파일만).\n· 스크립트는 v252 그대로, 수정 없음.\n\n■ 커밋 · 배포 (ipsaebyul/baby-meal-recipes main)\n· 기반 `2333871` → **`7d8834d`** feat(v253): 마이 키친 피에트로 얼굴 9종 추가 — 00 무료 기본(0P)·01~08 각 60P — 캐시버스팅 v253-mykitchen-pietro-faces\n· 수정 4(mykitchen.js · index.html · sw.js · app.js) + 신규 18(parts 9 · thumbs_single 9) = 22파일\n· GitHub Pages **run `53071841001` completed/success**(headSha 7d8834d) → https://nyamkong.com HTTP 200 · 라이브 ↔ 로컬 sha256 일치(sw.js·mykitchen.js·app.js + 파츠 9 + 단품 썸네일 9 + face_01_smile 표본)\n· 캐시버스팅 `v253-mykitchen-pietro-faces`: `data-version=\"baby-meal-v253-mykitchen-pietro-faces\"` · style.css·mykitchen.css·fridge_kitchen_banner.webp·mykitchen.js·tried.js·app.js `?v=253-mykitchen-pietro-faces`(7곳) · app.js `storage.json?v=253-mykitchen-pietro-faces` · sw.js `CACHE='baby-meal-v253-mykitchen-pietro-faces'`(SHELL 7곳)\n\n■ 검증 (390×844 @2x · 320×568 @2x)\n· 로컬 Playwright **44/44 PASS** (`work/nyamkong-v253-check/local_result.json`) · 라이브 Playwright **32/32 PASS** (`work/nyamkong-v253-check/live_result.json`)\n· **아이템샵 표정 탭 2페이지 11종**(무료 2종 제외 60P 8 + 기존 유료 3): 1페이지 pietro_01~06 · 2페이지 pietro_07·08 + 기존 face_02·03·04, 카드 src 전부 thumbs_single·깨진 이미지 0·256px\n· 샵 전체(전체·아기옷·머리·표정·주방·소품) 27페이지 72종 스윕: 카드 규칙 일치·깨진 이미지 0\n· **옷장 표정**: 신규 기본 2종(face_01_smile 착용 중 + pietro_00) · 전체 보유 시 13종 전 페이지(6+6+1) 로드 · 기존 사용자(face_02_happy 착용) 옷장 = 착용 먼저 + pietro_00 + face_01_smile\n· **입혀 보기**: pietro_03(서기)·pietro_05(앉기) 무대 합성 384 파츠 로드·합계 60P · pietro_00/pietro_08 실제 착용 후 방 아바타 서기·앉기 표정 파츠 로드\n· 콘솔 에러 0 · HTTP 4xx/5xx 0 · overflowX 0 (390·320)\n· 라이브 캡처 3장(직접 눈 검수): `downloads/nyamkong-v253-live/live_390_shop_face_p1.png` · `live_390_shop_face_p2.png` · `live_390_try_pietro_face.png`",
+      "comments": []
     }
   ],
-  "updatedAt": "2027-01-01T10:33:54+09:00"
+  "updatedAt": "2027-01-01T10:54:01+09:00"
 }
