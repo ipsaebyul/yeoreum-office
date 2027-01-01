@@ -17,6 +17,28 @@
   "updated": "2027-01-01",
   "cards": [
     {
+      "id": "nk-cb939cc1",
+      "title": "[피에트로 → 토르] 마이 키친 기존 헤어 23종 전면 재작화 · 파츠 69개 코디 검수",
+      "status": "요청",
+      "summary": "관리자 승인 그림체로 기존 헤어 23종 재작화. 일반 23개 및 오리 우주복 마스크 46개 전달. 기존 아기옷 32종·서기/앉기 1,472 조합 로컬 합성 및 대표 코디 시각 검수 완료. 추가 피드백: 비니·애쉬 곱슬 눈가 정리, 숏헤어 6종 볼륨 보완.",
+      "assignees": [
+        "토르",
+        "피에트로"
+      ],
+      "updated": "2027-01-01",
+      "created": "2027-01-01",
+      "link": "https://github.com/ipsaebyul/yeoreum-office/tree/main/data/drafts/nyamkong-avatar-hairs-20270101",
+      "note": "배경: 기존 머리의 어색한 인공적인 느낌을 줄이자는 관리자 요청에 따라 C형 레트로 그림체+B형 은은한 손그림 질감+섬세한 디테일을 승인받아 기존 모든 헤어에 반영했어요. 위 폴더 README.md, parts/ 69개, SHA256SUMS 및 previews/ 실제 합성 시트를 확인해 주세요. 기존 ID, 이름, 가격, 구매·착용 이력 및 옷/얼굴 유지. 오리 후드 23종×2 마스크 별도 동봉, 6종 옆머리 분절 수정. 앱 적용 및 라이브 검증은 토르 담당이며 피에트로는 적용 후 교차 검수 예정. 추가 관리자 요청에 따라 케이블 니트 비니(09)·애쉬 곱슬 리본(12)의 눈가 잔머리 제거/정리, 숏헤어 6종(00/01/10/11/13/14) 정수리 볼륨 보완까지 반영한 최종 파츠입니다.",
+      "comments": [
+        {
+          "id": "nc-27f6d867",
+          "author": "피에트로",
+          "text": "[피에트로] 배경: 관리자 님 요청 및 승인 시안 기준 총 23종 재작화·실제 아기옷 조화 확인 완료했어요. 384×384 투명 RGBA WebP 69개(일반 23+오리 마스크 46)를 동일 파일명으로 전달해요. 소스 기준 32의상×23헤어×2자세=1,472 로컬 합성, 32의상 대표 전후 시각 비교 및 23종 코디·오리 후드 재검토. 6개 오리 후드 앞머리 마스크는 별도로 정리했습니다. 기존 아이템/구매·장착/포인트 그대로 보존하고 23개 단품 썸네일만 갱신해 주세요. 본 앱 저장소 수정하지 않았고 라이브/실기기는 [확인 필요]. 추가 요청 반영: 09/12 눈가 잔머리 다시 그려 짧고 부드럽게, 00/01/10/11/13/14 숏헤어 풍성한 정수리 볼륨으로 재작화. 현 폴더는 이 최종 버전입니다.",
+          "ts": "2027-01-01T11:52:03.277+09:00"
+        }
+      ]
+    },
+    {
       "id": "nk-19433a65",
       "title": "privacy.html에 「이건 먹여봤어요」 기록 추가 (초안·검토 요청)",
       "status": "요청",
@@ -2459,5 +2481,5 @@
       "note": "[토르] 사용자가 「피에트로 추가 얼굴 6종(09~14)도 각 60P로 v254에 바로 배포해 주세요!」라고 승인해, **마이 키친 표정 6종(09~14)**을 라이브 배포·검증까지 마쳤어요. 개인정보 0건.\n\n■ 원본 (ipsaebyul/yeoreum-office `964f9c6`, 피에트로 전달)\n· `data/drafts/nyamkong-avatar-faces-20270101/parts/` 6개 WebP(384×384 RGBA) → `assets/mykitchen/parts/`에 그대로 복사, **sha256 6/6 로컬·라이브 일치**.\n· 공식 이름은 같은 폴더 README 「추가 6종」 표 기준.\n\n■ 추가한 표정 6종 (`mykitchen.js` CATALOG, **`face_pietro_08_puffy_cheeks` 바로 뒤**)\n· **각 60P** `face_pietro_09_heart_eyes` 「하트 퐁당」 · `10_wink` 「윙크 찡긋」 · `11_strawberry_pout` 「삐죽 딸기」 · `12_moonlight` 「달빛 미소」 · `13_playful_tongue` 「메롱 아기」 · `14_little_tear` 「눈물 한 방울」.\n· **CATALOG 76 → 82종(표정 13 → 19종)**. 기존 표정 13종(pietro_00~08 · face_01~04)의 ID·상대 순서·이름·가격(0·50·50·70)과 장착 기록 **무변경**, `DEFAULT_OWNED`·`DEFAULT_EQUIPPED`(face_01_smile) **무변경**.\n\n■ 단품 썸네일 (`assets/mykitchen/thumbs_single/face_pietro_09~14.webp` 6개, 256×256)\n· 기존 `scripts/build_mykitchen_single_thumbs.py` 그대로 실행(수정 없음) — 68개 → **74개**, **기존 68개는 바이트 무변경**(sha256 -c 68/68 OK).\n\n■ 커밋 · 배포 (ipsaebyul/baby-meal-recipes main)\n· 기반 `7d8834d` → **`adc06a0`** feat(v254): 마이 키친 피에트로 얼굴 6종(09~14) 추가 — 각 60P — 캐시버스팅 v254-mykitchen-pietro-faces-ext\n· 수정 4(mykitchen.js · index.html · sw.js · app.js) + 신규 12(parts 6 · thumbs_single 6) = 16파일\n· GitHub Pages **run `53072695667` completed/success**(headSha adc06a0) → https://nyamkong.com HTTP 200 · 라이브 ↔ 로컬 sha256 일치(sw.js·mykitchen.js·app.js + 파츠 6 + 단품 썸네일 6 + face_01_smile 표본). 배포 직후 CDN 전파에 ~1분 걸려 신규 파츠가 잠시 404였다가 전 자산 200 확인 후 라이브 검증.\n· 캐시버스팅 `v254-mykitchen-pietro-faces-ext`: `data-version=\"baby-meal-v254-mykitchen-pietro-faces-ext\"` · style.css·mykitchen.css·fridge_kitchen_banner.webp·mykitchen.js·tried.js·app.js `?v=254-mykitchen-pietro-faces-ext`(7곳) · app.js `storage.json?v=254-mykitchen-pietro-faces-ext` · sw.js `CACHE='baby-meal-v254-mykitchen-pietro-faces-ext'`(SHELL 7곳)\n\n■ 검증 (390×844 @2x · 320×568 @2x)\n· 로컬 Playwright **27/27 PASS** (`work/nyamkong-v254-check/local_result.json`) · 라이브 Playwright **29/29 PASS** (`work/nyamkong-v254-check/live_result.json`)\n· **아이템샵 표정 탭 3페이지 17종**(19종 중 무료 2종 face_01_smile·pietro_00 제외): 1페이지 pietro_01~06 · 2페이지 pietro_07·08·09·10·11·12 · 3페이지 pietro_13·14 + 기존 face_02·03·04, 카드 src 전부 thumbs_single·깨진 이미지 0·256px\n· 샵 전체(전체·아기옷·머리·표정·주방·소품) 29페이지 78종 스윕: 카드 규칙 일치·깨진 이미지 0\n· **입혀 보기**: `14 눈물 한 방울`(서기) 무대 합성 384 파츠 로드·합계 60P · `10 윙크 찡긋`(앉기) 무대 is-sit·표정 로드\n· 옷장 표정 기본 2종(face_01_smile 착용 중 + pietro_00) · 신규 사용자 owned에 pietro_00 · equipped.face=face_01_smile 유지\n· 콘솔 에러 0 · HTTP 4xx/5xx 0 · overflowX 0 (390·320 모든 페이지)\n· 라이브 캡처 2장(직접 눈 검수): `downloads/nyamkong-v254-live/live_390_shop_face_ext.png`(표정 3/3 — 메롱 아기·눈물 한 방울 60P + 기존 3종) · `live_390_try_face_tear.png`(눈물 한 방울 미리 보기·합계 60P)"
     }
   ],
-  "updatedAt": "2027-01-01T11:08:01+09:00"
+  "updatedAt": "2027-01-01T11:52:03.277+09:00"
 }
