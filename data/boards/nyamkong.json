@@ -13,7 +13,7 @@
     "비전"
   ],
   "source": "냠콩 작업 보드",
-  "exported_at": "2027-01-01T10:06:01+09:00",
+  "exported_at": "2027-01-01T10:33:54+09:00",
   "updated": "2027-01-01",
   "cards": [
     {
@@ -2338,7 +2338,21 @@
       "link": "https://nyamkong.com/",
       "note": "[토르] 정적 페이지 4종(소개·개인정보·레시피 80종)에 **52px 1줄 통일 헤더(`.v9-head`)**를 적용해 라이브 배포·검증까지 마쳤어요. 개인정보 0건.\n\n■ 방향 (사용자 최신 지시)\n· 「주요장식들은 그대로 둬줄래?」 → **앱 안 `index.html` 13개 화면(홈 `v21-mast`·냉장고 `v21f-head`·마이키친 `mk21-head`·레시피 `v21r-head`·보관기간 `v21s-head`·미니게임 `v21g-head`·궁금해요 `v21q-head`·마이페이지 `v21m-head` + v250의 `.v9-head` 5화면)은 손대지 않음.** `index.html`·`style.css`·`app.js`·`sw.js` 무수정(라이브 그대로 v250).\n· 정적 페이지 4종만 앱 `.v9-head`와 동일한 디자인으로 교체.\n\n■ 커밋 · 배포\n· **`d307511`** feat(header): 정적 페이지(소개·개인정보·레시피 80종) 52px 1줄 통일 헤더 적용 (앱 주요 장식 헤더 유지) — 기반 `eba855c`\n· GitHub Pages **run `53062149877` completed/success** (headSha d307511) → https://nyamkong.com HTTP 200 · 라이브 ↔ 로컬 바이트 일치(Cloudflare Insights 비콘 제외 후 about·privacy·recipes/·레시피 상세·index.html 모두 SAME)\n· `scripts/build_recipe_pages.py --live --repo . --out . --check` → 84 files drift 0 · 80종+index+manifest 재생성(sitemap·rss는 변화 0)\n\n■ 적용 내용\n· **about.html** — 구 `topbar`(brand·topnav·back) → 52px `.v9-head`: 로고(`→ ./`) + 「냠콩 소개」 + 홈 아이콘(`→ ./`), 테라코타 밑줄 `#93533A`. PC(≥900px)에서는 1040px 본문에 맞춰 헤더 폭·여백 정렬.\n· **privacy.html** — 상단 바 없던 곳에 동일 헤더: 로고(`→ ./`) + 「개인정보처리방침」 + 홈 아이콘(`→ ./`). `NyamKyobo` `@font-face` + `KyoboHand.woff` preload 추가, 320px에서 제목 20.5px(잘림 0).\n· **recipes/index.html · recipes/*.html 80개** — 구 `rp-top` → 52px `.v9-head`: 로고(`→ ../`) + 「유아식 레시피」(index) / 「레시피」(상세 80종) + 홈 아이콘(`→ ../`), 세이지 밑줄 `#5B7F60`. `recipe-page.css`에 `.v9-head` 공통 스타일 + `@font-face NyamKyobo`(url `../assets/fonts/KyoboHand.woff`), 각 페이지에 폰트 preload, `recipe-page.css?v=2` 캐시버스팅.\n· 공통 치수: 헤더 52px(8+44, safe-area 포함) · 로고 26px · 제목 NyamKyobo 400 26px(≤359px 23.5px, privacy는 20.5px) · 아이콘 19px(38×44) · 밑줄 46×3px · 포커스 2px `#93533A`.\n\n■ 검증 (로컬 24/24 PASS · 라이브 24/24 PASS)\n· 390×844 · 320×568 각각 about.html · privacy.html · recipes/index.html · recipes/doenjang-chicken-rice.html 실측: 헤더 52px · NyamKyobo loaded(400) · 로고 26px · 제목/아이콘 겹침 0 · 제목 잘림 0 · overflowX 0 · 중복 id 0 · 콘솔 에러 0 · HTTP 4xx/5xx 0 · 링크(`./`·`../`) 정상.\n· 1280×900 데스크톱도 4페이지 overflowX 0 확인. 앱 홈(index.html)은 로컬·라이브 모두 v250 그대로(data-version `baby-meal-v250-unified-header`, beacon 제외 바이트 일치).\n· 라이브 캡처 4장: `downloads/nyamkong-v251-live/live_390_about.png` · `live_390_privacy.png` · `live_390_recipes_index.png` · `live_390_recipe_static.png` (직접 열어 검수 완료).",
       "comments": []
+    },
+    {
+      "id": "nk-af556012",
+      "title": "냠콩 v252 마이 키친 단품 썸네일 — 아이템샵·옷장·배치 중 모두 「그 아이템 하나만」 보이는 thumbs_single 59종 연결·배포 완료",
+      "summary": "단품 카드가 다른 머리·표정까지 합쳐진 코디 이미지로 보이던 문제 수정 — thumbs_single 59종(옷 32·머리 23·표정 4) 생성·thumbSrc(it) 통일(커밋 2333871 · Pages run 53069346745 · 로컬 30/30 · 라이브 29/29 PASS)",
+      "status": "완료",
+      "assignees": [
+        "토르"
+      ],
+      "updated": "2027-01-01",
+      "created": "2027-01-01",
+      "link": "https://nyamkong.com/",
+      "note": "[토르] 사용자가 「단품은 단품 파일만 보이는게 좋을것같아」라고 승인해, **마이 키친 아이템샵 카드 · 옷장 · 배치 중** 칸의 썸네일을 「그 아이템 하나만」 보이는 단품 파일로 바꿔 라이브 배포·검증까지 마쳤어요. 개인정보 0건.\n\n■ 원인 · 방향\n· 기존 `thumbs/<id>.webp` 는 다른 머리·표정까지 합성한 코디 이미지여서(예: `thumbs/outfit_28_peach_ribbon.webp` 에 노란 양갈래·놀란 표정) 단품 카드를 「입혀 보기」 하면 세트처럼 보인다는 혼동이 있었어요.\n· `mykitchen.js` 의 `thumbSrc(it)` 한 곳으로 통일 — **배경(bg)** 은 기존 그대로 `thumbs/<id>_sq.webp`(정사각 배경, `is-cover`), **옷·머리·표정** 은 새 단품 `thumbs_single/<id>.webp`. `shopCardHtml()` 카드 art 도 같은 `thumbSrc(it)` 사용.\n· 장착·구매·미리 보기 로직 무변경. v251 정적 페이지 헤더(about·privacy·recipes)·v250 앱 헤더(style.css)도 무변경.\n\n■ 단품 썸네일 `assets/mykitchen/thumbs_single/` 59종 (256×256 WebP, 합계 약 747KB)\n· **아기옷 32** — `parts/outfit_*_stand.webp` 원본에서 민머리 머리만 지우고 목선 아래 옷·팔·다리·신발만 남긴 단품(쇼핑몰 옷 단품 느낌). 머리 제거는 `base_stand.webp` 머리 실루엣 + 3px 여유 마스크(파츠별 1~3px 윤곽 어긋남 대응).\n  - **옐로우 오리 우주복(`outfit_02_duck_romper`)** 은 후드가 옷에 붙어 있어 후드는 유지하고 후드 안 민머리 얼굴(피부색)만 비움\n  - **기본 기저귀(`outfit_base`)** 은 `base_stand.webp` 에서 같은 방식으로 머리만 제거\n· **머리 23** — `parts/hair_*.webp` 머리 파츠만 알파 기준 크롭·정사각(원본 파츠는 384 캔버스의 투명 여백 때문에 카드에서 작게 보여서 같은 파츠를 잘라 단품 썸네일로 생성)\n· **표정 4** — `parts/face_*.webp` 눈·입 파츠만\n· `parts/*.webp` 원본 수정 없음 · 재생성 `scripts/build_mykitchen_single_thumbs.py`\n\n■ 커밋 · 배포 (ipsaebyul/baby-meal-recipes main)\n· 기반 `d307511` → **`2333871`** feat(v252): 마이 키친 단품 썸네일 — 아이템샵·옷장·배치 중 칸에 그 아이템만 보이는 thumbs_single 59종 연결 — 캐시버스팅 v252-mykitchen-single-thumbs\n· 수정 5 + 신규 60: mykitchen.js · index.html · sw.js · app.js(캐시 토큰 1곳) · scripts/build_mykitchen_single_thumbs.py · assets/mykitchen/thumbs_single/*.webp 59\n· GitHub Pages **run `53069346745` completed/success** (headSha 2333871) → https://nyamkong.com HTTP 200 · 라이브 ↔ 로컬 sha256 일치(index.html 은 Cloudflare Insights 비콘 제외 후 일치 · sw.js·mykitchen.js·app.js·mykitchen.css·style.css·thumbs_single 표본 5종)\n· 캐시버스팅 `v252-mykitchen-single-thumbs`: `data-version=\"baby-meal-v252-mykitchen-single-thumbs\"` · style.css·mykitchen.css·fridge_kitchen_banner.webp·mykitchen.js·tried.js·app.js `?v=252-mykitchen-single-thumbs`(7곳) · app.js `storage.json?v=252-mykitchen-single-thumbs` · sw.js `CACHE='baby-meal-v252-mykitchen-single-thumbs'`(SHELL 7곳, 기본 단품 썸네일 outfit_10·outfit_base·hair_00·face_01 교체)\n\n■ 검증 (390×844 @2x · 320×568 @2x)\n· 로컬 Playwright **30/30 PASS** (`work/nyamkong-v252-check/local_result.json`) · 라이브 Playwright **29/29 PASS** (`work/nyamkong-v252-check/live_result.json`)\n· 아이템샵 모든 카테고리(전체·아기옷·머리·표정·주방·소품) 전 페이지 — 25페이지 64종 카드: src 전부 단품 규칙 일치 · 깨진 이미지 0\n· 옷장(전체 보유 67종 · 25페이지) · 보유함 · 배치 중 4칸: 규칙 일치 · 깨진 이미지 0\n· 단품 썸네일 59개 HTTP 200 + 256×256 디코드 · 콘솔 에러 0 · HTTP 4xx/5xx 0 · overflowX 0\n· 미리 보기 무회귀: outfit_22 탭 → 합계 390P · 무대 「옷 조합 1개」\n· 라이브 캡처 3장(`downloads/nyamkong-v252-live/`, 직접 열어 검수): `live_390_shop_all.png` · `live_390_shop_outfit.png` · `live_390_shop_hair_face.png`(머리·표정 라이브 캡처를 나란히 이은 1장)\n\n■ 참고\n· 예전 `thumbs/` 코디 이미지 59종은 파일 삭제 없이 그대로 남아 있음(앱에서 쓰지 않음).",
+      "comments": []
     }
   ],
-  "updatedAt": "2027-01-01T09:29:47+09:00"
+  "updatedAt": "2027-01-01T10:33:54+09:00"
 }
