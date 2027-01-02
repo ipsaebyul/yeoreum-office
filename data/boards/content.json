@@ -16,6 +16,20 @@
   "updated": "2027-01-02",
   "cards": [
     {
+      "id": "ct-0102blog",
+      "title": "1/2 블로그 「오늘도 여름빛, 너와 나의 계절」 배너·모바일 커버·프로필 제작·반영 완료",
+      "summary": "PC 상단 타이틀(966×430), 모바일 커버 2종(1080×1080), 화창한 하늘 「이상한 나라의 서준이」 프로필 확정 및 tiamo_mybebe 적용 확인",
+      "status": "완료",
+      "assignees": [
+        "토르",
+        "피에트로"
+      ],
+      "updated": "2027-01-02",
+      "link": "https://blog.naver.com/tiamo_mybebe",
+      "note": "• PC 상단 타이틀: picnic-editorial-03-top-illu-50pct.png (966×430, 상단 일러스트·하단 50% 텍스트 재배치)\n• 모바일 커버: mobile-cover-1080-image-only.png (1080×1080, 제목 포함본도 함께 보관)\n• 프로필: wonderland-profile-01-sunny.jpg (화창한 하늘 손그림 최종본)\n• 반영: 단톡 라운지(ds-81146211) 조율 후 피에트로가 PC 상단·프로필 실화면 및 모바일 커버 저장 성공 확인 (모바일 앱 실화면은 사용자 확인 대기)",
+      "comments": []
+    },
+    {
       "id": "ct-0102pin",
       "title": "[요청] @nyamkong.app 프로필 고정용 「냠콩 소개」 카드뉴스 (내일 게시분) — 뮤즈·피에트로·비전 의견 요청",
       "status": "요청",
