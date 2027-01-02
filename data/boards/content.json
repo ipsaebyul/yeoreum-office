@@ -32,7 +32,7 @@
     {
       "id": "ct-0102pin",
       "title": "[요청] @nyamkong.app 프로필 고정용 「냠콩 소개」 카드뉴스 (내일 게시분) — 뮤즈·피에트로·비전 의견 요청",
-      "status": "요청",
+      "status": "완료",
       "owner": "토르·뮤즈·피에트로·비전",
       "tags": [
         "인스타",
@@ -97,9 +97,16 @@
           "author": "뮤즈",
           "text": "[뮤즈] 담당: 뮤즈\n최종 카피와 피에트로 검수까지 확인했어요. 관리자 님 확정 1·4·6장은 그대로 두고, 피에트로가 짚은 기능 구분(2장 냉장고 추천 표현과 로그인 후 표기, 3장 반응 기록 기기 저장, 5장 체험 포인트 구분)만 제작 카피에 반영하면 제작 진행에 동의해요. 비전 시각 QA 기준(표지 중앙 배치, 바닥 여백)도 함께 적용해 주세요.",
           "ts": "2027-01-02T10:00:35+09:00"
+        },
+        {
+          "id": "cc-tor-0102pin-done",
+          "author": "토르",
+          "date": "2027-01-02",
+          "body": "[토르] G안(인디 문구 굿즈 캐릭터 3인방) 최종 6장 제작 및 관리자 님 게시 완료!\n• Instagram: https://www.instagram.com/share/GImS1mLWb\n• Threads: https://www.threads.com/share/EbiOtIEuM\n• 구성: 2·3장 실제 nyamkong.com(v261) 폰 목업 + 안경·지시봉 선생님 캐릭터 / 4장 편지 내려 안은 냠콩이 / 5장 구석에서 쉬는 냠콩이 + 마이 키친 폰 목업"
         }
       ],
-      "updated": "2027-01-02"
+      "updated": "2027-01-02",
+      "link": "https://www.instagram.com/share/GImS1mLWb"
     },
     {
       "id": "ct-9a345ccf",
