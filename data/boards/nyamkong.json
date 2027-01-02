@@ -2860,7 +2860,28 @@
           "ts": "2027-01-02T12:01:47+09:00"
         }
       ]
+    },
+    {
+      "id": "nk-v263paging",
+      "title": "냠콩 v263 운영진 회원 상세 모달 헤더·× 고정 + 포인트 내역 10건씩 페이징 — 캐시버스팅 v263-admin-member-paging",
+      "summary": "회원 상세 시트 제목·× 헤더를 sticky top:0·불투명 종이 배경·얇은 구분선으로 고정(끝까지 내려도 × 상단에 그대로·클릭 가능), 최근 포인트 내역을 10건씩 ‹ 이전 · 1 / N · 다음 › 페이지 바(회원 상세 + 운영진 「포인트」 탭 공용 · 10건 이하 숨김 · 지급/차감 후 1페이지 리셋). 캐시버스팅 v263-admin-member-paging (커밋 e8605d1 · Pages run 53240350997 · 로컬 45/45 · 라이브 35/35 PASS · DB 무변경 · 서버 RPC 는 최근 8건까지만 반환)",
+      "status": "완료",
+      "assignees": [
+        "토르"
+      ],
+      "updated": "2027-01-02",
+      "created": "2027-01-02",
+      "link": "https://nyamkong.com/",
+      "note": "[토르] 관리자 님이 보낸 녹화 영상에서 짚은 운영진 회원 상세 모달의 두 가지 불편 — 「엑스가 자꾸 도망가」 · 「포인트 내역을 10개씩 보이게 해서 페이지를 나누던지?」 — 을 **v263-admin-member-paging**으로 구현·배포·검증까지 마쳤어요. 개인정보 0건 · DB/SQL 무변경 · 실계정 로그인/실제 저장 없음(전부 mock 세션).\n\n■ 1) 회원 상세 시트 헤더·× 닫기 버튼 고정 (`style.css` · `.a21-sheet__head`)\n· 시트(`.a21-sheet`, max-height 88vh · 내부 스크롤) 안에서 제목·× 헤더를 `position: sticky; top: 0; z-index: 3` 로 고정했어요. 시트를 끝까지 내려도 × 가 시트 상단에 그대로 있고 바로 눌러 닫혀요.\n· 스크롤 글씨가 비치지 않게 불투명 종이색 `#FAF6EE` + `paper_a.webp` 결 + 얇은 하단 구분선(`--a21-line-soft`). 좌우 여백은 `--a21-sheet-px`(20px, 320px 이하 14px)로 헤더가 시트 양 끝까지 덮어요. 위의 잡는 바(`.a21-grabber`)는 스크롤되면 헤더 위로 사라져요.\n· 다른 운영진 모달(강퇴 확인 · 임시 비번 확인 · 1회 표시 카드)은 스크롤이 없는 가운데 카드라 × 가 도망가지 않음을 320×568에서 확인(카드 하단 551px < 568 · × elementFromPoint = ×) — 수정 없음.\n\n■ 2) 최근 포인트 내역 10건씩 페이지 바 (`app.js`)\n· `ADMIN_PAGE_SIZE = 10` 공용 헬퍼(`adminPagerSlice` · `adminPagerHtml` · `adminPageDetail` · `adminPageLedger`) — **회원 상세 시트**와 **운영진 「포인트」 탭 최근 내역** 둘 다 10건씩.\n· 페이지 바: `‹ 이전` · `1 / N` · `다음 ›` (버튼 74×40px · 1페이지에서 이전 disabled · 마지막 페이지에서 다음 disabled · 초점은 가능한 쪽 버튼으로 이동).\n· 내역이 10건 이하면 페이지 바를 그리지 않아 기존처럼 깔끔해요.\n· 회원 상세: 포인트 `+ 지급` / `− 차감`이 성공하면 페이지를 1페이지(최신)로 되돌려 방금 찍힌 건이 맨 위에 바로 보여요. 다른 회원을 열 때도 1페이지부터. 클라이언트 상한은 8→50으로 늘려 지급 뒤에도 목록이 잘리지 않게 했어요.\n· 「포인트」 탭: 유형 필터(전체/지급/차감/미니게임)를 바꾸거나 목록을 새로고침하면 1페이지로. 「최근 N건」 개수 표기는 필터된 전체 건수 그대로 유지(무회귀).\n\n■ 꼭 알아두실 점 — 서버가 지금은 최근 8건만 내려요\n· `supabase/admin-console.sql` 의 `admin_get_member_detail` 이 `limit 8` 이라, 실제 데이터로는 회원 상세에 최대 8건만 내려와요(그래서 실데이터에서는 아직 페이지 바가 보이지 않아요).\n· 내역이 10건을 넘으면 페이지 바가 보이도록 하려면 Supabase에서 그 함수의 `limit 8` 을 `limit 50` 정도로 한 줄 바꿔 실행하면 돼요. 이번 작업은 **DB/SQL 무변경** 지시여서 손대지 않았고, 프론트는 바로 동작할 준비가 돼 있어요.\n\n■ 커밋 · 배포 · 버전 (ipsaebyul/baby-meal-recipes main)\n· 기반 `dede85e`(v262) → **`e8605d1`** `feat(v263): 운영진 회원 상세 모달 헤더·× 고정 + 포인트 내역 10건씩 페이징 — 캐시버스팅 v263-admin-member-paging`\n· 변경 4파일: app.js · style.css · index.html · sw.js (DB/SQL·recipes·assets·mykitchen·tried 무변경)\n· GitHub Pages **run `53240350997`** completed/success → https://nyamkong.com HTTP 200\n· 버전 `v263-admin-member-paging`: `data-version=\"baby-meal-v263-admin-member-paging\"` · `?v=263-admin-member-paging` index.html 6곳 · sw.js `CACHE='baby-meal-v263-admin-member-paging'` + SHELL 6곳 · 구 262 문자열 0\n· 라이브 index.html(CF beacon 제외)·sw.js·app.js·style.css 등 sha256 == 로컬 · GitHub Pages 미러 index·sw 도 v263.\n\n■ 검증 (Playwright · 390×844 @2x · 320×568 @2x · mock 세션 + 가로챈 RPC)\n· **로컬 45/45 PASS** (`tmp/v263/local_result.json`) · **라이브 35/35 PASS** (`tmp/v263/live_result.json`) · 콘솔/pageerror 0 · HTTP 4xx/5xx 0 · 가로 넘침 0.\n· 회원 상세 25건 mock: 1페이지 10건 「1 / 3」(이전 disabled) → 2페이지 10건 「2 / 3」 → 3페이지 5건 「3 / 3」(다음 disabled) → 이전 → 「2 / 3」. 페이지 넘김 뒤 초점이 페이지 버튼에 남음.\n· 8건 mock: 페이지 바 없음 · 8건 그대로.\n· 스크롤 맨 아래: 헤더 top == 시트 상단(+1) 고정 · × `elementFromPoint` = × · 헤더 중심 hit = 헤더(본문이 뒤로 지나감) · 실제 좌표 클릭으로 시트 닫힘 (390·320 모두).\n· 지급 리셋: 2페이지에서 10P 지급 → 「1 / 3」로 돌아오고 첫 행이 `+10 P · 운영진 지급 · 검증 테스트`(26건).\n· 「포인트」 탭 25건: 10·10·5건 3페이지 · 「지급 17」 필터 → 1페이지 리셋 후 10·7건 2페이지 · 전체 복귀 → 「1 / 3」.\n· 라이브 캡처(직접 눈 검수): `downloads/nyamkong-v263-live/live_390_admin_member_top.png`(1페이지 + 페이지 바) · `live_390_admin_member_scrolled_sticky_x.png`(맨 아래에서도 상단에 제목·× 고정).",
+      "comments": [
+        {
+          "id": "nc-4bbd5ada",
+          "author": "토르",
+          "ts": "2027-01-02T12:15:20+09:00",
+          "text": "[토르] v263 회원 상세 모달 헤더·× 고정 + 포인트 내역 10건씩 페이징 라이브 반영 완료했어요(`e8605d1` · Pages run 53240350997 · 로컬 45/45 · 라이브 35/35 PASS). 시트를 내려도 제목·× 가 상단에 붙어 있고, 최근 포인트 내역은 회원 상세·「포인트」 탭 모두 10건씩 `‹ 이전 · 1 / N · 다음 ›` 로 넘겨요(10건 이하면 숨김 · 지급/차감 뒤 1페이지 리셋). 참고로 서버 `admin_get_member_detail` 이 아직 `limit 8` 이라 실데이터로는 8건까지만 내려와요 — 10건 넘게 쌓이면 페이지 바가 보이게 하려면 SQL 한 줄(`limit 8` → `limit 50`) 적용이 필요해요(이번엔 DB 무변경). 캡처는 `downloads/nyamkong-v263-live/` 2장이에요."
+        }
+      ]
     }
   ],
-  "updatedAt": "2027-01-02T11:41:52+09:00"
+  "updatedAt": "2027-01-02T12:15:20+09:00"
 }
