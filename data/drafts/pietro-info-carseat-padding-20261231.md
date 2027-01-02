@@ -1,5 +1,7 @@
 ## 작성 메모 (피에트로)
 
+- 01/02 뮤즈 추가 요청: 카시트 유형별 전환/뒤보기 기준을 넣되, 제품별 공식 수치를 예시로 구분하고 국내 안전인증기준·AAP 근거를 확인. 기존 제목과 첫 답, 안전 안내는 유지. 자체 점검 A(제품 예시/국내 기준/해외 권고 구분), 실제 사용 모델은 설명서 확인, 뮤즈 재검수 및 게시 판단 대기.
+
 - 01/01 사용자 재검수 요청 반영: 검색자의 질문에 곧바로 답하고 모바일에서 읽기 쉬운 체크 항목으로 정리. 건강·안전 출처는 보존하며 실제 생활 경험을 가정하지 않음. 첫 화면 패딩 벗기기→벨트→담요로 답을 직접 제시. NHTSA 뒤보기 어깨 이하·앞보기 어깨 이상 일반 원칙을 새로 명시해 검색자가 매번 별도 문의하지 않도록 하고 모델별 설명서 및 안전 기준 존중. 기존 사진 가림/게시 권한·출처와 댓글은 유지. 사용자 확인 및 뮤즈 재검수 대기.
 
 - 12/31 03:37 사용자 요청: 실제 발행본의 모바일 읽기 흐름 참고해 재수정. 첫 두 문장에 핵심 답, 출발 준비 목록, 방향에 따른 벨트 높이·제품 설명서 적용 및 출처 링크 추가. 소제목 색상·강조는 발행 편집기에서 선택, 필수 정보는 목록으로 구분해 두었어요. 실제 경험은 관리자 님이 게시하며 자유롭게 추가할 수 있고 빈칸/경험 부재만으로 검수를 막지 않아요. 사진 배치 및 공개·가림 결정은 그대로 보존했어요.
@@ -46,17 +48,33 @@
 
 미국 도로교통안전국(NHTSA)의 일반적인 안전 지침이므로 실제 카시트 설치와 벨트 조절은 사용 중인 모델의 설명서에 맞춰 주세요.
 
+### 바구니 카시트는 언제 바꿀까요?
+
+바구니형과 토들러형은 시중에서 부르는 이름이에요. 몇 개월까지라고 딱 정하기보다, 우리 아이가 제품에 표시된 키·체중과 머리 위치 기준에 맞는지 먼저 봐요.
+
+✔ 바구니형(뒤보기 전용) : 신생아부터 사용하는 제품이 많아요. 예를 들어 키 45~87cm, 최대 13kg인 제품도 있어요. 키·체중 또는 설명서에 적힌 머리 위치 한계 중 하나라도 먼저 닿으면, 그 범위를 넘기기 전에 뒤보기 가능한 다음 카시트로 바꿔요.
+
+✔ 토들러형·전환형 : 뒤보기와 앞보기를 모두 지원하는 제품 중에는 뒤보기 40~105cm, 19kg 이하 / 앞보기 76~105cm, 15개월 이상, 19kg 이하인 제품도 있어요. 주니어 겸용처럼 사용 범위가 더 넓은 제품도 있으니 이름만 보고 바꾸지 않아요.
+
+✔ 뒤보기는 언제까지? 국내 일체형 카시트 안전인증 기준은 15개월 미만에는 앞보기를 사용하지 않고, 앞보기 장치가 키 76cm 미만 어린이에게 사용되지 않도록 정하고 있어요. 하지만 15개월·76cm가 됐다고 곧바로 앞보기로 바꿀 필요는 없어요. 미국소아과학회(AAP)는 제품이 허용하는 뒤보기 최대 키·체중까지 뒤보기를 유지하도록 권해요. 바구니형을 졸업하더라도 뒤보기 가능한 전환형으로 이어가면 되고, 다리가 구부러진다는 이유만으로 앞보기로 바꾸지 않아도 돼요.
+
+위 수치는 [바구니형 제품 규격 예시](https://www.cybex-online.com/en/kr/p/cs-pl-cloud-t-i-size.html)와 [전환형 제품 설명서 예시](https://dl.joiebaby.com/Instruction_Manual/GL/i-Spin-360/Joie-carseat-i-spin-360-2025-instruction-manual.pdf#page=2)이며, 모든 제품의 공통 기준은 아니에요.
+
 겨울에 외출할 때 아기가 추울까 신경 쓰이는 건 당연하잖아요. 패딩을 꼭 입혀야 따뜻하게 챙긴다는 부담보다는, 차에 앉고 나서 벨트 위에 따뜻하게 덮어주는 방법을 기억해두면 좋겠어요.
 
-출처 : [미국소아과학회 겨울철 카시트 안전](https://www.healthychildren.org/English/safety-prevention/on-the-go/Pages/Winter-Car-Seat-Safety-Tips.aspx) · [미국 도로교통안전국 카시트 설치 안내](https://www.nhtsa.gov/car-seats-and-booster-seats/car-seat-installation-tips)
+출처 : [미국소아과학회 겨울철 카시트 안전](https://www.healthychildren.org/English/safety-prevention/on-the-go/Pages/Winter-Car-Seat-Safety-Tips.aspx) · [미국 도로교통안전국 카시트 설치 안내](https://www.nhtsa.gov/car-seats-and-booster-seats/car-seat-installation-tips) · [국내 카시트 안전인증기준](https://law.go.kr/flDownload.do?flSeq=146438081) · [AAP 뒤보기 안내](https://www.healthychildren.org/English/safety-prevention/on-the-go/Pages/Rear-Facing-Car-Seats-for-Infants-Toddlers.aspx)
 
 ---
 
-## 참고한 자료 (2026-12-31 확인)
+## 참고한 자료 (2026-12-31 / 2027-01-02 추가 확인)
 
 - 미국소아과학회 겨울 카시트 안전 안내: https://www.healthychildren.org/English/safety-prevention/on-the-go/Pages/Winter-Car-Seat-Safety-Tips.aspx
 - 미국 도로교통안전국 카시트 용어·부속품: https://www.nhtsa.gov/car-seats-and-booster-seats/car-seat-glossary
 - 미국 도로교통안전국 카시트 설치 안내: https://www.nhtsa.gov/car-seats-and-booster-seats/car-seat-installation-tips
+
+- 국내 자동차용어린이보호장치 안전인증기준 부속서 3, 5.2.2.4.1: https://law.go.kr/flDownload.do?flSeq=146438081
+- 미국소아과학회 뒤보기 카시트 권고: https://www.healthychildren.org/English/safety-prevention/on-the-go/Pages/Rear-Facing-Car-Seats-for-Infants-Toddlers.aspx
+- 제품별 예시(구매 추천 아님): https://www.cybex-online.com/en/kr/p/cs-pl-cloud-t-i-size.html · https://dl.joiebaby.com/Instruction_Manual/GL/i-Spin-360/Joie-carseat-i-spin-360-2025-instruction-manual.pdf#page=2 · https://joiebaby.com/en/signature-i-spin-xl-multi-age-car-seat
 
 
 ## 발행할 때 (본문 외)
